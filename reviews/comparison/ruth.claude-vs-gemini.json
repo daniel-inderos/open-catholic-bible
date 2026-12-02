@@ -1,0 +1,1858 @@
+{
+ "book": "RUT",
+ "verse_count": 85,
+ "model_a": {
+  "label": "Claude Opus 5.5",
+  "reviewer": "AI-assisted pass (Claude Opus 5.5), 2026-12-02 — requires human review",
+  "downgraded_after_xref": [
+   "1:18",
+   "1:21"
+  ]
+ },
+ "model_b": {
+  "label": "Gemini 4 Neon",
+  "reviewer": "Independent blind AI review by Gemini 4 Neon (Phase 1, without viewing prior reviews)",
+  "downgraded_after_xref": []
+ },
+ "initial": {
+  "counts_a": {
+   "ok": 60,
+   "minor": 23,
+   "significant": 2
+  },
+  "counts_b": {
+   "ok": 57,
+   "minor": 25,
+   "significant": 3
+  },
+  "flagged_a": 25,
+  "flagged_b": 28,
+  "exact_agreement": 71,
+  "exact_agreement_rate": 0.8353,
+  "cohen_kappa_3class": 0.6309,
+  "binary_agreement": 72,
+  "binary_agreement_rate": 0.8471,
+  "cohen_kappa_binary": 0.6441,
+  "flagged_jaccard": 0.6061,
+  "confusion_matrix": {
+   "ok": {
+    "ok": 52,
+    "minor": 8,
+    "significant": 0
+   },
+   "minor": {
+    "ok": 5,
+    "minor": 17,
+    "significant": 1
+   },
+   "significant": {
+    "ok": 0,
+    "minor": 0,
+    "significant": 2
+   }
+  },
+  "both_ok": [
+   "1:2",
+   "1:3",
+   "1:4",
+   "1:5",
+   "1:7",
+   "1:8",
+   "1:9",
+   "1:10",
+   "1:11",
+   "1:12",
+   "1:16",
+   "1:17",
+   "1:20",
+   "1:22",
+   "2:2",
+   "2:3",
+   "2:4",
+   "2:5",
+   "2:6",
+   "2:8",
+   "2:11",
+   "2:12",
+   "2:13",
+   "2:15",
+   "2:16",
+   "2:17",
+   "2:18",
+   "2:19",
+   "2:23",
+   "3:4",
+   "3:5",
+   "3:6",
+   "3:7",
+   "3:8",
+   "3:12",
+   "3:14",
+   "3:17",
+   "3:18",
+   "4:2",
+   "4:3",
+   "4:6",
+   "4:7",
+   "4:8",
+   "4:9",
+   "4:12",
+   "4:13",
+   "4:15",
+   "4:17",
+   "4:18",
+   "4:19",
+   "4:21",
+   "4:22"
+  ],
+  "both_flagged": [
+   "1:1",
+   "1:6",
+   "1:13",
+   "1:14",
+   "1:19",
+   "2:1",
+   "2:7",
+   "2:10",
+   "2:14",
+   "2:20",
+   "2:22",
+   "3:9",
+   "3:13",
+   "3:15",
+   "3:16",
+   "4:1",
+   "4:5",
+   "4:10",
+   "4:11",
+   "4:16"
+  ],
+  "both_flagged_exact": [
+   "1:1",
+   "1:6",
+   "1:13",
+   "1:14",
+   "1:19",
+   "2:1",
+   "2:7",
+   "2:10",
+   "2:20",
+   "2:22",
+   "3:9",
+   "3:13",
+   "3:15",
+   "3:16",
+   "4:1",
+   "4:5",
+   "4:10",
+   "4:11",
+   "4:16"
+  ],
+  "both_flagged_severity_diff": [
+   "2:14"
+  ],
+  "only_a": [
+   "1:18",
+   "1:21",
+   "4:4",
+   "4:14",
+   "4:20"
+  ],
+  "only_b": [
+   "1:15",
+   "2:9",
+   "2:21",
+   "3:1",
+   "3:2",
+   "3:3",
+   "3:10",
+   "3:11"
+  ]
+ },
+ "final": {
+  "counts_a": {
+   "ok": 62,
+   "minor": 21,
+   "significant": 2
+  },
+  "counts_b": {
+   "ok": 57,
+   "minor": 25,
+   "significant": 3
+  },
+  "flagged_a": 23,
+  "flagged_b": 28,
+  "exact_agreement": 73,
+  "exact_agreement_rate": 0.8588,
+  "cohen_kappa_3class": 0.6772,
+  "binary_agreement": 74,
+  "binary_agreement_rate": 0.8706,
+  "cohen_kappa_binary": 0.6931,
+  "flagged_jaccard": 0.6452,
+  "confusion_matrix": {
+   "ok": {
+    "ok": 54,
+    "minor": 8,
+    "significant": 0
+   },
+   "minor": {
+    "ok": 3,
+    "minor": 17,
+    "significant": 1
+   },
+   "significant": {
+    "ok": 0,
+    "minor": 0,
+    "significant": 2
+   }
+  },
+  "both_ok": [
+   "1:2",
+   "1:3",
+   "1:4",
+   "1:5",
+   "1:7",
+   "1:8",
+   "1:9",
+   "1:10",
+   "1:11",
+   "1:12",
+   "1:16",
+   "1:17",
+   "1:18",
+   "1:20",
+   "1:21",
+   "1:22",
+   "2:2",
+   "2:3",
+   "2:4",
+   "2:5",
+   "2:6",
+   "2:8",
+   "2:11",
+   "2:12",
+   "2:13",
+   "2:15",
+   "2:16",
+   "2:17",
+   "2:18",
+   "2:19",
+   "2:23",
+   "3:4",
+   "3:5",
+   "3:6",
+   "3:7",
+   "3:8",
+   "3:12",
+   "3:14",
+   "3:17",
+   "3:18",
+   "4:2",
+   "4:3",
+   "4:6",
+   "4:7",
+   "4:8",
+   "4:9",
+   "4:12",
+   "4:13",
+   "4:15",
+   "4:17",
+   "4:18",
+   "4:19",
+   "4:21",
+   "4:22"
+  ],
+  "both_flagged": [
+   "1:1",
+   "1:6",
+   "1:13",
+   "1:14",
+   "1:19",
+   "2:1",
+   "2:7",
+   "2:10",
+   "2:14",
+   "2:20",
+   "2:22",
+   "3:9",
+   "3:13",
+   "3:15",
+   "3:16",
+   "4:1",
+   "4:5",
+   "4:10",
+   "4:11",
+   "4:16"
+  ],
+  "both_flagged_exact": [
+   "1:1",
+   "1:6",
+   "1:13",
+   "1:14",
+   "1:19",
+   "2:1",
+   "2:7",
+   "2:10",
+   "2:20",
+   "2:22",
+   "3:9",
+   "3:13",
+   "3:15",
+   "3:16",
+   "4:1",
+   "4:5",
+   "4:10",
+   "4:11",
+   "4:16"
+  ],
+  "both_flagged_severity_diff": [
+   "2:14"
+  ],
+  "only_a": [
+   "4:4",
+   "4:14",
+   "4:20"
+  ],
+  "only_b": [
+   "1:15",
+   "2:9",
+   "2:21",
+   "3:1",
+   "3:2",
+   "3:3",
+   "3:10",
+   "3:11"
+  ]
+ },
+ "issue_types_final": {
+  "a": {
+   "accuracy": 10,
+   "archaism": 5,
+   "ambiguity silently resolved": 7,
+   "consistency": 8
+  },
+  "b": {
+   "accuracy": 17,
+   "archaism": 13,
+   "ambiguity silently resolved": 7,
+   "consistency": 6,
+   "omission": 3
+  }
+ },
+ "cross_check_results": {
+  "a": {
+   "supported": 17,
+   "partially_supported": 7,
+   "not_supported": 1
+  },
+  "b": {
+   "supported": 25,
+   "partially_supported": 2,
+   "not_addressed": 1
+  }
+ },
+ "verses": {
+  "1:1": {
+   "ref": "Ruth 1:1",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "\"Went to live\" drops the legal sense of gur (to reside as a foreigner), which frames the whole book's foreigner theme; \"Bethlehem Judah\" is an archaism (G4).",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "Hebrew לָגוּר specifically denotes temporary residence as a resident foreigner (contrasting with יָשַׁב 'settled/lived' in 1:4); 'went to live' flattens that legal and narrative nuance.",
+   "b_xref": "supported"
+  },
+  "1:2": {
+   "ref": "Ruth 1:2",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; only the book-wide \"Bethlehem Judah\" archaism (G4).",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and clear rendering of the Hebrew.",
+   "b_xref": null
+  },
+  "1:3": {
+   "ref": "Ruth 1:3",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; Hebrew \"she was left, she and her two sons\" is adequately rendered.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and idiomatic rendering.",
+   "b_xref": null
+  },
+  "1:4": {
+   "ref": "Ruth 1:4",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "\"Took for themselves wives of the women of Moab\" is wordy but accurate (lit. \"lifted for themselves Moabite wives\").",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; 'wives of the women of Moab' is slightly wordy for נָשִׁים מֹאֲבִיּוֹת but accurate.",
+   "b_xref": null
+  },
+  "1:5": {
+   "ref": "Ruth 1:5",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful. Hebrew gam (\"also\") is only implicit; \"children\" (yeladeha) correctly preserves the word later echoed in 4:16 (\"the child\").",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurately captures וַתִּשָּׁאֵר ... מִן ('was left without / bereaved of').",
+   "b_xref": null
+  },
+  "1:6": {
+   "ref": "Ruth 1:6",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "archaism"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "\"Visited\" (paqad) now reads as a social call; the sense is 'took note of and acted for'. \"Bread\" is defensible (Bethlehem = 'house of bread' wordplay) and could be kept.",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Rendering פָקַד as 'visited' is an archaic Hebraism that sounds like a social visit in modern English rather than gracious divine intervention.",
+   "b_xref": "supported"
+  },
+  "1:7": {
+   "ref": "Ruth 1:7",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Literal and accurate.",
+   "b_xref": null
+  },
+  "1:8": {
+   "ref": "Ruth 1:8",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; ketiv ya'aseh / qere ya'as (jussive) makes no translational difference. \"Deal kindly\" = 'asah hesed (G3).",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; follows the qere jussive יַעַשׂ ('May the LORD deal'). See G5 on חֶסֶד.",
+   "b_xref": null
+  },
+  "1:9": {
+   "ref": "Ruth 1:9",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"rest\" (menuhah) is worth keeping because it links to manoah in 3:1.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; 'find rest' is the basic literal sense of מְנוּחָה (contextually clarified here by 'in the house of her husband', unlike 3:1).",
+   "b_xref": null
+  },
+  "1:10": {
+   "ref": "Ruth 1:10",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful (ki = 'no, rather').",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurately renders adversative/emphatic כִּי after Naomi's dismissal.",
+   "b_xref": null
+  },
+  "1:11": {
+   "ref": "Ruth 1:11",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and clear.",
+   "b_xref": null
+  },
+  "1:12": {
+   "ref": "Ruth 1:12",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful rendering of the stacked hypotheticals.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithfully renders the hypothetical/conditional sequence.",
+   "b_xref": null
+  },
+  "1:13": {
+   "ref": "Ruth 1:13",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "mikkem is famously ambiguous (comparative 'more than you', causal 'because of you', or 'too much for you'); WEB silently takes the KJV/ASV causal reading.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "ambiguity silently resolved",
+    "accuracy",
+    "consistency"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Translating כִּי־מַר־לִי מְאֹד מִכֶּם as 'it grieves me seriously for your sakes' silently picks the least-favored causal sense of מִכֶּם, drops the key 'bitter' (מַר) motif anticipating Mara (1:20), and uses stiff English.",
+   "b_xref": "supported"
+  },
+  "1:14": {
+   "ref": "Ruth 1:14",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy",
+    "consistency"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "davaq is a strong commitment verb (cf. Gen 2:24); \"stayed with\" flattens Ruth's defining act and breaks the davaq chain with 2:8, 2:21, 2:23 (G6). ASV had \"clave unto her\".",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'Stayed with her' understates דָּבְקָה בָּהּ ('clung to her'), a strong verb of loyal/covenantal attachment (cf. Gen 2:24) that sharply contrasts Ruth with Orpah.",
+   "b_xref": "supported"
+  },
+  "1:15": {
+   "ref": "Ruth 1:15",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Accurate: shavah is accented as a perfect (\"has gone back\"); \"her god\" (Chemosh) is a reasonable reading of elohehah. \"Behold\" is book-wide (G1).",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "ambiguity silently resolved"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "אֱלֹהֶיהָ is morphologically plural ('her gods') though it can denote Chemosh as a singular of majesty; WEB renders singular 'her god' without noting the ambiguity (see also G2 on 'Behold').",
+   "b_xref": "partially_supported"
+  },
+  "1:16": {
+   "ref": "Ruth 1:16",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"stay\" for lun (lodge for the night) is acceptable.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and well-rendered ('return from following' is slightly stiff for 'turn back from following', not an error).",
+   "b_xref": null
+  },
+  "1:17": {
+   "ref": "Ruth 1:17",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Standard rendering of the oath formula; \"if anything but death\" interprets ki ha-mavet yafrid (lit. 'for/if death separates') in the conventional way. \"And more also\" is slightly dated.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurately renders the standard Hebrew self-imprecation oath formula (the elliptical כִּי clause is traditionally understood as 'if anything but death').",
+   "b_xref": null
+  },
+  "1:18": {
+   "ref": "Ruth 1:18",
+   "a_verdict": "minor",
+   "a_final": "ok",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "low",
+   "a_rationale": "Hebrew says only that Naomi 'stopped speaking to her'; \"urging\" supplies an interpretation and closes off a reading of Naomi's silence.",
+   "a_xref": "not_supported",
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; Hebrew literally says 'ceased to speak to her' (לְדַבֵּר אֵלֶיהָ), which idiomatically means 'stopped urging her' in the context of vv. 8–15.",
+   "b_xref": null
+  },
+  "1:19": {
+   "ref": "Ruth 1:19",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "The verb is 3rd feminine plural — the women speak, as the women frame the book again in 4:14-17; WEB's \"they asked\" hides this.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "omission"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "וַתֹּאמַרְנָה is explicitly 3rd-person feminine plural ('the women said/asked'), matching Naomi's feminine-plural addressees in vv. 20–21; WEB's gender-neutral 'they asked' omits this detail.",
+   "b_xref": "supported"
+  },
+  "1:20": {
+   "ref": "Ruth 1:20",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"the Almighty\" for Shaddai is conventional and WEB footnotes the name meanings.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; WEB also provides helpful footnotes explaining the meanings of Naomi and Mara.",
+   "b_xref": null
+  },
+  "1:21": {
+   "ref": "Ruth 1:21",
+   "a_verdict": "minor",
+   "a_final": "ok",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "WEB follows the Masoretic vocalization without noting that the ancient versions (incl. the Vulgate, relevant for a Catholic edition) read 'afflicted me'.",
+   "a_xref": "partially_supported",
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful to MT; Qal עָנָה בְּ is the standard legal idiom 'testify against' (LXX 'humbled me' reads ענה II, which does not normally take בְּ).",
+   "b_xref": null
+  },
+  "1:22": {
+   "ref": "Ruth 1:22",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; the masculine pronoun hemmah for the two women needs no English reflex.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful to the Hebrew. See G3 on 'Moabitess'.",
+   "b_xref": null
+  },
+  "2:1": {
+   "ref": "Ruth 2:1",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "archaism",
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "\"Mighty man of wealth\" is KJV-era phrasing and narrows hayil to money, losing the deliberate match with Ruth as an eshet hayil in 3:11 (G8).",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "consistency"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'A mighty man of wealth' is an ASV archaism that narrows חַיִל purely to money and severs the verbal parallel with Ruth as אֵשֶׁת חַיִל ('worthy woman', 3:11) and עֲשֵׂה־חַיִל (4:11).",
+   "b_xref": "supported"
+  },
+  "2:2": {
+   "ref": "Ruth 2:2",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful (cohortatives + na rendered as \"let me now\").",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful. See G3 on 'Moabitess'.",
+   "b_xref": null
+  },
+  "2:3": {
+   "ref": "Ruth 2:3",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"happened to come\" captures vayyiqer miqreha ('her chance chanced').",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate; 'she happened to come to' idiomatically renders the cognate accusative וַיִּקֶר מִקְרֶהָ.",
+   "b_xref": null
+  },
+  "2:4": {
+   "ref": "Ruth 2:4",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"Behold\" is book-wide (G1).",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful. See G2 on 'Behold'.",
+   "b_xref": null
+  },
+  "2:5": {
+   "ref": "Ruth 2:5",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Accurate (\"To whom does this young woman belong?\"); \"young lady\" is a register choice handled under G5.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful. See G4 on 'young lady' for נַעֲרָה.",
+   "b_xref": null
+  },
+  "2:6": {
+   "ref": "Ruth 2:6",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Accurate; \"Moabite lady\" drops 'young' (na'arah) — handled under G5.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful. See G4 on 'lady' for נַעֲרָה.",
+   "b_xref": null
+  },
+  "2:7": {
+   "ref": "Ruth 2:7",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "One of the most obscure lines in Ruth; WEB's smooth \"except that she rested a little in the house\" presents a conjectural reading as plain text.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "ambiguity silently resolved",
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "WEB supplies 'except that' (absent in Hebrew), translates field shelter הַבַּיִת misleadingly as 'the house', and gives no hint of one of Ruth's most famous textual/syntactic cruxes.",
+   "b_xref": "supported"
+  },
+  "2:8": {
+   "ref": "Ruth 2:8",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"Listen\" well renders the rhetorical \"Have you not heard?\".",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; 'Listen' idiomatically renders rhetorical הֲלוֹא שָׁמַעַתְּ. See G4 on 'maidens'.",
+   "b_xref": null
+  },
+  "2:9": {
+   "ref": "Ruth 2:9",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"after them\" is feminine in Hebrew (the young women), which context makes clear. \"Vessels\" could be \"water jars\".",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "omission",
+    "archaism"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Hebrew shifts from 3mp יִקְצֹרוּן (male reapers) to 3fp אַחֲרֵיהֶן (female workers); WEB's 'after them' obscures this distinction, and 'vessels' is archaic for drinking-water jars (הַכֵּלִים).",
+   "b_xref": "supported"
+  },
+  "2:10": {
+   "ref": "Ruth 2:10",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "archaism"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "\"Take knowledge of me\" is KJV English; Hebrew puns hikkir (notice) / nokhri (foreigner), and 2:19 uses the same verb (WEB there: \"noticed\").",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "consistency"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'Take knowledge of me' is an ASV archaism, inconsistent with WEB's own 'noticed you' for the same verb (נכר Hiphil) in 2:19, and dulls the wordplay with נָכְרִיָּה ('foreigner').",
+   "b_xref": "supported"
+  },
+  "2:11": {
+   "ref": "Ruth 2:11",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"didn't know before\" renders temol shilshom idiomatically.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and natural rendering of the Hebrew idioms.",
+   "b_xref": null
+  },
+  "2:12": {
+   "ref": "Ruth 2:12",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"under whose wings\" (kenafav) must be kept so that 3:9 can echo it.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and accurate.",
+   "b_xref": null
+  },
+  "2:13": {
+   "ref": "Ruth 2:13",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Acceptable; note for reviewers: \"servant\" here is shifhah (lowest-rank maid) vs amah in 3:9 — WEB collapses the two (see 3:9).",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; 'spoken kindly' idiomatically captures דִבַּרְתָּ עַל־לֵב (note שִׁפְחָה is specifically a female servant of lower rank than אָמָה in 3:9).",
+   "b_xref": null
+  },
+  "2:14": {
+   "ref": "Ruth 2:14",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "The verb is masculine singular — most naturally Boaz serving her personally; WEB's \"they passed her\" (inherited from ASV \"they reached her\") changes the actor. An impersonal 'one passed' is possible, hence medium confidence. \"Parched grain\" is dated.",
+   "a_xref": "supported",
+   "b_verdict": "significant",
+   "b_final": "significant",
+   "b_issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "וַיִּצְבָּט is 3rd-person masculine singular ('he [Boaz] handed/served her'), not plural; WEB's 'they passed her' erases Boaz personally serving Ruth, and 'parched grain' is archaic for roasted grain.",
+   "b_xref": "supported"
+  },
+  "2:15": {
+   "ref": "Ruth 2:15",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"reproach\" for hikhlim (shame, humiliate) is acceptable.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful ('humiliate/embarrass' is slightly more modern than 'reproach' for תַכְלִימוּהָ, but WEB is clear).",
+   "b_xref": null
+  },
+  "2:16": {
+   "ref": "Ruth 2:16",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; the emphatic infinitive (shol tashollu) could be strengthened (\"be sure to pull out\") but nothing is lost.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and idiomatic.",
+   "b_xref": null
+  },
+  "2:17": {
+   "ref": "Ruth 2:17",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; an ephah footnote (~22 litres / ~30 lb of barley) would help readers.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; WEB includes an accurate metric/volume footnote for 'ephah'.",
+   "b_xref": null
+  },
+  "2:18": {
+   "ref": "Ruth 2:18",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Accurate; the shifting \"she\" subjects are as ambiguous as the Hebrew (Ruth brings out the leftover roasted grain). Naming Ruth would aid clarity.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; the unmarked subject switch back to Ruth mirrors the Hebrew.",
+   "b_xref": null
+  },
+  "2:19": {
+   "ref": "Ruth 2:19",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"noticed\" (makkirekh) is the right word — use it in 2:10 too.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and well-rendered.",
+   "b_xref": null
+  },
+  "2:20": {
+   "ref": "Ruth 2:20",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "First occurrence of go'el; rendering it \"near kinsmen\" hides the legal role (and its link to \"redeem\" in ch. 4) at the point the reader first needs it (G2).",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "ambiguity silently resolved"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "The relative clause אֲשֶׁר לֹא־עָזַב חַסְדּוֹ is famously ambiguous between the LORD (cf. Gen 24:27) and Boaz (cf. 2 Sam 2:5); WEB's punctuation locks 'who' onto the LORD without noting the alternative (see also G1, G5).",
+   "b_xref": "supported"
+  },
+  "2:21": {
+   "ref": "Ruth 2:21",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; WEB correctly keeps Ruth's \"young men\" (masculine) against Naomi's \"maidens\" in 2:22. \"Yes\" for gam ki ('he even said') is weak but acceptable.",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy",
+    "ambiguity silently resolved"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "גַּם כִּי is an additive exclamation ('What is more / He even said'), not 'Yes' (no yes/no question was asked); also masc. pl. הַנְּעָרִים may mean gender-inclusive 'workers' rather than specifically 'young men' (contrast 2:8, 2:22; see G3).",
+   "b_xref": "supported"
+  },
+  "2:22": {
+   "ref": "Ruth 2:22",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "In WEB's English \"they\" grammatically points back to the maidens (\"that they not harm you\"), which the Hebrew does not mean; the subject is indefinite people.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "In WEB's 'go out with his maidens, and that they not harm you', English 'they' misreads as referring back to 'his maidens', whereas Hebrew 3mp יִפְגְּעוּ is an indefinite masculine subject ('men/someone'; see G4).",
+   "b_xref": "supported"
+  },
+  "2:23": {
+   "ref": "Ruth 2:23",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful. See G4 on 'maidens'.",
+   "b_xref": null
+  },
+  "3:1": {
+   "ref": "Ruth 3:1",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Faithful; \"rest\" (manoah = settled security, i.e. a home/marriage) is opaque but keeps the link to 1:9 — a footnote would serve better than paraphrase.",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "Without 'house of a husband' (cf. 1:9), 'seek rest for you' sounds like leisure or sleep in modern English rather than marriage and household security (מָנוֹחַ).",
+   "b_xref": "supported"
+  },
+  "3:2": {
+   "ref": "Ruth 3:2",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"Behold\" (G1).",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "consistency"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "מֹדַעְתָּנוּ is from ידע (same root as מוֹדַע 'relative' in 2:1), not גֹּאֵל; rendering it 'kinsman' conflates it with WEB's term for גֹּאֵל (see also G2, G4).",
+   "b_xref": "supported"
+  },
+  "3:3": {
+   "ref": "Ruth 3:3",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Follows the qere (\"your garments\"; \"you go down\"); the ketiv weyaradti is probably an archaic 2fs spelling, not 'I will go down'. No change needed.",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'Anoint yourself' sounds liturgical in modern English for everyday cosmetic oil/perfume (סוך), and 'get dressed' obscures the sense of changing out of work/widow's attire into her best cloak/garments.",
+   "b_xref": "supported"
+  },
+  "3:4": {
+   "ref": "Ruth 3:4",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "\"Uncover his feet\" is the traditional rendering of margelotav ('place of the feet' or 'legs'); the term is deliberately suggestive and a footnote ('or legs') is advisable, but the rendering is defensible. Ketiv/qere handled correctly.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; 'uncover his feet' rightly preserves the literal Hebrew wording (and deliberate ambiguity) of מַרְגְּלֹתָיו; follows qere 2fs וְשָׁכָבְתְּ.",
+   "b_xref": null
+  },
+  "3:5": {
+   "ref": "Ruth 3:5",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; the qere-only \"to me\" (read but not written) adds nothing in English.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful (omitting qere-only 'to me' changes no meaning in English).",
+   "b_xref": null
+  },
+  "3:6": {
+   "ref": "Ruth 3:6",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and natural.",
+   "b_xref": null
+  },
+  "3:7": {
+   "ref": "Ruth 3:7",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Accurate; \"his heart was merry\" (lit. 'his heart was good') may suggest tipsiness to modern readers — \"he was in good spirits\" is safer. Not flagged.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and accurate.",
+   "b_xref": null
+  },
+  "3:8": {
+   "ref": "Ruth 3:8",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"turned himself\" is slightly dated. \"Behold\" (G1).",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful ('turned over' is smoother than 'turned himself', not an error). See G2 on 'behold'.",
+   "b_xref": null
+  },
+  "3:9": {
+   "ref": "Ruth 3:9",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy",
+    "consistency"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "\"Corner of your garment\" is correct in sense but severs Ruth's deliberate echo of Boaz's own blessing \"under whose wings\" (2:12); \"servant\" also collapses amah here vs shifhah in 2:13, and go'el is hidden (G2).",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "consistency",
+    "omission"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "While 'corner of your garment' is accurate for the marriage-protection idiom, it obscures the deliberate echo of 'under whose wings' (כְּנָפָיו, 2:12) without a note, and 'servant' flattens Ruth's shift from lower-status שִׁפְחָה (2:13) to marriageable אָמָה (see G1).",
+   "b_xref": "supported"
+  },
+  "3:10": {
+   "ref": "Ruth 3:10",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful (\"your latter hesed is better than the first\").",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'In the latter end than at the beginning' is an awkward ASV archaism for a simple comparison between Ruth's first and latest acts of חֶסֶד (see G5).",
+   "b_xref": "supported"
+  },
+  "3:11": {
+   "ref": "Ruth 3:11",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"worthy woman\" (eshet hayil) is good — the problem is in 2:1 and 4:11 (G8). \"All the city\" for 'all the gate of my people' is a fair idiom.",
+   "a_xref": null,
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Rendering אֶעֱשֶׂה־לָּךְ as 'do to you' instead of 'do for you' is archaic and sounds unintendedly ominous in modern English.",
+   "b_xref": "partially_supported"
+  },
+  "3:12": {
+   "ref": "Ruth 3:12",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; the ketiv-only 'im (written, not read) is correctly ignored. go'el rendering per G2.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful (ketiv-only אִם does not alter the sense). See G1 on 'near kinsman / kinsman'.",
+   "b_xref": null
+  },
+  "3:13": {
+   "ref": "Ruth 3:13",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "Four occurrences of one verb become three different paraphrases (\"perform the part of a kinsman\", \"do the kinsman's duty\", \"do the duty of a kinsman\"), obscuring that this is the same act of 'redeeming' negotiated in 4:4-6 (G2).",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy",
+    "consistency"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "In modern English 'if he will not' reads as simple future and loses the volitional verb יַחְפֹּץ ('is willing / wants to'); the fourfold 'do the kinsman's duty' also clashes with 'redeem' in ch. 4 (G1).",
+   "b_xref": "supported"
+  },
+  "3:14": {
+   "ref": "Ruth 3:14",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; qere \"his feet\" (plural) and \"before\" (beterem) followed.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful (follows qere מַרְגְּלוֹתָיו and בְּטֶרֶם; 'For he said' reasonably interprets וַיֹּאמֶר as explanatory).",
+   "b_xref": null
+  },
+  "3:15": {
+   "ref": "Ruth 3:15",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "WEB silently chooses the MT 'he' where the Vulgate (and KJV) read 'she', and supplies \"measures\" without marking it.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "'Mantle' is an archaism for מִטְפַּחַת ('shawl/cloak'); WEB rightly follows MT masculine וַיָּבֹא ('he went'), though the Vulgate/Syriac reading 'she went' merits a note in a Catholic edition.",
+   "b_xref": "supported"
+  },
+  "3:16": {
+   "ref": "Ruth 3:16",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "low",
+   "a_rationale": "Naomi literally asks 'Who are you?', probably meaning 'what is your status now?'; WEB's \"How did it go?\" is idiomatic but erases the question of Ruth's new identity.",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "ambiguity silently resolved"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Hebrew literally asks 'Who are you, my daughter?' (echoing Boaz's identical מִי־אָתְּ in 3:9); WEB renders the idiomatic sense 'How did it go?' without noting the literal question/status ambiguity.",
+   "b_xref": "supported"
+  },
+  "3:17": {
+   "ref": "Ruth 3:17",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"empty\" (reqam) correctly echoes 1:21. The qere-only \"to me\" is immaterial.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful (omitting qere-only 'to me' changes no meaning in English).",
+   "b_xref": null
+  },
+  "3:18": {
+   "ref": "Ruth 3:18",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful (\"sit\" = wait; \"how the matter will fall\").",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and idiomatic rendering of אֵיךְ יִפֹּל דָּבָר.",
+   "b_xref": null
+  },
+  "4:1": {
+   "ref": "Ruth 4:1",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "peloni almoni is a deliberate non-name — the man who will not preserve the dead man's name goes unnamed himself; WEB's \"friend\" (a change from ASV \"such a one\") erases the device.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "פְּלֹנִי אַלְמֹנִי means 'So-and-so / Such-and-such', not 'friend'; rendering it 'friend' invents warmth and erases the narrator's ironic anonymity for the man who refuses to preserve a dead kinsman's name (see G1, G2).",
+   "b_xref": "supported"
+  },
+  "4:2": {
+   "ref": "Ruth 4:2",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and clear.",
+   "b_xref": null
+  },
+  "4:3": {
+   "ref": "Ruth 4:3",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "\"Is selling\" for the perfect makhrah is an accepted reading (performative/imminent); \"our brother\" for 'ahinu (relative) is literal but understandable.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; inceptive/instantaneous perfect מָכְרָה properly describes a sale currently underway (confirmed by vv. 5, 9). See G1 on 'near kinsman'.",
+   "b_xref": null
+  },
+  "4:4": {
+   "ref": "Ruth 4:4",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "WEB silently adopts the 2nd-person reading over the Masoretic 3rd person; the choice is reasonable but should be visible.",
+   "a_xref": "supported",
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; follows the standard 2ms reading ('if you will not redeem', supported by versions and many MSS, vs. MT 3ms יִגְאַל). See G1 on 'redeem'.",
+   "b_xref": null
+  },
+  "4:5": {
+   "ref": "Ruth 4:5",
+   "a_verdict": "significant",
+   "a_final": "significant",
+   "a_issues": [
+    "accuracy",
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "WEB (following ASV \"thou must buy it also of Ruth\") makes Ruth a co-seller of the field, hiding the point of the verse — whoever takes the land takes on Ruth and the duty to raise an heir — which is what makes the nearer redeemer withdraw in 4:6 and what Boaz performs in 4:10.",
+   "a_xref": "supported",
+   "b_verdict": "significant",
+   "b_final": "significant",
+   "b_issues": [
+    "accuracy",
+    "ambiguity silently resolved"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "WEB's 'you must buy it also from Ruth' supplies an object ('it') and turns Ruth into a co-seller of real estate rather than the widow who must be married with the land (cf. 4:10), making the purpose clause and v. 6 refusal unintelligible; also hides the ketiv/qere crux (see G3).",
+   "b_xref": "supported"
+  },
+  "4:6": {
+   "ref": "Ruth 4:6",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "medium",
+   "a_rationale": "Accurate in substance; \"endanger\" is softer than 'ruin/impair' ('ashhit). Terminology per G2.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful (ketiv/qere on לִגְאָל is purely orthographic). See G1 on 'near kinsman' / 'redeem'.",
+   "b_xref": null
+  },
+  "4:7": {
+   "ref": "Ruth 4:7",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"formalizing transactions\" is a fair rendering of te'udah ('attestation').",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and well modernized ('way of formalizing transactions' for הַתְּעוּדָה). See G1 on 'redeeming'.",
+   "b_xref": null
+  },
+  "4:8": {
+   "ref": "Ruth 4:8",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful to MT (LXX adds 'and gave it to him').",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful to MT (LXX adds 'and gave it to him'). See G1 on 'near kinsman'.",
+   "b_xref": null
+  },
+  "4:9": {
+   "ref": "Ruth 4:9",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful, including the Hebrew order 'Chilion and Mahlon'.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and clear.",
+   "b_xref": null
+  },
+  "4:10": {
+   "ref": "Ruth 4:10",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "accuracy",
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "qanah is the same verb used for the field; \"purchased\" (ASV) implies Ruth is bought as property, a connotation the legal 'acquire' avoids while keeping the parallel with v. 9 (G7).",
+   "a_xref": "partially_supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "b_confidence": "medium",
+   "b_rationale": "Rendering קָנִיתִי as 'purchased' gives the broad legal verb קנה ('acquire/obtain') an anachronistically commercial ring when applied to Ruth (see G3).",
+   "b_xref": "not_addressed"
+  },
+  "4:11": {
+   "ref": "Ruth 4:11",
+   "a_verdict": "significant",
+   "a_final": "significant",
+   "a_issues": [
+    "accuracy"
+   ],
+   "a_confidence": "high",
+   "a_rationale": "WEB's \"and treat you worthily in Ephrathah\" makes the LORD the subject acting on Boaz, but va'aseh is an imperative addressed to Boaz himself; ASV had it right (\"do thou worthily\"), so this is a WEB modernization error. \"Which both\" for persons is also dated.",
+   "a_xref": "supported",
+   "b_verdict": "significant",
+   "b_final": "significant",
+   "b_issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "Both וַעֲשֵׂה and וּקְרָא are 2ms imperatives addressed to Boaz; WEB's 'and treat you worthily' (garbling ASV's 'do thou worthily') wrongly makes the LORD the subject, and 'which both built' is archaic/ungrammatical for people.",
+   "b_xref": "supported"
+  },
+  "4:12": {
+   "ref": "Ruth 4:12",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; WEB also notes literal 'seed' in a footnote.",
+   "b_xref": null
+  },
+  "4:13": {
+   "ref": "Ruth 4:13",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"went in to her\" is the standard euphemism and is clear enough.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful and clear.",
+   "b_xref": null
+  },
+  "4:14": {
+   "ref": "Ruth 4:14",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "The climax of the go'el theme: the newborn is Naomi's redeemer. \"Near kinsman\" reads as a mere genealogical fact and loses the theological payoff (G2).",
+   "a_xref": "supported",
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; note that גֹּאֵל here refers to the newborn child Obed, highlighting the awkwardness of 'near kinsman' (see G1).",
+   "b_xref": null
+  },
+  "4:15": {
+   "ref": "Ruth 4:15",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"restorer of life\" (meshiv nefesh) keeps the shuv/return motif.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and expressive rendering.",
+   "b_xref": null
+  },
+  "4:16": {
+   "ref": "Ruth 4:16",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "archaism",
+    "ambiguity silently resolved"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "'omenet is a guardian/foster-carer (cf. Num 11:12; 2 Sam 4:4), not a wet-nurse; modern \"nurse\" invites the wrong picture.",
+   "a_xref": "supported",
+   "b_verdict": "minor",
+   "b_final": "minor",
+   "b_issues": [
+    "archaism",
+    "accuracy"
+   ],
+   "b_confidence": "high",
+   "b_rationale": "'Bosom' is archaic for חֵיק ('lap/arms'), and 'became nurse to him' misleads modern readers into thinking of wet-nursing or medical nursing, whereas אֹמֶנֶת means caregiver/foster-mother.",
+   "b_xref": "supported"
+  },
+  "4:17": {
+   "ref": "Ruth 4:17",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful to the awkward double naming; only the closing quote/period order (\"Naomi”.\") is a typographic nit.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate and faithful.",
+   "b_xref": null
+  },
+  "4:18": {
+   "ref": "Ruth 4:18",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful; \"history of the generations\" is WEB's stock rendering of toledot.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful ('history of the generations' is slightly wordy for תּוֹלְדוֹת, accurate).",
+   "b_xref": null
+  },
+  "4:19": {
+   "ref": "Ruth 4:19",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate.",
+   "b_xref": null
+  },
+  "4:20": {
+   "ref": "Ruth 4:20",
+   "a_verdict": "minor",
+   "a_final": "minor",
+   "a_issues": [
+    "consistency"
+   ],
+   "a_confidence": "medium",
+   "a_rationale": "Hebrew spells the name Salmah here and Salmon in 4:21; WEB (with ASV) harmonizes silently. Low stakes, but a project that documents every decision should not erase source variation unannounced.",
+   "a_xref": "supported",
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Faithful; harmonizing MT spelling שַׂלְמָה to 'Salmon' matches v. 21, 1 Chr 2:11, LXX, Vulgate, and some Hebrew MSS.",
+   "b_xref": null
+  },
+  "4:21": {
+   "ref": "Ruth 4:21",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate.",
+   "b_xref": null
+  },
+  "4:22": {
+   "ref": "Ruth 4:22",
+   "a_verdict": "ok",
+   "a_final": "ok",
+   "a_issues": [],
+   "a_confidence": "high",
+   "a_rationale": "Faithful.",
+   "a_xref": null,
+   "b_verdict": "ok",
+   "b_final": "ok",
+   "b_issues": [],
+   "b_confidence": "high",
+   "b_rationale": "Accurate.",
+   "b_xref": null
+  }
+ },
+ "adjudications": {
+  "spotlights": [
+   {
+    "title": "Ruth 2:20 — Known earlier miss (CAUGHT by Gemini)",
+    "analysis": "**Yes — Gemini independently caught it.** In the earlier review, Claude flagged 2:20 `minor` solely for the first occurrence of *go'el* ('near kinsmen') and explicitly noted during its NET cross-check that it had missed the famous ambiguity in `אֲשֶׁר לֹא־עָזַב חַסְדּוֹ` ('who has not abandoned his kindness' — referring to **the LORD**, cf. Gen 24:27, or to **Boaz**, cf. 2 Sam 2:5). In its blind pass, Gemini flagged 2:20 `minor` (`ambiguity silently resolved`) specifically for that exact antecedent ambiguity (while deferring *go'el* and *chesed* to its global issues G1/G5). Because WEB's punctuation ('by the LORD, who has not abandoned...') steers English readers exclusively to the LORD without a footnote, Gemini's flag directly fills Claude's documented gap."
+   },
+   {
+    "title": "Ruth 1:18 — Earlier false positive (AVOIDED by Gemini)",
+    "analysis": "**Yes — Gemini avoided it cleanly.** Claude initially flagged 1:18 `minor` (`ambiguity silently resolved`, low confidence), arguing that WEB's 'she stopped urging her' over-interpreted literal `וַתֶּחְדַּל לְדַבֵּר אֵלֶיהָ` ('ceased to speak to her') and closed off a reading of silent estrangement; Claude then withdrew the flag to `ok` after NET (`not_supported`) confirmed WEB's rendering is the mainstream idiomatic sense. Gemini rated 1:18 `ok` from the start, noting the literal Hebrew ('ceased to speak to her') while recognizing that in the context of Naomi's persuasion in vv. 8–15 it idiomatically means 'stopped urging her'. The same pattern recurred at **1:21**, where Claude initially flagged MT `עָנָה בִי` ('testified against me') vs. LXX/Vulgate ('afflicted me') and downgraded it to `ok` after NET vindicated MT syntax, while Gemini rated 1:21 `ok` directly."
+   }
+  ],
+  "both_flagged_notes": {
+   "1:1": "Exact match (`minor`): both caught `לָגוּר` ('sojourn / live as a resident foreigner') flattened to 'went to live'.",
+   "1:6": "Exact match (`minor`): both caught archaic/misleading 'visited' for divine `פָקַד` ('came to the aid of').",
+   "1:13": "Exact match (`minor`): both caught disputed `מִכֶּם` silently resolved to 'for your sakes'; Gemini also flagged the lost `מַר` ('bitter') link to Mara (1:20) and stiff 'grieves me seriously'.",
+   "1:14": "Exact match (`minor`): both caught `דָּבְקָה` ('clung') weakened to 'stayed with'.",
+   "1:19": "Exact match (`minor`): both caught omitted 3fp subject `וַתֹּאמַרְנָה` ('the women asked') hidden behind 'they asked'.",
+   "2:1": "Exact match (`minor`): both caught archaic 'mighty man of wealth' narrowing `גִּבּוֹר חַיִל` and breaking the link to `אֵשֶׁת חַיִל` (3:11).",
+   "2:7": "Exact match (`minor`): both caught the notorious textual/syntactic crux `זֶה שִׁבְתָּהּ הַבַּיִת מְעָט` smoothed over without note (and 'house' for field shelter).",
+   "2:10": "Exact match (`minor`): both caught archaic 'take knowledge of me' (`לְהַכִּירֵנִי`), inconsistency with 'noticed' (2:19), and the `נכר` / `נָכְרִיָּה` wordplay.",
+   "2:14": "**Severity disagreement** (Claude `minor` vs. Gemini `significant`): both caught the exact same error — 3ms `וַיִּצְבָּט` ('he [Boaz] handed her') turned into plural 'they passed her', plus dated 'parched grain'. **Adjudication (borderline; slight edge to Gemini):** Claude cautiously kept `minor` because an impersonal 3ms ('one passed') is syntactically conceivable, whereas Gemini rated it `significant` because in context Boaz is the active host and changing 'he' to 'they' alters who performs a pivotal personal gesture. Either verdict puts it high on the revision list.",
+   "2:20": "**Complementary catches** (both `minor`): Claude flagged `גֹּאֵל` ('near kinsmen') and missed the `אֲשֶׁר` (LORD vs. Boaz) ambiguity; Gemini caught the `אֲשֶׁר` ambiguity and deferred `גֹּאֵל` to G1.",
+   "2:22": "Exact match (`minor`): both caught English 'that they not harm you' wrongly pointing back to 'his maidens' instead of Hebrew's indefinite 3mp `יִפְגְּעוּ`.",
+   "3:9": "Exact match (`minor`): both caught the lost `כָּנָף` ('wing' → 2:12) echo and the collapsed `אָמָה` vs. `שִׁפְחָה` (2:13) status distinction.",
+   "3:13": "**Complementary addition** (both `minor`): both flagged inconsistent paraphrases of `גָּאַל` vs. ch. 4; Gemini additionally caught modern English 'if he will not' dropping the volitional verb `יַחְפֹּץ` ('is not willing').",
+   "3:15": "**Complementary catches** (both `minor`): Claude flagged the unannotated MT ('he went') vs. Vulgate/Syriac ('she went') variant and supplied 'measures'; Gemini flagged archaic 'mantle' (`מִטְפַּחַת`) while also proposing a footnote for the 'he/she' variant.",
+   "3:16": "Exact match (`minor`): both caught literal `מִי־אַתְּ` ('Who are you?') silently resolved to 'How did it go?' without noting the status/identity nuance.",
+   "4:1": "Exact match (`minor`): both caught `פְּלֹנִי אַלְמֹנִי` ('So-and-so') erased by 'friend'.",
+   "4:5": "**Exact match (`significant`)**: both independently caught the headline mistranslation 'buy it also from Ruth' (turning Ruth into a co-seller of real estate) and the ketiv/qere crux.",
+   "4:10": "Exact match (`minor`): both caught overly commercial 'purchased' for legal `קָנִיתִי` ('acquired').",
+   "4:11": "**Exact match (`significant`)**: both independently caught WEB's botched modernization 'and treat you worthily' (making the LORD the subject of a 2ms imperative addressed to Boaz) plus archaic 'which both built'.",
+   "4:16": "Exact match (`minor`): both caught misleading 'became nurse to him' for caregiver/foster-mother `אֹמֶנֶת` (and Gemini also noted archaic 'bosom' for `חֵיק`)."
+  },
+  "only_a": {
+   "1:18": {
+    "winner": "Gemini right (Claude self-corrected)",
+    "reason": "Claude's initial flag was withdrawn to `ok` after NET cross-check (`not_supported`). Gemini correctly judged 'stopped urging her' faithful to contextual `לְדַבֵּר אֵלֶיהָ` on the first pass."
+   },
+   "1:21": {
+    "winner": "Gemini right on text (Claude self-corrected); footnote nice-to-have",
+    "reason": "Both models agreed after cross-check that MT Qal `עָנָה בִי` ('testified against me') is grammatically superior to LXX/Vulgate ('afflicted me'). Gemini avoided the false-positive initial flag, though Claude's note that a Catholic edition may footnote the Vulgate reading is helpful."
+   },
+   "4:4": {
+    "winner": "Claude right (slight edge)",
+    "reason": "Both models spotted MT's 3ms `וְאִם־לֹא יִגְאַל` ('if he will not redeem') vs. WEB's 2ms 'if you will not redeem'. Under this project's Principle 2 ('every decision is data'), silently departing from MT without a footnote warrants Claude's `minor` flag."
+   },
+   "4:14": {
+    "winner": "Tie / policy boundary (slight edge to Claude)",
+    "reason": "Both models made the exact same observation: calling newborn Obed a 'near kinsman' is jarring and loses the *go'el* climax. They differed only on taxonomy — Gemini strictly followed 'verses affected only by global issues are marked `ok`' (citing G1), whereas Claude promoted 4:14 to `minor` to highlight the payoff."
+   },
+   "4:20": {
+    "winner": "Claude right (slight edge, borderline)",
+    "reason": "Both models noted MT `שַׂלְמָה` (Salmah) vs. v. 21 `שַׂלְמוֹן` (Salmon). Harmonizing an orthographic name variant supported by LXX/Vulgate/some Heb MSS is standard in modern translations (Gemini's `ok`), but for a documentary edition that avoids silent harmonization, Claude's `minor` footnote flag is defensible."
+   }
+  },
+  "only_b": {
+   "1:15": {
+    "winner": "Split (slight edge to Claude)",
+    "reason": "`אֱלֹהֶיהָ` is morphologically plural ('her gods'), so Gemini's footnote suggestion is reasonable; however, NET itself argues singular Chemosh (plural of majesty) is probable, making WEB's 'her god' defensible without flagging."
+   },
+   "2:9": {
+    "winner": "Gemini right",
+    "reason": "Claude noticed both issues in its `ok` rationale yet passed the verse. In English, 'the field that *they* reap, and go after *them*' grammatically attaches 'them' to the male reapers, contradicting Hebrew's shift from 3mp `יִקְצֹרוּן` to 3fp `אַחֲרֵיהֶן`, and 'vessels' is archaic for drinking-water jars."
+   },
+   "2:21": {
+    "winner": "Split (slight edge to Gemini on `גַּם כִּי`)",
+    "reason": "Claude is right that preserving Ruth's masculine 'young men' (`הַנְּעָרִים`) sets up Naomi's feminine correction in 2:22; however, WEB's 'Yes' for additive `גַּם כִּי` ('What is more / He even said') is genuinely inaccurate (no yes/no question was asked), justifying a `minor` flag."
+   },
+   "3:1": {
+    "winner": "Gemini right",
+    "reason": "Even Claude acknowledged in its `ok` rationale that 'rest' (`מָנוֹחַ`) is opaque here. Unlike 1:9 (clarified by 'in the house of her husband'), 'seek rest for you' misleads modern readers into thinking of sleep/leisure; every major modern version (ESV, NIV, NRSV, NET, NABRE) renders 'home' or 'security'."
+   },
+   "3:2": {
+    "winner": "Gemini right (clear miss by Claude)",
+    "reason": "`מֹדַעְתָּנוּ` is from `ידע` (same root as `מוֹדַע` 'relative' in 2:1), not `גֹּאֵל`. Rendering it 'kinsman' conflates a distinct Hebrew root with WEB's term for `גֹּאֵל` and breaks internal consistency with 2:1 — a clean lexical catch Claude missed."
+   },
+   "3:3": {
+    "winner": "Gemini right (clear miss by Claude)",
+    "reason": "Claude checked only the ketiv/qere here and missed two real problems: 'anoint yourself' (`וָסַכְתְּ`) sounds liturgical/priestly in modern English for cosmetic perfumed oil, and 'get dressed' flattens changing out of work/widow's clothes into her best cloak/garments."
+   },
+   "3:10": {
+    "winner": "Gemini right (clear miss by Claude)",
+    "reason": "'In the latter end than at the beginning' is a textbook ASV archaism that sounds vaguely eschatological in modern English for a straightforward comparison ('this latest act of loyalty is greater than the first'). Claude overlooked it completely."
+   },
+   "3:11": {
+    "winner": "Gemini right (clear miss by Claude)",
+    "reason": "'I will do **to** you all that you say' (`אֶעֱשֶׂה־לָּךְ`) is archaic and sounds unintendedly ominous in modern English; it clearly means 'do **for** you all that you ask'. Claude missed this completely."
+   }
+  },
+  "takeaways": [
+   "**High reliability on major errors:** Both models independently converged on the two most severe mistranslations in Ruth (4:5 and 4:11) plus the 3ms/plural subject shift at 2:14, achieving **85.9% exact 3-class agreement** (73/85; κ = 0.677) and **87.1% binary agreement** (74/85; κ = 0.693) after cross-checking.",
+   "**Independent second pass catches real blind spots:** Gemini caught Claude's documented miss at 2:20 (`אֲשֶׁר` antecedent ambiguity), plus four clear chapter-3 omissions Claude passed as `ok` (3:2 `מֹדַעְתָּנוּ` 'kinsman' conflation, 3:3 'anoint/get dressed', 3:10 'in the latter end', 3:11 'do to you') and two chapter-2/3 clarity issues (2:9, 3:1) plus `יַחְפֹּץ` in 3:13 and 'mantle' in 3:15. Conversely, Claude caught silent MT departures/harmonizations that Gemini noted but left `ok` (4:4, 4:20, plus the textual-variant note at 3:15).",
+   "**Two models filter out false positives:** Both verses Claude had to withdraw after NET cross-checking (1:18 and 1:21) were already rated `ok` by Gemini, showing that single-model flags (especially low-confidence `ambiguity silently resolved` flags) deserve heightened scrutiny, whereas two-model consensus flags had **zero** `not_supported` results across both reviews (20/20 held up on cross-check).",
+   "**Policy boundaries explain much of the residual noise:** Several disagreements (4:14, 1:15, 2:9, 3:1, 4:20) were not disagreements about what the Hebrew says — both models saw the same Hebrew facts — but disagreements over threshold (flag `minor` vs. defer to global issue or `ok` with rationale note). Tightening the rubric on (a) silent departures from MT and (b) when global-issue verses also get verse-level flags will push agreement even higher."
+  ]
+ }
+}
