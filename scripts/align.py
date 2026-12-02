@@ -45,6 +45,8 @@ OSIS_NS = "{http://www.bibletechnologies.net/2003/OSIS/namespace}"
 # --------------------------------------------------------------------------
 
 FOOTNOTE_RE = re.compile(r"\\f\s+\+\s+(.*?)\\f\*", re.S)
+# cross-references: \x + \xo 2:6 \xt Amos 8:10\x*  (kept out of the verse text)
+XREF_RE = re.compile(r"\\x\s+\S+\s+(.*?)\\x\*", re.S)
 WORD_RE = re.compile(r"\\\+?w\s+([^|\\]*?)(?:\|[^\\]*?)?\\\+?w\*")
 
 
@@ -76,9 +78,13 @@ def parse_usfm(path: Path) -> dict[tuple[int, int], dict]:
         if current is None:
             return
         raw = " ".join(buf)
+        xrefs = [re.sub(r"\s+", " ", re.sub(r"\\x[ot]\s*", "", m.group(1))).strip() for m in XREF_RE.finditer(raw)]
+        raw = XREF_RE.sub("", raw)
         notes = [parse_footnote(m.group(1)) for m in FOOTNOTE_RE.finditer(raw)]
         body = FOOTNOTE_RE.sub("", raw)
         verses[current] = {"text": clean_usfm_inline(body), "footnotes": notes}
+        if xrefs:  # only present where the source has them (Ruth has none)
+            verses[current]["cross_references"] = xrefs
 
     for line in text.splitlines():
         line = line.strip()
