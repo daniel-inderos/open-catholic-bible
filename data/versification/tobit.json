@@ -1,0 +1,96 @@
+{
+ "book": "TOB",
+ "description": "Hand-maintained verse mapping for Tobit. WEB-C (and its base, the Revised Version 1895 Apocrypha) uses the older English (KJV/RV) verse division. Swete's and Rahlfs' Greek editions divide the short text (GI) differently at 1:6-7, 5:4-6:17, 7:8-18 and 8:8-9 (in chapters 5-7 the numbers themselves shift by one). Every WEB-C verse not listed under web_to_gi maps 1:1 to the GI verse with the same number. A segment is either a whole Greek verse or part of one, cut at an anchor phrase: 'from' = start at this phrase (inclusive), 'to' = stop before this phrase. Anchors are matched on words with punctuation stripped. Every Greek word of GI is assigned to exactly one WEB-C verse (align.py checks this), so a Greek clause that WEB-C does not translate stays attached to the nearest WEB-C verse and is visible to reviewers.",
+ "web_to_gi": {
+  "1:6": [{"ref": "1:6"}, {"ref": "1:7", "to": "τὴν δεκάτην ἐδίδουν"}],
+  "1:7": [{"ref": "1:7", "from": "τὴν δεκάτην ἐδίδουν"}],
+  "5:4": [{"ref": "5:4", "to": "καὶ οὐκ ᾔδει"}],
+  "5:5": [{"ref": "5:4", "from": "καὶ οὐκ ᾔδει"}, {"ref": "5:5"}],
+  "5:8": [{"ref": "5:8"}, {"ref": "5:9"}],
+  "5:9": [{"ref": "5:10"}],
+  "5:10": [{"ref": "5:11"}],
+  "5:11": [{"ref": "5:12"}],
+  "5:12": [{"ref": "5:13"}],
+  "5:13": [{"ref": "5:14"}],
+  "5:14": [{"ref": "5:15"}],
+  "5:15": [{"ref": "5:16"}],
+  "5:16": [{"ref": "5:17"}],
+  "5:17": [{"ref": "5:18"}],
+  "5:18": [{"ref": "5:19"}],
+  "5:19": [{"ref": "5:20"}],
+  "5:20": [{"ref": "5:21"}],
+  "5:21": [{"ref": "5:22"}],
+  "5:22": [{"ref": "6:1"}],
+  "6:1": [{"ref": "6:2"}],
+  "6:2": [{"ref": "6:3"}],
+  "6:3": [{"ref": "6:4"}],
+  "6:4": [{"ref": "6:5"}],
+  "6:5": [{"ref": "6:6"}],
+  "6:6": [{"ref": "6:7"}],
+  "6:7": [{"ref": "6:8"}],
+  "6:8": [{"ref": "6:9"}],
+  "6:9": [{"ref": "6:10"}],
+  "6:10": [{"ref": "6:11"}, {"ref": "6:12", "to": "ὅτι σοὶ ἐπιβάλλει"}],
+  "6:11": [{"ref": "6:12", "from": "ὅτι σοὶ ἐπιβάλλει", "to": "καὶ τὸ κοράσιον"}],
+  "6:12": [{"ref": "6:12", "from": "καὶ τὸ κοράσιον"}, {"ref": "6:13"}],
+  "6:13": [{"ref": "6:14"}],
+  "6:14": [{"ref": "6:15"}],
+  "6:15": [{"ref": "6:16"}],
+  "6:16": [{"ref": "6:17"}],
+  "6:17": [{"ref": "6:18"}],
+  "7:8": [{"ref": "7:8"}, {"ref": "7:9"}],
+  "7:9": [{"ref": "7:10", "to": "σοὶ γὰρ καθήκει"}],
+  "7:10": [{"ref": "7:10", "from": "σοὶ γὰρ καθήκει"}],
+  "7:11": [{"ref": "7:11", "to": "καὶ εἶπεν Ῥαγουήλ Κομίζου"}],
+  "7:12": [{"ref": "7:11", "from": "καὶ εἶπεν Ῥαγουήλ Κομίζου"}],
+  "7:13": [{"ref": "7:12"}],
+  "7:14": [{"ref": "7:13"}],
+  "7:15": [{"ref": "7:14"}],
+  "7:16": [{"ref": "7:15"}],
+  "7:17": [{"ref": "7:16"}],
+  "7:18": [{"ref": "7:17"}],
+  "8:8": [{"ref": "8:8"}, {"ref": "8:9", "to": "Καὶ ἀναστὰς Ῥαγουὴλ"}],
+  "8:9": [{"ref": "8:9", "from": "Καὶ ἀναστὰς Ῥαγουὴλ"}]
+ },
+ "gi_to_gii": {
+  "10:12": {
+   "refs": [
+    "10:12"
+   ],
+   "note": "GII 10:12 has a longer, differently ordered farewell (Raguel's and Edna's words) than GI 10:12."
+  },
+  "11:1": {
+   "refs": [
+    "10:13",
+    "11:1"
+   ],
+   "note": "GI 11:1 (Tobias sets out, blessing God and Raguel, and nears Nineveh) corresponds to GII 10:13 (departure and blessing) plus GII 11:1 (approach to Kaserin, opposite Nineveh)."
+  },
+  "11:19": {
+   "refs": [],
+   "note": "Swete's Sinaiticus text has no 11:19 (its 11:18 ends with the arrival of Achikar and Nabad); GI 11:19 (the seven-day wedding feast) is given no GII text here."
+  }
+ },
+ "gii_lacunae": {
+  "refs": [
+   "4:7",
+   "4:8",
+   "4:9",
+   "4:10",
+   "4:11",
+   "4:12",
+   "4:13",
+   "4:14",
+   "4:15",
+   "4:16",
+   "4:17",
+   "4:18",
+   "11:12",
+   "13:7",
+   "13:8",
+   "13:9"
+  ],
+  "note": "Codex Sinaiticus has two significant lacunae, 4:7-18 and 13:7-9 (NETS introduction), and no separate 11:12. Swete prints these verses empty. Modern GII-based translations (e.g. NRSV, NABRE) fill the gaps from GI or the Old Latin; this project leaves them empty."
+ },
+ "other_numbering": "The Vulgate (and Douay-Rheims) Tobit is a different, freer text with its own, longer numbering (e.g. Vulgate Tob 3 has 25 verses, 6 has 22, 14 has 17); it cannot be mapped verse-for-verse onto the Greek and is not used here. NABRE/NRSV follow GII and the Göttingen/Rahlfs numbering, so their 6:1-18 and 7:1-17 match Swete's numbers, not WEB-C's."
+}

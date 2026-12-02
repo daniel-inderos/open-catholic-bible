@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 # NET Bible notes are copyrighted: never commit fetched copies
 scratch/
+
+# Opt-in Rahlfs-based morphology: unclear license chain, never commit (see LICENSES.md)
+sources/lxx-morph/
+data/local/

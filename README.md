@@ -4,7 +4,7 @@ An open, AI-assisted, modern-English **Catholic Bible (73 books)** released into
 
 The starting point is the **World English Bible, Catholic Edition** (WEB-C), which is already public domain. Rather than translating from scratch, the project reviews WEB-C verse by verse against the original-language texts, records what the original actually says, flags where the English drifts, archaizes or silently resolves an ambiguity, and proposes revisions — with the reasoning and the evidence saved as data alongside the text.
 
-> **Status:** pilot on one book, **Ruth** (4 chapters, 85 verses). Nothing here is a finished translation. All review output is an AI-assisted first pass that needs human (ideally credentialed) review.
+> **Status:** pilot on two books: **Ruth** (Hebrew; 4 chapters, 85 verses) and **Tobit** (Greek, deuterocanonical; 14 chapters, 244 verses). Nothing here is a finished translation. All review output is an AI-assisted first pass that needs human (ideally credentialed) review.
 
 ## What is in the pilot
 
@@ -21,11 +21,28 @@ The starting point is the **World English Bible, Catholic Edition** (WEB-C), whi
 | `reviews/ruth.review.md` | Generated: readable report. **Start here.** |
 | `LICENSES.md` | Licenses of every input and of this project's own work. |
 
+### Tobit (Greek)
+
+| Path | What it is |
+|---|---|
+| `sources/web-c/41-TOBeng-web-c.usfm` | WEB-C Tobit (public domain). |
+| `sources/rv1895/` | Revised Version 1895 Apocrypha, Tobit: **WEB-C's base text** (public domain). |
+| `sources/swete/Tobit.GI-B.tsv`, `Tobit.GII-S.tsv` | Swete's Greek Tobit, both forms: GI (short text, Codex Vaticanus) and GII (long text, Codex Sinaiticus), extracted from eliranwong/LXX-Swete-1930 (GPL-3.0) by `scripts/extract_swete.py`. |
+| `sources/first1kgreek/` | First1KGreek TEI of Swete's Tobit (CC BY-SA 4.0), used for Swete's apparatus (Alexandrinus readings etc.). |
+| `sources/SHA256SUMS.tobit` | Checksums verified by `fetch_sources.sh`. |
+| `data/versification/tobit.json` | **Hand-maintained verse mapping** WEB-C ↔ GI ↔ GII (see below). |
+| `data/tobit.aligned.json` | One record per WEB-C verse: WEB-C text + notes, RV 1895 text, the GI Greek it translates (with segments and Swete apparatus), the GII Greek where extant, and a versification note. |
+
+**Which Greek does WEB-C translate?** The **short text, GI** (Vaticanus/Alexandrinus). WEB-C's Tobit is a light modernization of the RV 1895 Apocrypha (same verse division, same marginal notes), and the RV, like the KJV, follows GI. Most modern Catholic translations (NABRE, NJB; also NRSV) follow the long text, **GII** (Sinaiticus), which Qumran supports. Reviews therefore judge WEB-C against GI, note where GII differs, and flag any place where WEB-C silently mixes in GII (or Vulgate) readings.
+
+**Morphology:** not included in committed data. The only Tobit morphology found derives from the CATSS/Rahlfs text, whose license chain is not open (see `LICENSES.md`). Opt-in local use: `scripts/fetch_sources.sh --with-morph` then `python3 scripts/align.py --book TOB --morph-dir sources/lxx-morph` (writes git-ignored `data/local/`).
+
 ## Reproduce
 
 ```sh
 scripts/fetch_sources.sh          # optional: sources are already committed
 python3 scripts/align.py          # -> data/ruth.aligned.json
+python3 scripts/align.py --book TOB   # -> data/tobit.aligned.json
 python3 scripts/build_review.py   # -> reviews/ruth.review.{json,md}
 ```
 
@@ -55,7 +72,9 @@ Issues that recur across a book (e.g. how to render *go'el*, "Behold") are recor
 
 ## Versification
 
-Ruth's English and Hebrew verse numbers coincide, so `align.py` maps 1:1. Many books (Psalms titles, Joel, Malachi, Daniel, Esther with Greek additions, etc.) differ; a mapping table must be added before scaling.
+Ruth's English and Hebrew verse numbers coincide, so `align.py` maps 1:1. Many books (Psalms titles, Joel, Malachi, Daniel, Esther with Greek additions, etc.) differ.
+
+**Tobit** uses an explicit table, `data/versification/tobit.json`. WEB-C (via the RV/KJV) divides verses differently from Swete/Rahlfs/Göttingen (whose numbers NETS, NABRE and NRSV share) at **1:6-7, 5:4-6:17, 7:8-18 and 8:8-9**: e.g. Greek 6:1 ("and she stopped weeping") is WEB-C 5:22, so WEB-C 6:1-17 = Greek 6:2-18, and WEB-C splits Greek 7:10 and 7:11 in two each. Splits are made at anchor phrases in the Greek, and `align.py` checks that every Greek word is assigned to exactly one WEB-C verse, so nothing can silently drop out. GII (Sinaiticus) follows GI's numbers except where noted in the table (GI 11:1 = GII 10:13 + 11:1; no GII 11:19); its lacunae (4:7-18, 11:12, 13:7-9) are kept as empty, not filled. The Vulgate/Douay Tobit is a different text with its own numbering and is not mapped.
 
 ## Name
 
