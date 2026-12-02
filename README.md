@@ -53,12 +53,13 @@ Python 3.9+, standard library only.
 Each verse gets:
 
 - **verdict** — `ok` (faithful; no change needed), `minor` (defensible but improvable), `significant` (the English conveys a different meaning from the Hebrew);
-- **issue types** — `accuracy`, `omission`, `ambiguity silently resolved`, `archaism`, `consistency`;
-- **hebrew_literal** — what the Hebrew says, as literally as is readable (for flagged verses);
+- **issue types** — `accuracy`, `omission`, `ambiguity silently resolved`, `archaism`, `consistency`, `silent recension mixing` (Greek books);
+- **hebrew_literal** / **greek_literal** — what the Hebrew/Greek says, as literally as is readable (for flagged verses);
 - **suggested_revision** and a one-line **rationale**;
 - **confidence** — `high` / `medium` / `low`;
 - **cross_check** — whether an independent scholarly source (for the pilot: NET Bible translators' and text-critical notes) supports the flag: `supported`, `partially_supported`, `not_supported`, `not_addressed`;
 - **final_verdict** — the verdict after the cross-check (a flag that did not hold up is downgraded, but kept on record).
+- **recension** (Greek books with two text forms, i.e. Tobit) — `follows`: which Greek form WEB-C's wording follows here (`GI` = Vaticanus short text; `GI-A` = a GI reading attested by Alexandrinus/other GI witnesses rather than Vaticanus; `GII` = the Sinaiticus long text; `mixed`; `other`, e.g. Vulgate or no Greek support), `gii_differs` (`same`/`minor`/`substantial`/`absent`) and a `note`. Accuracy is judged against GI; WEB-C silently importing a GII (or Vulgate) reading is itself a flag (issue type `silent recension mixing`). Tobit cross-checks use **NETS** (Di Lella's parallel GI/GII translation), cited and paraphrased only.
 
 Issues that recur across a book (e.g. how to render *go'el*, "Behold") are recorded once as **global issues** (`G1`, `G2`, …) and referenced from each verse, so they can be settled as translation policy rather than re-litigated verse by verse.
 

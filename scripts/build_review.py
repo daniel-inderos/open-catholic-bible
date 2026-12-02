@@ -9,6 +9,15 @@ Usage:
         --json-out reviews/ruth.review.json \
         --md-out reviews/ruth.review.md
 
+Greek books (Tobit) use the same command with the Tobit paths, e.g.
+    python3 scripts/build_review.py \
+        --aligned data/tobit.aligned.json \
+        --annotations reviews/claude-opus-5-5/tobit.annotations.json \
+        --json-out reviews/claude-opus-5-5/tobit.review.json \
+        --md-out reviews/claude-opus-5-5/tobit.review.md
+The language is detected from the aligned file (records with "greek" vs
+"hebrew"). Greek reviews must also give a `recension` object per verse.
+
 The annotations file is the only hand-edited input. Source texts always come
 from data/*.aligned.json so a review can never silently drift from the sources.
 """
@@ -21,14 +30,29 @@ from collections import Counter
 from pathlib import Path
 
 VERDICTS = {"ok", "minor", "significant"}
-ISSUES = {"accuracy", "omission", "ambiguity silently resolved", "archaism", "consistency"}
+ISSUES = {"accuracy", "omission", "ambiguity silently resolved", "archaism", "consistency",
+          "silent recension mixing"}
+# Greek books with two text forms (Tobit): which form WEB-C's wording follows, and how far GII differs
+REC_FOLLOWS = {"GI", "GI-A", "GII", "mixed", "other"}
+REC_GII = {"same", "minor", "substantial", "absent"}
 XREF = {"supported", "partially_supported", "not_supported", "not_addressed"}
 CONF = {"high", "medium", "low"}
 NET_URL = "https://netbible.org/bible/{book}+{chapter}"
 
 
-def validate(key: str, a: dict, globals_: dict) -> list[str]:
+def validate(key: str, a: dict, globals_: dict, greek: bool = False) -> list[str]:
     errs = []
+    if greek:
+        rec = a.get("recension")
+        if not isinstance(rec, dict):
+            errs.append(f"{key}: Greek review needs a recension object")
+        else:
+            if rec.get("follows") not in REC_FOLLOWS:
+                errs.append(f"{key}: bad recension.follows {rec.get('follows')!r}")
+            if rec.get("gii_differs") not in REC_GII:
+                errs.append(f"{key}: bad recension.gii_differs {rec.get('gii_differs')!r}")
+            if (rec.get("follows") != "GI" or rec.get("gii_differs") == "substantial") and not rec.get("note"):
+                errs.append(f"{key}: recension note required when follows != GI or GII differs substantially")
     if a.get("verdict") not in VERDICTS:
         errs.append(f"{key}: bad verdict {a.get('verdict')!r}")
     if a.get("final_verdict", a.get("verdict")) not in VERDICTS:
@@ -50,7 +74,23 @@ def validate(key: str, a: dict, globals_: dict) -> list[str]:
     return errs
 
 
+def is_greek(aligned: dict) -> bool:
+    return bool(aligned["verses"]) and "greek" in aligned["verses"][0]
+
+
+BOOK_NAMES = {"RUT": "Ruth", "TOB": "Tobit"}
+
+
+def xref_source(ann: dict, book: str) -> dict:
+    """Cross-check source: annotations may name one; Ruth's default is the NET Bible."""
+    if ann.get("cross_check_source"):
+        return ann["cross_check_source"]
+    return {"name": "NET Bible translators' and text-critical notes", "short": "NET", "url": NET_URL}
+
+
 def build(aligned: dict, ann: dict) -> list[dict]:
+    if is_greek(aligned):
+        return build_greek(aligned, ann)
     globals_ = ann["global_issues"]
     errs: list[str] = []
     records = []
@@ -94,11 +134,65 @@ def build(aligned: dict, ann: dict) -> list[dict]:
     return records
 
 
+def build_greek(aligned: dict, ann: dict) -> list[dict]:
+    globals_ = ann["global_issues"]
+    src = xref_source(ann, aligned["book"])
+    errs: list[str] = []
+    records = []
+    for v in aligned["verses"]:
+        key = f"{v['chapter']}:{v['verse']}"
+        a = ann["verses"].get(key)
+        if a is None:
+            errs.append(f"{key}: no annotation")
+            continue
+        errs += validate(key, a, globals_, greek=True)
+        g, o = v["greek"], v["greek_other"]
+        xref = a.get("xref")
+        records.append({
+            "ref": v["ref"],
+            "chapter": v["chapter"],
+            "verse": v["verse"],
+            "web_text": v["web"]["text"],
+            "rv1895_text": v["rv1895"]["text"],
+            "greek_form": g["form"],
+            "greek_refs": g["refs"],
+            "greek_text": g["text"],
+            "greek_apparatus": g["apparatus"],
+            "greek_other_form": o["form"],
+            "greek_other_refs": o["refs"],
+            "greek_other_status": o["status"],
+            "greek_other_text": o["text"],
+            "versification_note": v["versification_note"],
+            "verdict": a["verdict"],
+            "final_verdict": a.get("final_verdict", a["verdict"]),
+            "issue_types": a.get("issues", []),
+            "confidence": a["confidence"],
+            "greek_literal": a.get("literal"),
+            "suggested_revision": a.get("suggested"),
+            "rationale": a["rationale"],
+            "recension": a.get("recension"),
+            "global_issues": a.get("global", []),
+            "cross_check": None if not xref else {
+                "source": src["name"],
+                "url": src["url"],
+                "result": xref["result"],
+                "note": xref["note"],
+            },
+        })
+    extra = set(ann["verses"]) - {f"{v['chapter']}:{v['verse']}" for v in aligned["verses"]}
+    errs += [f"{k}: annotation has no matching verse" for k in sorted(extra)]
+    if errs:
+        sys.exit("annotation errors:\n  " + "\n  ".join(errs))
+    return records
+
+
 def md_escape(s: str | None) -> str:
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
 
-def render_md(records: list[dict], ann: dict) -> str:
+def render_md(records: list[dict], ann: dict, aligned: dict | None = None) -> str:
+    if aligned is not None and is_greek(aligned):
+        return render_md_greek(records, ann, aligned)
     init = Counter(r["verdict"] for r in records)
     final = Counter(r["final_verdict"] for r in records)
     flagged = [r for r in records if r["verdict"] != "ok"]
@@ -172,6 +266,112 @@ def render_md(records: list[dict], ann: dict) -> str:
     return "\n".join(out)
 
 
+def render_md_greek(records: list[dict], ann: dict, aligned: dict) -> str:
+    book = BOOK_NAMES.get(aligned["book"], aligned["book"])
+    src = xref_source(ann, aligned["book"])
+    short = src.get("short", "cross-check")
+    init = Counter(r["verdict"] for r in records)
+    final = Counter(r["final_verdict"] for r in records)
+    flagged = [r for r in records if r["verdict"] != "ok"]
+    xr = Counter(r["cross_check"]["result"] for r in flagged)
+    issues = Counter(i for r in flagged for i in r["issue_types"])
+    follows = Counter(r["recension"]["follows"] for r in records)
+    gii = Counter(r["recension"]["gii_differs"] for r in records)
+    stem = Path(ann.get("_json_name", f"{book.lower()}.review.json")).name
+    out: list[str] = []
+    w = out.append
+    w(f"# {book} — verse-by-verse review of the WEB Catholic Edition against the Greek\n")
+    w(f"*{ann['reviewer']}*\n")
+    w(f"> **Status: draft.** This is an AI-assisted first pass intended to be checked by human reviewers. "
+      f"Every flag cites the Greek and records whether an independent scholarly source ({short}) supports it. "
+      "Nothing here has been applied to the text.\n")
+    w("## Method\n")
+    w(ann["method"] + "\n")
+    w("- **English:** World English Bible, Catholic Edition (`eng-web-c`, public domain), a modernization of the Revised Version 1895 Apocrypha (also shown per verse).")
+    w(f"- **Greek judged against:** {aligned['greek_form_followed']['form']} — Swete's Codex Vaticanus text, with Swete's apparatus (Alexandrinus etc.). "
+      "The long text (GII, Codex Sinaiticus) is shown for comparison.")
+    w(f"- **Cross-check:** {src['name']} ({src['url']}). Cited/paraphrased, not reproduced.")
+    w(f"- **Machine-readable output:** [`{stem}`]({stem}) (one record per verse). Source of judgments: "
+      f"[`{stem.replace('.review.json', '.annotations.json')}`]({stem.replace('.review.json', '.annotations.json')}).\n")
+
+    w("## Summary\n")
+    w("| Verdict | Initial (AI pass) | After cross-check |")
+    w("|---|---:|---:|")
+    for v in ("ok", "minor", "significant"):
+        w(f"| {v} | {init[v]} | {final[v]} |")
+    w(f"| **total** | **{len(records)}** | **{len(records)}** |\n")
+    w("| Cross-check result (flagged verses) | Count |")
+    w("|---|---:|")
+    for k in ("supported", "partially_supported", "not_supported", "not_addressed"):
+        w(f"| {k.replace('_', ' ')} | {xr[k]} |")
+    w("")
+    w("| Issue type (flagged verses; a verse can have several) | Count |")
+    w("|---|---:|")
+    for k, n in issues.most_common():
+        w(f"| {k} | {n} |")
+    w("")
+    w("| Recension: WEB-C wording follows | Verses |   | GII (Sinaiticus) differs | Verses |")
+    w("|---|---:|---|---|---:|")
+    fk = ["GI", "GI-A", "GII", "mixed", "other"]
+    gk = ["same", "minor", "substantial", "absent"]
+    for i in range(max(len(fk), len(gk))):
+        a = f"{fk[i]} | {follows[fk[i]]}" if i < len(fk) else " | "
+        b = f"{gk[i]} | {gii[gk[i]]}" if i < len(gk) else " | "
+        w(f"| {a} |   | {b} |")
+    w("")
+    not_gi = [r for r in records if r["recension"]["follows"] != "GI"]
+    if not_gi:
+        w("### Where WEB-C does not simply follow Vaticanus (GI)\n")
+        for r in not_gi:
+            w(f"- **{r['chapter']}:{r['verse']}** ({r['recension']['follows']}): {r['recension']['note']}")
+        w("")
+
+    w("## Book-wide issues\n")
+    w("These recur across many verses and are better decided once, as a translation-policy question, than verse by verse. "
+      "Verses affected only by these are marked *ok*.\n")
+    for gid, g in ann["global_issues"].items():
+        w(f"### {gid}. {g['title']}  ")
+        w(f"*{g['issue_type']}* · verses: {', '.join(g['verses'])}\n")
+        w(g["note"] + "\n")
+
+    w("## Flagged verses\n")
+    for r in flagged:
+        tag = r["verdict"].upper()
+        if r["final_verdict"] != r["verdict"]:
+            tag += f" → {r['final_verdict'].upper()} after cross-check"
+        w(f"### {r['ref']} — {tag}\n")
+        w(f"*Issue:* {', '.join(r['issue_types'])} · *confidence:* {r['confidence']}"
+          + (f" · *see also:* {', '.join(r['global_issues'])}" if r["global_issues"] else "") + "\n")
+        w(f"- **WEB-C:** {r['web_text']}")
+        if r["versification_note"]:
+            w(f"  - *Versification:* {r['versification_note']}")
+        w(f"- **Greek (GI {', '.join(r['greek_refs'])}):** {r['greek_text']}")
+        for ap in r["greek_apparatus"]:
+            w(f"  - Swete apparatus {ap['ref']}: `{ap['text']}`")
+        if r["greek_other_text"]:
+            w(f"- **GII (Sinaiticus {', '.join(r['greek_other_refs'])}):** {r['greek_other_text']}")
+        else:
+            w("- **GII (Sinaiticus):** not extant")
+        w(f"- **Greek, literally:** {r['greek_literal']}")
+        w(f"- **Suggested:** {r['suggested_revision']}")
+        w(f"- **Why:** {r['rationale']}")
+        rec = r["recension"]
+        w(f"- **Recension:** WEB-C follows {rec['follows']}; GII differs: {rec['gii_differs']}." + (f" {rec['note']}" if rec.get("note") else ""))
+        cc = r["cross_check"]
+        w(f"- **Cross-check ([{short}]({cc['url']})): {cc['result'].replace('_', ' ')}.** {cc['note']}\n")
+
+    w("## All verses\n")
+    w("| Ref | Verdict | Final | Issue | Recension | Rationale |")
+    w("|---|---|---|---|---|---|")
+    for r in records:
+        rec = r["recension"]
+        w(f"| {r['chapter']}:{r['verse']} | {r['verdict']} | {r['final_verdict']} | "
+          f"{md_escape(', '.join(r['issue_types']) or ('(' + ', '.join(r['global_issues']) + ')' if r['global_issues'] else ''))} | "
+          f"{rec['follows']} / GII {rec['gii_differs']} | {md_escape(r['rationale'])} |")
+    w("")
+    return "\n".join(out)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aligned", type=Path, default=Path("data/ruth.aligned.json"))
@@ -184,15 +384,21 @@ def main(argv=None) -> int:
     ann = json.loads(args.annotations.read_text(encoding="utf-8"))
     records = build(aligned, ann)
 
-    args.json_out.write_text(json.dumps({
+    out = {
         "book": aligned["book"],
         "reviewer": ann["reviewer"],
         "method": ann["method"],
         "sources": aligned["sources"],
         "global_issues": ann["global_issues"],
         "verses": records,
-    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    args.md_out.write_text(render_md(records, ann), encoding="utf-8")
+    }
+    if is_greek(aligned):
+        out["greek_form_followed"] = aligned["greek_form_followed"]
+        out["cross_check_source"] = xref_source(ann, aligned["book"])
+        ann = {**ann, "_json_name": str(args.json_out)}
+    args.json_out.parent.mkdir(parents=True, exist_ok=True)
+    args.json_out.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    args.md_out.write_text(render_md(records, ann, aligned), encoding="utf-8")
     c = Counter(r["final_verdict"] for r in records)
     print(f"wrote {args.json_out} and {args.md_out}: {len(records)} verses, final verdicts {dict(c)}")
     return 0
