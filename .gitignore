@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# NET Bible notes are copyrighted: never commit fetched copies
+scratch/

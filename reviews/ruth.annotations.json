@@ -1,0 +1,1000 @@
+{
+  "book": "RUT",
+  "reviewer": "AI-assisted pass (Claude Opus 5.5), 2026-12-02 — requires human review",
+  "method": "Each verse of WEB-C compared against OSHB/WLC (reading text = qere). Verdicts: ok = faithful, no change needed; minor = defensible but improvable (nuance, archaism, consistency, unannotated choice); significant = English conveys a different meaning from the Hebrew. Flags were then cross-checked against NET Bible translator/text-critical notes (netbible.org) and, where relevant, the ASV 1901 that WEB revises.",
+  "global_issues": {
+    "G1": {
+      "title": "hinneh rendered \"Behold\"",
+      "issue_type": "archaism",
+      "verses": [
+        "1:15",
+        "2:4",
+        "3:2",
+        "3:8",
+        "4:1"
+      ],
+      "note": "WEB keeps \"Behold\" (and footnotes it at 1:15). In narrative it marks a shift of viewpoint/surprise: \"just then\", \"look\", \"there was\". Decide once, book-wide."
+    },
+    "G2": {
+      "title": "go'el / ga'al (redeemer / redeem) split across several English words",
+      "issue_type": "consistency",
+      "verses": [
+        "2:20",
+        "3:9",
+        "3:12",
+        "3:13",
+        "4:1",
+        "4:3",
+        "4:4",
+        "4:6",
+        "4:7",
+        "4:8",
+        "4:14"
+      ],
+      "note": "One Hebrew root (g-'-l) is rendered \"near kinsman\", \"kinsman\", \"perform the part of a kinsman\", \"do the kinsman's duty\", \"redeem\", \"right of redemption\". The book's argument turns on this root (land redemption + levirate-style marriage + the child as Naomi's go'el in 4:14). Recommend \"redeemer\"/\"redeem\" throughout with a one-time footnote (\"a relative with the right and duty to buy back family land and protect the family line\")."
+    },
+    "G3": {
+      "title": "hesed rendered \"kindly/kindness\"",
+      "issue_type": "accuracy (nuance)",
+      "verses": [
+        "1:8",
+        "2:20",
+        "3:10"
+      ],
+      "note": "WEB is consistent, which is good. \"Kindness\" undersells covenant loyalty; consider \"faithful kindness\" or \"loyalty\" with a glossary entry. Low priority."
+    },
+    "G4": {
+      "title": "\"Bethlehem Judah\"",
+      "issue_type": "archaism",
+      "verses": [
+        "1:1",
+        "1:2"
+      ],
+      "note": "Reads like a double-barrelled place name; Hebrew bet lehem yehudah = Bethlehem in Judah (distinguishing it from Bethlehem in Zebulun)."
+    },
+    "G5": {
+      "title": "na'ar / na'arah family (young man / young woman / workers)",
+      "issue_type": "consistency",
+      "verses": [
+        "2:5",
+        "2:6",
+        "2:8",
+        "2:9",
+        "2:15",
+        "2:21",
+        "2:22",
+        "2:23",
+        "3:2",
+        "4:12"
+      ],
+      "note": "WEB uses \"young lady\", \"lady\", \"maidens\", \"young woman\", \"servant\", \"young men\". Hebrew uses one family of words; the narrator's play between Boaz's young men and young women (2:21-22) matters. Suggest \"young woman\" (2:5-6, 4:12), \"young women\" for the female workers, \"young men\" for the male workers, \"foreman\" for the na'ar in charge (2:5-6)."
+    },
+    "G6": {
+      "title": "davaq (cling / keep close)",
+      "issue_type": "consistency",
+      "verses": [
+        "1:14",
+        "2:8",
+        "2:21",
+        "2:23"
+      ],
+      "note": "Same verb: \"stayed with\" (1:14) vs \"stay close\" (2:8, 2:21, 2:23). The 1:14 rendering is the weak link; see 1:14."
+    },
+    "G7": {
+      "title": "qanah rendered \"buy\" / \"purchased\"",
+      "issue_type": "consistency",
+      "verses": [
+        "4:4",
+        "4:5",
+        "4:8",
+        "4:9",
+        "4:10"
+      ],
+      "note": "\"Acquire\" covers both the field and the marriage without implying Ruth is bought; see 4:10."
+    },
+    "G8": {
+      "title": "hayil (worth / strength / substance)",
+      "issue_type": "consistency",
+      "verses": [
+        "2:1",
+        "3:11",
+        "4:11"
+      ],
+      "note": "Boaz is an ish gibbor hayil (2:1), Ruth an eshet hayil (3:11), and the elders bless Boaz to 'do hayil' (4:11). WEB: \"mighty man of wealth\" / \"worthy woman\" / \"treat you worthily\" — the pairing of Boaz and Ruth is lost."
+    }
+  },
+  "verses": {
+    "1:1": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy",
+        "archaism"
+      ],
+      "confidence": "medium",
+      "literal": "And it was in the days of the judging of the judges, and there was a famine in the land; and a man went from Bethlehem of Judah to sojourn (lagur) in the fields of Moab — he, his wife and his two sons.",
+      "suggested": "In the days when the judges ruled, there was a famine in the land, and a man from Bethlehem in Judah went to live as a resident alien in the country of Moab, he and his wife and his two sons.",
+      "rationale": "\"Went to live\" drops the legal sense of gur (to reside as a foreigner), which frames the whole book's foreigner theme; \"Bethlehem Judah\" is an archaism (G4).",
+      "global": [
+        "G4"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET renders \"to live as a resident foreigner\" and its note discusses gur as (temporary or permanent) residence as a foreigner; also notes LXX omits \"two\"."
+      }
+    },
+    "1:2": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; only the book-wide \"Bethlehem Judah\" archaism (G4).",
+      "global": [
+        "G4"
+      ]
+    },
+    "1:3": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; Hebrew \"she was left, she and her two sons\" is adequately rendered."
+    },
+    "1:4": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "\"Took for themselves wives of the women of Moab\" is wordy but accurate (lit. \"lifted for themselves Moabite wives\")."
+    },
+    "1:5": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful. Hebrew gam (\"also\") is only implicit; \"children\" (yeladeha) correctly preserves the word later echoed in 4:16 (\"the child\")."
+    },
+    "1:6": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "confidence": "medium",
+      "literal": "...for she had heard in the fields of Moab that YHWH had attended to (paqad) his people, to give them bread/food.",
+      "suggested": "...for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them food.",
+      "rationale": "\"Visited\" (paqad) now reads as a social call; the sense is 'took note of and acted for'. \"Bread\" is defensible (Bethlehem = 'house of bread' wordplay) and could be kept.",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET lists \"visited\" as the KJV/ASV/NASB/RSV option among several and itself chooses \"shown concern\"; it does not call \"visited\" wrong."
+      }
+    },
+    "1:7": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "1:8": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; ketiv ya'aseh / qere ya'as (jussive) makes no translational difference. \"Deal kindly\" = 'asah hesed (G3).",
+      "global": [
+        "G3"
+      ]
+    },
+    "1:9": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"rest\" (menuhah) is worth keeping because it links to manoah in 3:1."
+    },
+    "1:10": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful (ki = 'no, rather')."
+    },
+    "1:11": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "1:12": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful rendering of the stacked hypotheticals."
+    },
+    "1:13": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "...No, my daughters, for it is very bitter to me from you (ki mar li me'od mikkem), for the hand of YHWH has gone out against me.",
+      "suggested": "...No, my daughters; my bitterness is too much for you to share, for the LORD's hand has gone out against me. [fn: Or \"it is far more bitter for me than for you\" or \"I am very grieved for your sake\"]",
+      "rationale": "mikkem is famously ambiguous (comparative 'more than you', causal 'because of you', or 'too much for you'); WEB silently takes the KJV/ASV causal reading.",
+      "xref": {
+        "result": "supported",
+        "note": "NET's note lists three readings and argues the KJV/ASV-type reading WEB follows fits the context worst; prefers \"my bitterness is too much for you\" (cf. NAB, NRSV)."
+      }
+    },
+    "1:14": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy",
+        "consistency"
+      ],
+      "confidence": "high",
+      "literal": "...but Ruth clung (davqah) to her.",
+      "suggested": "...but Ruth clung to her.",
+      "rationale": "davaq is a strong commitment verb (cf. Gen 2:24); \"stayed with\" flattens Ruth's defining act and breaks the davaq chain with 2:8, 2:21, 2:23 (G6). ASV had \"clave unto her\".",
+      "global": [
+        "G6"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET: \"clung tightly\"; study note says the expression suggests strong commitment (citing Hubbard)."
+      }
+    },
+    "1:15": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Accurate: shavah is accented as a perfect (\"has gone back\"); \"her god\" (Chemosh) is a reasonable reading of elohehah. \"Behold\" is book-wide (G1).",
+      "global": [
+        "G1"
+      ]
+    },
+    "1:16": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"stay\" for lun (lodge for the night) is acceptable."
+    },
+    "1:17": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Standard rendering of the oath formula; \"if anything but death\" interprets ki ha-mavet yafrid (lit. 'for/if death separates') in the conventional way. \"And more also\" is slightly dated."
+    },
+    "1:18": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "low",
+      "literal": "...and she ceased to speak to her (vatehdal ledabber eleha).",
+      "suggested": "...she said no more to her.",
+      "rationale": "Hebrew says only that Naomi 'stopped speaking to her'; \"urging\" supplies an interpretation and closes off a reading of Naomi's silence.",
+      "xref": {
+        "result": "not_supported",
+        "note": "NET (following Bush, WBC) says the phrase does not imply silence and simply means Naomi stopped trying to convince her — i.e. WEB's interpretation is the mainstream one. Flag withdrawn; literal rendering remains an option."
+      },
+      "final_verdict": "ok"
+    },
+    "1:19": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "confidence": "high",
+      "literal": "...and all the town was stirred over them, and they [fem. pl., vatomarnah] said, 'Is this Naomi?'",
+      "suggested": "...the whole town was stirred because of them, and the women said, \"Can this be Naomi?\"",
+      "rationale": "The verb is 3rd feminine plural — the women speak, as the women frame the book again in 4:14-17; WEB's \"they asked\" hides this.",
+      "xref": {
+        "result": "supported",
+        "note": "NET note: verb is 3fp, indicating the women of the village are the subject; NET supplies \"The women of the village\"."
+      }
+    },
+    "1:20": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"the Almighty\" for Shaddai is conventional and WEB footnotes the name meanings."
+    },
+    "1:21": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "...YHWH has answered/testified against me ('anah vi), and Shaddai has done evil to me.",
+      "suggested": "Keep the text; add footnote: \"LXX, Syriac and Vulgate read 'has humbled/afflicted me' (vocalizing 'innah).\"",
+      "rationale": "WEB follows the Masoretic vocalization without noting that the ancient versions (incl. the Vulgate, relevant for a Catholic edition) read 'afflicted me'.",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET confirms the LXX reading but defends the MT \"testified against me\" (legal idiom with bet; 'afflict' never takes its object with bet). So WEB's text choice holds; only the footnote suggestion survives."
+      },
+      "final_verdict": "ok"
+    },
+    "1:22": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; the masculine pronoun hemmah for the two women needs no English reflex."
+    },
+    "2:1": {
+      "verdict": "minor",
+      "issues": [
+        "archaism",
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "Naomi had a relative (qere moda'; ketiv meyudda' 'acquaintance') of her husband's, a man mighty in worth (gibbor hayil), of the clan of Elimelech, and his name was Boaz.",
+      "suggested": "Naomi had a relative on her husband's side, a man of standing and worth from the clan of Elimelech, whose name was Boaz.",
+      "rationale": "\"Mighty man of wealth\" is KJV-era phrasing and narrows hayil to money, losing the deliberate match with Ruth as an eshet hayil in 3:11 (G8).",
+      "global": [
+        "G8"
+      ],
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET gives the literal \"a man mighty in substance\" and renders \"wealthy, prominent man\"; it does not discuss the 2:1/3:11 link, so that part of the flag is the reviewer's own."
+      }
+    },
+    "2:2": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful (cohortatives + na rendered as \"let me now\")."
+    },
+    "2:3": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"happened to come\" captures vayyiqer miqreha ('her chance chanced')."
+    },
+    "2:4": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"Behold\" is book-wide (G1).",
+      "global": [
+        "G1"
+      ]
+    },
+    "2:5": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Accurate (\"To whom does this young woman belong?\"); \"young lady\" is a register choice handled under G5.",
+      "global": [
+        "G5"
+      ]
+    },
+    "2:6": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Accurate; \"Moabite lady\" drops 'young' (na'arah) — handled under G5.",
+      "global": [
+        "G5"
+      ]
+    },
+    "2:7": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "She said, 'Let me glean and gather among the sheaves after the reapers.' And she came and has stood from the morning until now; this her sitting [in] the house [is] little.",
+      "suggested": "Keep WEB's sense; add footnote: \"The end of this verse is obscure in Hebrew (lit. 'this her sitting the house a little'); the Greek reads 'she has not rested in the field even a little.'\"",
+      "rationale": "One of the most obscure lines in Ruth; WEB's smooth \"except that she rested a little in the house\" presents a conjectural reading as plain text.",
+      "xref": {
+        "result": "supported",
+        "note": "NET calls the syntax awkward and the meaning uncertain, lists several reconstructions (Bush's emendation, deletion of 'the house' as dittography, LXX 'in the field'), and reads 'house' as a field shelter."
+      }
+    },
+    "2:8": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"Listen\" well renders the rhetorical \"Have you not heard?\".",
+      "global": [
+        "G5",
+        "G6"
+      ]
+    },
+    "2:9": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"after them\" is feminine in Hebrew (the young women), which context makes clear. \"Vessels\" could be \"water jars\".",
+      "global": [
+        "G5"
+      ]
+    },
+    "2:10": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "confidence": "high",
+      "literal": "Why have I found favor in your eyes, that you take notice of me (lehakkireni), when I am a foreigner (nokhriyyah)?",
+      "suggested": "\"Why have I found such favor in your eyes that you should notice me, when I am a foreigner?\"",
+      "rationale": "\"Take knowledge of me\" is KJV English; Hebrew puns hikkir (notice) / nokhri (foreigner), and 2:19 uses the same verb (WEB there: \"noticed\").",
+      "xref": {
+        "result": "supported",
+        "note": "NET study note identifies the nakar/nokhri wordplay; NET renders the verb as attentiveness."
+      }
+    },
+    "2:11": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"didn't know before\" renders temol shilshom idiomatically."
+    },
+    "2:12": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"under whose wings\" (kenafav) must be kept so that 3:9 can echo it."
+    },
+    "2:13": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Acceptable; note for reviewers: \"servant\" here is shifhah (lowest-rank maid) vs amah in 3:9 — WEB collapses the two (see 3:9)."
+    },
+    "2:14": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "confidence": "medium",
+      "literal": "...and she sat beside the reapers, and he held out (vayyitsbat, 3ms) to her roasted grain...",
+      "suggested": "...So she sat beside the reapers, and he handed her roasted grain. She ate until she was satisfied, and had some left over.",
+      "rationale": "The verb is masculine singular — most naturally Boaz serving her personally; WEB's \"they passed her\" (inherited from ASV \"they reached her\") changes the actor. An impersonal 'one passed' is possible, hence medium confidence. \"Parched grain\" is dated.",
+      "xref": {
+        "result": "supported",
+        "note": "NET translates \"he handed her\" and cites KJV/ASV-type renderings; the verb tsavat occurs only here. Morphology confirmed in OSHB (HC/Vqw3ms)."
+      }
+    },
+    "2:15": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"reproach\" for hikhlim (shame, humiliate) is acceptable.",
+      "global": [
+        "G5"
+      ]
+    },
+    "2:16": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; the emphatic infinitive (shol tashollu) could be strengthened (\"be sure to pull out\") but nothing is lost."
+    },
+    "2:17": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; an ephah footnote (~22 litres / ~30 lb of barley) would help readers."
+    },
+    "2:18": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Accurate; the shifting \"she\" subjects are as ambiguous as the Hebrew (Ruth brings out the leftover roasted grain). Naming Ruth would aid clarity."
+    },
+    "2:19": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"noticed\" (makkirekh) is the right word — use it in 2:10 too."
+    },
+    "2:20": {
+      "verdict": "minor",
+      "issues": [
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "...Blessed be he to YHWH, who has not abandoned his loyalty (hasdo) to the living and the dead... The man is near to us; he is one of our redeemers (mi-go'alenu).",
+      "suggested": "...\"The man is a close relative of ours; he is one of our redeemers.\" [fn on go'el]",
+      "rationale": "First occurrence of go'el; rendering it \"near kinsmen\" hides the legal role (and its link to \"redeem\" in ch. 4) at the point the reader first needs it (G2).",
+      "global": [
+        "G2",
+        "G3"
+      ],
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET notes go'el is sometimes rendered \"redeemer\" and explains the legal role, but itself uses \"guardian\". NET additionally argues the relative \"who\" refers to Boaz, not the LORD (cf. 2 Sam 2:5) — an ambiguity this review did NOT flag (missed issue; WEB's word order mirrors the Hebrew, but English readers will default to 'the LORD')."
+      }
+    },
+    "2:21": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; WEB correctly keeps Ruth's \"young men\" (masculine) against Naomi's \"maidens\" in 2:22. \"Yes\" for gam ki ('he even said') is weak but acceptable.",
+      "global": [
+        "G5",
+        "G6"
+      ]
+    },
+    "2:22": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "confidence": "medium",
+      "literal": "It is good, my daughter, that you go out with his young women, so that they [indefinite] do not assault/bother you (yifge'u bakh) in another field.",
+      "suggested": "\"It is good, my daughter, that you go out with his young women, so that no one bothers you in another field.\"",
+      "rationale": "In WEB's English \"they\" grammatically points back to the maidens (\"that they not harm you\"), which the Hebrew does not mean; the subject is indefinite people.",
+      "global": [
+        "G5"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET: \"That way you will not be harmed\" (cf. NRSV \"otherwise you might be bothered\"); NET also notes Naomi's switch to the feminine \"servants\"."
+      }
+    },
+    "2:23": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful.",
+      "global": [
+        "G5",
+        "G6"
+      ]
+    },
+    "3:1": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Faithful; \"rest\" (manoah = settled security, i.e. a home/marriage) is opaque but keeps the link to 1:9 — a footnote would serve better than paraphrase."
+    },
+    "3:2": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"Behold\" (G1).",
+      "global": [
+        "G1",
+        "G5"
+      ]
+    },
+    "3:3": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Follows the qere (\"your garments\"; \"you go down\"); the ketiv weyaradti is probably an archaic 2fs spelling, not 'I will go down'. No change needed."
+    },
+    "3:4": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "\"Uncover his feet\" is the traditional rendering of margelotav ('place of the feet' or 'legs'); the term is deliberately suggestive and a footnote ('or legs') is advisable, but the rendering is defensible. Ketiv/qere handled correctly."
+    },
+    "3:5": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; the qere-only \"to me\" (read but not written) adds nothing in English."
+    },
+    "3:6": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "3:7": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Accurate; \"his heart was merry\" (lit. 'his heart was good') may suggest tipsiness to modern readers — \"he was in good spirits\" is safer. Not flagged."
+    },
+    "3:8": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"turned himself\" is slightly dated. \"Behold\" (G1).",
+      "global": [
+        "G1"
+      ]
+    },
+    "3:9": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy",
+        "consistency"
+      ],
+      "confidence": "high",
+      "literal": "...I am Ruth your handmaid (amah). Spread your wing (kenafekha) over your handmaid, for you are a redeemer (go'el).",
+      "suggested": "\"I am Ruth, your handmaid. Spread your wing over your handmaid, for you are a redeemer.\" [fn: 'wing' = the corner of a garment; a gesture of marriage (cf. Ezek 16:8) echoing 2:12]",
+      "rationale": "\"Corner of your garment\" is correct in sense but severs Ruth's deliberate echo of Boaz's own blessing \"under whose wings\" (2:12); \"servant\" also collapses amah here vs shifhah in 2:13, and go'el is hidden (G2).",
+      "global": [
+        "G2"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET notes: Heb 'spread your wing [or skirt]'; Ezek 16:8 marriage gesture; amah is a more elevated term than shifhah in 2:13; go'el 'sometimes translated redeemer'."
+      }
+    },
+    "3:10": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful (\"your latter hesed is better than the first\").",
+      "global": [
+        "G3"
+      ]
+    },
+    "3:11": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"worthy woman\" (eshet hayil) is good — the problem is in 2:1 and 4:11 (G8). \"All the city\" for 'all the gate of my people' is a fair idiom.",
+      "global": [
+        "G8"
+      ]
+    },
+    "3:12": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; the ketiv-only 'im (written, not read) is correctly ignored. go'el rendering per G2.",
+      "global": [
+        "G2"
+      ]
+    },
+    "3:13": {
+      "verdict": "minor",
+      "issues": [
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "...if he will redeem you (yig'alekh), good, let him redeem; but if he does not want to redeem you, I will redeem you, I — as YHWH lives.",
+      "suggested": "\"...in the morning, if he will redeem you, good — let him redeem. But if he is not willing to redeem you, then, as the LORD lives, I will redeem you. Lie down until morning.\"",
+      "rationale": "Four occurrences of one verb become three different paraphrases (\"perform the part of a kinsman\", \"do the kinsman's duty\", \"do the duty of a kinsman\"), obscuring that this is the same act of 'redeeming' negotiated in 4:4-6 (G2).",
+      "global": [
+        "G2"
+      ],
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET gives the literal 'if he redeems you… let him redeem… I will redeem you' in its notes, though its own text paraphrases as 'marry'. The consistency argument is the reviewer's."
+      }
+    },
+    "3:14": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; qere \"his feet\" (plural) and \"before\" (beterem) followed."
+    },
+    "3:15": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "...and he measured six [unit unstated] of barley and put it on her, and he went (vayyavo) into the town.",
+      "suggested": "Keep \"he went into the city\" (MT); add footnotes: \"Many Hebrew manuscripts, Syriac and Vulgate: 'she went'\" and \"'measures' is supplied; the unit is unstated (probably a seah).\"",
+      "rationale": "WEB silently chooses the MT 'he' where the Vulgate (and KJV) read 'she', and supplies \"measures\" without marking it.",
+      "xref": {
+        "result": "supported",
+        "note": "NET tc note lists MT 'he went' vs many medieval mss + Syriac + Vulgate 'she went', and discusses the unstated unit (probably seahs, ~60 lb)."
+      }
+    },
+    "3:16": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "low",
+      "literal": "...and she said, 'Who are you, my daughter?' (mi-'at bitti)",
+      "suggested": "\"Who are you now, my daughter?\" [fn: i.e. 'How did it go? — are you to be his wife?']  — or keep WEB with a footnote giving the literal.",
+      "rationale": "Naomi literally asks 'Who are you?', probably meaning 'what is your status now?'; WEB's \"How did it go?\" is idiomatic but erases the question of Ruth's new identity.",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET confirms the Hebrew is 'Who are you?' with the force 'Are you his wife?' (Hubbard, Bush) — but NET itself translates idiomatically ('How did things turn out for you'), so a footnote rather than a text change is the better-supported fix."
+      }
+    },
+    "3:17": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"empty\" (reqam) correctly echoes 1:21. The qere-only \"to me\" is immaterial."
+    },
+    "3:18": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful (\"sit\" = wait; \"how the matter will fall\")."
+    },
+    "4:1": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "confidence": "high",
+      "literal": "...'Turn aside, sit here, so-and-so (peloni almoni).'",
+      "suggested": "\"Come over here, my friend — So-and-so — and sit down!\" or \"Come over here and sit down, So-and-so!\" [fn: the narrator withholds his name]",
+      "rationale": "peloni almoni is a deliberate non-name — the man who will not preserve the dead man's name goes unnamed himself; WEB's \"friend\" (a change from ASV \"such a one\") erases the device.",
+      "global": [
+        "G1",
+        "G2"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET note explains peloni almoni as 'such and such', the narrator's refusal to name him, and lists renderings ('friend' in NASB/NIV/RSV vs 'so-and-so' in NJPS); NET uses \"what's-your-name\"."
+      }
+    },
+    "4:2": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "4:3": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "\"Is selling\" for the perfect makhrah is an accepted reading (performative/imminent); \"our brother\" for 'ahinu (relative) is literal but understandable.",
+      "global": [
+        "G2"
+      ]
+    },
+    "4:4": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "...If you will redeem, redeem; but if he will not redeem (yig'al, 3ms), tell me, that I may know...",
+      "suggested": "Keep \"if you will not redeem it\"; add footnote: \"Hebrew 'if he will not redeem'; many manuscripts and ancient versions read 'you'.\"",
+      "rationale": "WEB silently adopts the 2nd-person reading over the Masoretic 3rd person; the choice is reasonable but should be visible.",
+      "global": [
+        "G2",
+        "G7"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET: 'Heb but if he will not redeem'; most versions emend to 2nd person; notes Sasson's view that Boaz briefly addresses the witnesses."
+      }
+    },
+    "4:5": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy",
+        "ambiguity silently resolved"
+      ],
+      "confidence": "high",
+      "literal": "Boaz said: 'On the day you acquire the field from the hand of Naomi, and from (?) Ruth the Moabite, the wife of the dead, you acquire [qere qanitah; ketiv qaniti 'I acquire'] — to raise up the name of the dead on his inheritance.'",
+      "suggested": "Then Boaz said, \"On the day you acquire the field from Naomi, you also acquire Ruth the Moabite, the widow of the dead man, in order to raise up the dead man's name on his inheritance.\" [fn: Hebrew 'and from Ruth'; Vulgate and many interpreters read 'and also Ruth'. The written text (ketiv) reads 'I acquire', the read text (qere) 'you acquire'.]",
+      "rationale": "WEB (following ASV \"thou must buy it also of Ruth\") makes Ruth a co-seller of the field, hiding the point of the verse — whoever takes the land takes on Ruth and the duty to raise an heir — which is what makes the nearer redeemer withdraw in 4:6 and what Boaz performs in 4:10.",
+      "global": [
+        "G7"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET tc notes discuss both cruxes: MT u-me'et ('and from') vs BHS-suggested gam 'et ('also'), supported by Vulgate quoque and v. 9-10; and ketiv qaniti vs qere qanitah, arguing the qere is original. NET translates \"you must also acquire Ruth\"."
+      }
+    },
+    "4:6": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "medium",
+      "suggested": null,
+      "rationale": "Accurate in substance; \"endanger\" is softer than 'ruin/impair' ('ashhit). Terminology per G2.",
+      "global": [
+        "G2"
+      ]
+    },
+    "4:7": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"formalizing transactions\" is a fair rendering of te'udah ('attestation').",
+      "global": [
+        "G2"
+      ]
+    },
+    "4:8": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful to MT (LXX adds 'and gave it to him').",
+      "global": [
+        "G2",
+        "G7"
+      ]
+    },
+    "4:9": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful, including the Hebrew order 'Chilion and Mahlon'.",
+      "global": [
+        "G7"
+      ]
+    },
+    "4:10": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy",
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "And also Ruth the Moabite, the wife of Mahlon, I have acquired (qaniti) for myself as a wife...",
+      "suggested": "\"I have also acquired Ruth the Moabite, the widow of Mahlon, to be my wife, to raise up the dead man's name on his inheritance...\"",
+      "rationale": "qanah is the same verb used for the field; \"purchased\" (ASV) implies Ruth is bought as property, a connotation the legal 'acquire' avoids while keeping the parallel with v. 9 (G7).",
+      "global": [
+        "G7"
+      ],
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET translates \"I have also acquired Ruth\" but has no note on the connotation; the argument is the reviewer's."
+      }
+    },
+    "4:11": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy"
+      ],
+      "confidence": "high",
+      "literal": "...May YHWH make the woman coming into your house like Rachel and like Leah, who both built the house of Israel; and do worth (va'aseh hayil, imperative 2ms — addressed to Boaz) in Ephrathah, and proclaim a name in Bethlehem.",
+      "suggested": "...who together built up the house of Israel. May you prosper in Ephrathah and be renowned in Bethlehem.",
+      "rationale": "WEB's \"and treat you worthily in Ephrathah\" makes the LORD the subject acting on Boaz, but va'aseh is an imperative addressed to Boaz himself; ASV had it right (\"do thou worthily\"), so this is a WEB modernization error. \"Which both\" for persons is also dated.",
+      "global": [
+        "G8"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET: imperative following the jussive indicates purpose/result; lists renderings of 'aseh hayil (prosper / have standing / produce children / do a worthy deed) — all with Boaz as subject. Morphology confirmed in OSHB (HC/Vqv2ms)."
+      }
+    },
+    "4:12": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful.",
+      "global": [
+        "G5"
+      ]
+    },
+    "4:13": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"went in to her\" is the standard euphemism and is clear enough."
+    },
+    "4:14": {
+      "verdict": "minor",
+      "issues": [
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "...Blessed be YHWH who has not left you without a redeemer (go'el) today; may his name be proclaimed in Israel.",
+      "suggested": "\"Blessed be the LORD, who has not left you without a redeemer today! May his name be renowned in Israel.\"",
+      "rationale": "The climax of the go'el theme: the newborn is Naomi's redeemer. \"Near kinsman\" reads as a mere genealogical fact and loses the theological payoff (G2).",
+      "global": [
+        "G2"
+      ],
+      "xref": {
+        "result": "supported",
+        "note": "NET: 'Or redeemer'; the following context shows the child is meant."
+      }
+    },
+    "4:15": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"restorer of life\" (meshiv nefesh) keeps the shuv/return motif."
+    },
+    "4:16": {
+      "verdict": "minor",
+      "issues": [
+        "archaism",
+        "ambiguity silently resolved"
+      ],
+      "confidence": "medium",
+      "literal": "Naomi took the child and set him in her lap/bosom, and became his caretaker ('omenet).",
+      "suggested": "Naomi took the child, held him in her lap, and became his caregiver.",
+      "rationale": "'omenet is a guardian/foster-carer (cf. Num 11:12; 2 Sam 4:4), not a wet-nurse; modern \"nurse\" invites the wrong picture.",
+      "xref": {
+        "result": "supported",
+        "note": "NET: 'Heb his nurse, but this refers to a dry nurse'; renders \"caregiver\"."
+      }
+    },
+    "4:17": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful to the awkward double naming; only the closing quote/period order (\"Naomi”.\") is a typographic nit."
+    },
+    "4:18": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful; \"history of the generations\" is WEB's stock rendering of toledot."
+    },
+    "4:19": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "4:20": {
+      "verdict": "minor",
+      "issues": [
+        "consistency"
+      ],
+      "confidence": "medium",
+      "literal": "...and Nahshon fathered Salmah (salmah).",
+      "suggested": "...and Nahshon became the father of Salmah. [fn: spelled Salmon in v. 21]",
+      "rationale": "Hebrew spells the name Salmah here and Salmon in 4:21; WEB (with ASV) harmonizes silently. Low stakes, but a project that documents every decision should not erase source variation unannounced.",
+      "xref": {
+        "result": "supported",
+        "note": "No NET note, but NET's text reads \"Salmah\" in 4:20 and \"Salmon\" in 4:21. OSHB lemmas differ (H8009 vs H8012)."
+      }
+    },
+    "4:21": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    },
+    "4:22": {
+      "verdict": "ok",
+      "issues": [],
+      "confidence": "high",
+      "suggested": null,
+      "rationale": "Faithful."
+    }
+  }
+}
