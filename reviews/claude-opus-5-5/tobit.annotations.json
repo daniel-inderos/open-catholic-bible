@@ -1,0 +1,2844 @@
+{
+ "book": "TOB",
+ "reviewer": "AI-assisted pass (Claude Opus 5.5), 2026-12-02 — requires human review",
+ "method": "Each verse of WEB-C Tobit was compared against the Greek form it translates: GI, the short text, read in Swete's edition of Codex Vaticanus (B) together with Swete's apparatus for the B corrector and Alexandrinus (A). GI is judged as a family: where WEB-C follows an A or B-corrector reading, the verse is marked recension GI-A and is not counted as an error. Where WEB-C's wording comes from GII (Codex Sinaiticus, Swete's lower text) or from no printed Greek text, that is recorded as mixed/other and flagged when no footnote discloses it. Verdicts: ok = faithful; minor = defensible but improvable (nuance, archaism, consistency, undisclosed reading choice); significant = the English conveys a different meaning from GI. Each verse also records how far GII differs. Every flag was then cross-checked against the NETS translation of Tobit (A. A. Di Lella), which translates both GI and GII; NETS is cited by verse and paraphrased only. This review was written blind: no other model's Tobit or Ruth review files were read before it was committed.",
+ "cross_check_source": {
+  "name": "A New English Translation of the Septuagint (NETS), Tobit, tr. Alexander A. Di Lella",
+  "short": "NETS",
+  "url": "https://ccat.sas.upenn.edu/nets/edition/19-tobit-nets.pdf"
+ },
+ "global_issues": {
+  "G1": {
+   "title": "Proper names in traditional (RV/KJV) or Hebraized forms",
+   "issue_type": "consistency",
+   "note": "WEB-C keeps the RV's spellings (Achiacharus, Aman, Gabael, Rages, Kedesh Naphtali, Ophir for Soupheir) and its identifications of GI place names. They are defensible, but the book needs one naming policy (Greek form vs. Hebrew equivalent, e.g. Ahikar, Ecbatana/Rages) applied throughout, with footnotes where GI's name is an obvious slip.",
+   "verses": [
+    "1:2",
+    "1:14",
+    "9:2",
+    "11:18",
+    "13:17",
+    "14:10"
+   ]
+  },
+  "G2": {
+   "title": "eleēmosynē rendered \"alms\" / \"alms deeds\"",
+   "issue_type": "archaism",
+   "note": "Eleēmosynē is Tobit's key word (almsgiving, acts of mercy). \"Alms\" is still current Catholic usage, but \"alms deeds\" is archaic; \"almsgiving\" or \"acts of charity\" fits better. Decide once, book-wide.",
+   "verses": [
+    "1:3",
+    "1:16",
+    "2:14",
+    "4:7",
+    "4:8",
+    "4:10",
+    "4:11",
+    "4:16",
+    "12:8",
+    "12:9",
+    "14:2",
+    "14:10"
+   ]
+  },
+  "G3": {
+   "title": "ek dexiōn \"on the right hand\" = to the south",
+   "issue_type": "archaism",
+   "note": "A Semitic orientation idiom (facing east, the right hand is south). Literal \"on the right hand of\" is defensible but opaque; a footnote or \"south of\" would help.",
+   "verses": [
+    "1:2"
+   ]
+  },
+  "G4": {
+   "title": "patēr / pateres = ancestor(s)",
+   "issue_type": "consistency",
+   "note": "\"My father\" for Naphtali (1:4-5), \"our fathers\" (4:12) and similar mean ancestors. WEB-C keeps \"father(s)\"; modern Catholic usage would say \"ancestor(s)\" where the sense is genealogical.",
+   "verses": [
+    "1:4",
+    "1:5",
+    "3:3",
+    "4:12",
+    "4:13"
+   ]
+  },
+  "G5": {
+   "title": "\"meat\" in the old sense \"food\"",
+   "issue_type": "archaism",
+   "note": "At 2:2 and 7:8 \"meat\" renders opsa / food in general (RV). Today it suggests flesh only; \"food\" or \"dishes\" is clearer.",
+   "verses": [
+    "2:2",
+    "7:8"
+   ]
+  },
+  "G6": {
+   "title": "idou rendered \"Behold\"",
+   "issue_type": "archaism",
+   "note": "As in Ruth, WEB-C keeps \"Behold\" (2:2, 2:8, 2:14, 5:8, 7:13, 10:12, 11:6, 11:15, 14:3). Decide once, book-wide (\"look\", \"see\", or omit).",
+   "verses": [
+    "2:2",
+    "2:8",
+    "2:14",
+    "5:8",
+    "7:13",
+    "10:12",
+    "11:6",
+    "11:15"
+   ]
+  },
+  "G7": {
+   "title": "daimonion rendered \"evil spirit\" and \"demon\"",
+   "issue_type": "consistency",
+   "note": "Asmodaeus is to daimonion to ponēron \"the evil demon\". WEB-C says \"evil spirit\" at 3:8 and 3:17 but \"demon\" at 6:14-17 and 8:3, and at 6:7 lists both for daimonion ē pneuma ponēron. Use \"demon\" for daimonion and \"evil spirit\" for pneuma ponēron.",
+   "verses": [
+    "3:8",
+    "3:17",
+    "6:7",
+    "6:14",
+    "6:15",
+    "6:17",
+    "8:3"
+   ]
+  },
+  "G8": {
+   "title": "adelphos / adelphē for kin and spouse (\"brother\", \"sister\")",
+   "issue_type": "consistency",
+   "note": "Tobit uses adelphos for any fellow Israelite or kinsman and adelphē for a wife (\"my sister\", 5:20, 7:16, 8:4, 8:7). WEB-C keeps the literal terms, sometimes switching to \"kindred\" (11:17, 14:4, 14:7). Literal is defensible (it carries the endogamy theme), but a policy and a first-occurrence footnote are needed.",
+   "verses": [
+    "5:6",
+    "5:10",
+    "5:12",
+    "5:13",
+    "5:20",
+    "6:10",
+    "7:3",
+    "7:4",
+    "7:12",
+    "7:16",
+    "8:4",
+    "8:7",
+    "9:2",
+    "10:12",
+    "11:2",
+    "11:17"
+   ]
+  }
+ },
+ "verses": {
+  "1:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds two generations (\"son of Raphael, son of Raguel\"); WEB-C correctly lacks them — a clear marker that WEB-C follows GI."
+   },
+   "rationale": "Faithful to GI's genealogy."
+  },
+  "1:2": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds \"in Upper Galilee ... behind the west, to the left of Phogor\"; WEB-C lacks it (follows GI)."
+   },
+   "global": [
+    "G1",
+    "G3"
+   ],
+   "rationale": "Faithful. \"Kedesh Naphtali\" interprets GI Kydios (a reasonable identification, as in RV); \"on the right hand of\" is literal for ek dexiōn (Semitic idiom for \"south of\")."
+  },
+  "1:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful; \"alms deeds\" for eleēmosynas (see G2)."
+  },
+  "1:4": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII has \"the house of David my father and Jerusalem\"; WEB-C follows GI \"house of Jerusalem\"."
+   },
+   "global": [
+    "G4"
+   ],
+   "rationale": "Faithful; \"my father\" for Naphtali is the Greek's tou patros mou (= ancestor, G4). \"Therein\" is an implicit English addition already in RV, harmless."
+  },
+  "1:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII instead has the calf Jeroboam made in Dan; WEB-C follows GI."
+   },
+   "global": [
+    "G4"
+   ],
+   "rationale": "Faithful (\"sacrificed to the heifer Baal\")."
+  },
+  "1:6": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: the last clause is Swete/Rahlfs 1:7. GII expands the list of offerings."
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "And I alone went often to Jerusalem for the feasts, as it is written for all Israel in an everlasting decree, having the first fruits and the tithes of the produce and the first shearings; and I gave them to the priests, the sons of Aaron, at the altar.",
+   "suggested": "I alone went often to Jerusalem for the feasts, as it is written for all Israel in an everlasting decree, bringing the first fruits and the tithes of the produce and the first shearings; and I gave them to the priests, the sons of Aaron, at the altar.",
+   "rationale": "Gegraptai is \"it is written\" (a pointer to the Torah); WEB-C/RV \"it has been ordained\" loses the appeal to Scripture.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 1.6 renders the verb as \"as it is written for all Israel\"."
+   }
+  },
+  "1:7": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "WEB-C 1:7 = second half of Swete 1:7. GII lists wine, grain, oil, pomegranates, figs and a second tithe converted to silver."
+   },
+   "rationale": "Faithful. \"Of all my increase\" reflects the GI reading \"all the produce\" (Swete's apparatus: B corrector and Alexandrinus)."
+  },
+  "1:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII has a much longer third-tithe provision (orphans, widows, proselytes, every third year, per the law of Moses)."
+   },
+   "rationale": "Faithful."
+  },
+  "1:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "1:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "1:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (\"kept my soul from eating\" idiomatically rendered)."
+  },
+  "1:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "1:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful; the footnote \"Gr. beauty\" on morphē is helpful; \"purchasing agent\" is a good modernization of agorastēs."
+  },
+  "1:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G1"
+   ],
+   "rationale": "Faithful (word order adjusted)."
+  },
+  "1:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B reads Achēreil; A and GII read Sennacherib."
+   },
+   "rationale": "Faithful. \"Sennacherib\" follows Alexandrinus (Sennachereim) against Vaticanus' corrupt Achēreil; the footnote \"Gr. his highways\" is accurate."
+  },
+  "1:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful."
+  },
+  "1:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B and GII read \"behind\"; A \"on\". Footnoted."
+   },
+   "rationale": "Faithful. \"On the wall\" follows Alexandrinus (epi) and the footnote gives Vaticanus' \"behind\" (opisō) — a documented choice."
+  },
+  "1:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "Name as in A (Sennacherib); GII adds the divine judgment for his blasphemies."
+   },
+   "rationale": "Faithful; \"privately\" for kleptōn (\"by stealth\") is adequate."
+  },
+  "1:19": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (slightly archaic \"showed to the king concerning me\")."
+  },
+  "1:20": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B reads \"Tobit\" for the son; A has Tobias."
+   },
+   "rationale": "Faithful. \"My son Tobias\" follows A (B has the slip \"Tobit\")."
+  },
+  "1:21": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "other",
+    "gii_differs": "minor",
+    "note": "B: 50 days; ℵ: 40 days; WEB-C: 55, from the KJV/RV textual tradition (minuscule/Latin-influenced). Silent departure from GI."
+   },
+   "issues": [
+    "silent recension mixing",
+    "accuracy"
+   ],
+   "literal": "And not fifty days passed before his two sons killed him, and they fled into the mountains of Ararat; and Sacherdonus his son reigned in his place, and he appointed Achiacharus, the son of Anael my brother, over all the accounts of his kingdom and over all the administration.",
+   "suggested": "But fifty days had not passed before his two sons killed him and fled to the mountains of Ararat. Then his son Sarchedonus became king in his place, and he appointed Achiacharus, the son of my brother Anael, over all the accounts of his kingdom and over the whole administration.",
+   "rationale": "GI (Vaticanus, as also NETS/Hanhart's GI) reads \"fifty days\"; Sinaiticus reads forty. WEB-C's \"fifty five\" (from RV \"five and fifty\", inherited from the KJV tradition) has no support in either printed Greek form and is not footnoted.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 1.21 has \"fifty days\"; GII \"forty\"."
+   }
+  },
+  "1:22": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "And Achiacharus interceded for me, and I came to Nineveh. Now Achiacharus was cupbearer and keeper of the signet and steward and accountant, and Sarchedonus appointed him second (to himself); and he was my nephew.",
+   "suggested": "Achiacharus interceded for me, and I returned to Nineveh. Now Achiacharus was chief cupbearer, keeper of the signet, steward, and overseer of the accounts; Sarchedonus had made him second to himself. He was my nephew.",
+   "rationale": "\"But he was my brother's son\" turns the connective de (\"now\") into a contrast that the Greek does not make; exadelphos is \"nephew/cousin\", and the clause simply explains why Achiacharus helped Tobit.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 1.22 ends simply \"Now he was my nephew.\""
+   }
+  },
+  "2:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII adds \"in the reign of Sarchedonus\"."
+   },
+   "rationale": "Faithful."
+  },
+  "2:2": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII expands (table set, \"from the Ninevite captives\", \"eat with me\")."
+   },
+   "global": [
+    "G5",
+    "G6"
+   ],
+   "rationale": "Faithful; \"abundance of meat\" uses \"meat\" in the old sense \"food\" (opsa, G5); \"Behold\" (G6)."
+  },
+  "2:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII has an extended father-son exchange (NETS cites it as evidence GI condenses GII)."
+   },
+   "rationale": "Faithful."
+  },
+  "2:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "2:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful (\"in heaviness\" = en lypē, in grief)."
+  },
+  "2:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII reads \"ways\" (hodoi) for \"mirth\" and adds \"at Bethel\"."
+   },
+   "rationale": "Faithful quotation of Amos 8:10 as GI has it (\"mirth\"). (The \"+ 2:6 Amos 8:10\" in the aligned text is a USFM cross-reference marker leaking into the extracted text, not part of WEB-C's wording.)"
+  },
+  "2:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "2:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G6"
+   ],
+   "rationale": "Faithful (\"mocked\" for epegelōn, laughed at)."
+  },
+  "2:9": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful; \"being polluted\" (memiammenos, ritually defiled) is dated but accurate."
+  },
+  "2:10": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds four years of blindness, failed treatments, and two years of support."
+   },
+   "rationale": "Faithful. \"Until I went\" follows Vaticanus; the footnote gives the other GI reading \"until he went\" (Hanhart/NETS)."
+  },
+  "2:11": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "And my wife Anna worked for hire at women's work.",
+   "suggested": "My wife Anna earned money doing women's work, such as weaving,",
+   "rationale": "Ērithueto en tois gynaikeiois means she worked for wages at \"women's work\" (GII: \"women's works\"), not \"in the women's chambers\"; the hired status matters for the next verses (she is paid wages and a bonus).",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 2.11: she \"earned money in women's things\"; GII \"in women's works\"."
+   }
+  },
+  "2:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds the date (7th of Dystrus) and the cutting off of the web."
+   },
+   "rationale": "Faithful."
+  },
+  "2:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "2:14": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G2",
+    "G6"
+   ],
+   "issues": [
+    "accuracy",
+    "ambiguity silently resolved"
+   ],
+   "literal": "But she said, \"It was given to me as a gift in addition to the wages.\" And I did not believe her, and I told her to give it back to the owners, and I flushed (with anger) at her. But she answered and said to me, \"Where are your alms and your righteous deeds? Look, all things are known about you!\"",
+   "suggested": "But she said, \"It was given to me as a gift, in addition to my wages.\" I did not believe her, and told her to return it to the owners, and I was angry with her. Then she answered me, \"Where are your acts of charity? Where are your righteous deeds? See, everything about you is known!\"",
+   "rationale": "Ērythriōn pros autēn is \"I reddened (in anger) at her\", not \"I was ashamed of her\"; and epi tō misthō is \"in addition to the wages\", which \"more than the wages\" blurs. The footnote already gives the literal \"all things are known with you\".",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 2.14: \"a gift in addition to the wages\" and \"I blushed in anger against her\"."
+   }
+  },
+  "3:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "3:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "3:3": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G4"
+   ],
+   "issues": [
+    "archaism"
+   ],
+   "literal": "Remember me and look upon me; do not punish me for my sins and my unwitting offences, and those of my fathers, which they committed before you.",
+   "suggested": "Remember me and look on me. Do not punish me for my sins and my unwitting offenses, or for those of my ancestors, who sinned against you.",
+   "rationale": "\"Ignorances\" (agnoēmata) is obsolete English for sins committed unknowingly; a modern reader will not recognize it as a category of sin.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 3.3: \"my unwitting offenses\"."
+   }
+  },
+  "3:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "3:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "3:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B: \"to die than to live\" without mallon; A adds mallon (\"rather\"). GII also has mallon."
+   },
+   "rationale": "Faithful; \"rather than\" reflects A's mallon."
+  },
+  "3:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: reproached by one of the maids."
+   },
+   "rationale": "Faithful."
+  },
+  "3:8": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "mixed",
+    "gii_differs": "substantial",
+    "note": "WEB-C revised the RV here toward GII's \"you were not named after any of them\" (ℵ, Bᵃ?), against B's \"had no benefit\" — a silent switch introduced by WEB-C itself."
+   },
+   "global": [
+    "G7"
+   ],
+   "issues": [
+    "silent recension mixing",
+    "accuracy"
+   ],
+   "literal": "because she had been given to seven husbands, and Asmodaeus the evil demon had killed them before they had been with her as (is the way) with wives. And they said to her, \"Do you not understand that you are strangling your husbands? You have already had seven, and you have had no benefit from one of them.\"",
+   "suggested": "because she had been given in marriage to seven husbands, and Asmodaeus, the evil demon, had killed each of them before he could lie with her as a husband. The maids said to her, \"Don't you realize that you strangle your husbands? You have already had seven, and not one of them has done you any good.\"",
+   "rationale": "GI (Vaticanus) has ōnasthēs, \"you have had no benefit\" (RV: \"thou hast had no profit of any one of them\"); WEB-C changed this to \"you haven't borne the name of any one of them\", the Sinaiticus reading ōnomasthēs (also a B-corrector reading), without a note.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 3.8 has \"had no advantage from one of them\"; GII has the \"named\" reading."
+   }
+  },
+  "3:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (\"scourge\" for mastigois is strong but literal)."
+  },
+  "3:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII expands her reasoning (going up to her father's upper room, deciding to pray instead)."
+   },
+   "rationale": "Faithful; \"grave\" with footnote \"Gr. Hades\" is acceptable."
+  },
+  "3:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: \"with hands outstretched\", \"merciful God\"."
+   },
+   "rationale": "Faithful."
+  },
+  "3:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "3:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "3:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B* has kai; the B corrector and A omit it. GII: \"pure from all uncleanness with a man\"."
+   },
+   "rationale": "Faithful (\"pure from all sin with man\" = B-corrector/A without kai)."
+  },
+  "3:15": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "issues": [
+    "accuracy",
+    "archaism"
+   ],
+   "literal": "and that I did not defile my name or my father's name in the land of my captivity. I am my father's only child, and he has no child to inherit from him, nor a near kinsman, nor a son of one, for whom I should keep myself as wife. Seven have already died on me; why should I live? And if it does not seem good to you to kill me, command that you look upon me and have mercy on me, and that I no longer hear reproach.",
+   "suggested": "and that I have not defiled my name or my father's name in the land of my captivity. I am my father's only child; he has no other child to be his heir, nor any close relative or relative's son for whom I should keep myself as a wife. Seven husbands of mine have already died; why should I go on living? But if it does not please you to kill me, then look on me with favor and have mercy on me, and let me hear no more reproach.",
+   "rationale": "Adelphos engys is \"a near kinsman\" (the levirate-type relative she could marry), which \"nor brother near him\" obscures; \"command some regard to be had of me, and pity taken of me\" is opaque archaic English for \"look on me and have mercy on me\".",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 3.15: \"nor has he a near kinsman or son of his\" and \"command that some regard be shown to me and mercy be given to me\"."
+   }
+  },
+  "3:16": {
+   "verdict": "significant",
+   "confidence": "medium",
+   "recension": {
+    "follows": "mixed",
+    "gii_differs": "substantial",
+    "note": "B: \"glory of the great Raphael\"; A: \"the Lord heard\"; GII: \"glory of God\", with Raphael named as the one sent. WEB-C (inherited from RV) mixes GI and GII silently."
+   },
+   "issues": [
+    "silent recension mixing",
+    "accuracy"
+   ],
+   "literal": "And the prayer of both was heard before the glory of the great Raphael,",
+   "suggested": "The prayer of both of them was heard in the presence of the glory of the great Raphael,",
+   "rationale": "GI reads \"before the glory of the great Raphael\" (B; A has \"the Lord heard\"), and the next clause \"and he was sent\" has Raphael as subject. WEB-C/RV's \"the great God\", followed by \"Raphael also was sent\", silently combines GII's \"glory of God ... Raphael was sent\" with GI's \"great\". The reading is odd and may be corrupt, but replacing it without a note changes who stands in glory.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 3.16 renders \"in the presence of the glory of the great Raphael. And he was sent ...\"; NETS GII has \"glory of God\"."
+   }
+  },
+  "3:17": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "mixed",
+    "gii_differs": "substantial",
+    "note": "Explicit \"Raphael\" as subject comes from GII (GI has \"and he was sent\", after naming Raphael in 3:16). GII adds \"that he might see the light of God\" and \"release\" instead of \"bind\"."
+   },
+   "global": [
+    "G7"
+   ],
+   "rationale": "Faithful to GI's content (heal both, scale away the white films, give Sarah to Tobias, bind Asmodaeus); naming \"Raphael\" as subject follows from the change made in 3:16."
+  },
+  "4:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "4:2": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII states \"about this money\" explicitly; GI leaves the object implicit. Harmless explicitation, not a substantive mix."
+   },
+   "rationale": "Faithful; \"about the money\" makes explicit the object implied by 4:1 (RV already had it)."
+  },
+  "4:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"bury me properly ... do not abandon her\"."
+   },
+   "rationale": "Faithful."
+  },
+  "4:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "4:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B lacks \"to sin and\"; the B-corrector margin and A add hamartanein kai. GII: \"to sin and to transgress his commandments\"."
+   },
+   "rationale": "Faithful; \"to sin and to transgress\" follows the B-corrector/A reading."
+  },
+  "4:6": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII's 4:6 ends a sentence that runs straight into 4:19 because of the Sinaiticus lacuna."
+   },
+   "rationale": "Faithful in substance (\"for when you do the truth, there will be success in your works, and so for all who do righteousness\")."
+  },
+  "4:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacks 4:7-18."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful; \"don't let your eye be envious\" is a literal and recognized rendering of mē phthonesatō sou ho ophthalmos (begrudge)."
+  },
+  "4:8": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful, if slightly awkward (\"as your possessions are ... according to your abundance\")."
+  },
+  "4:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "4:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful."
+  },
+  "4:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful."
+  },
+  "4:12": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G4"
+   ],
+   "issues": [
+    "archaism"
+   ],
+   "literal": "Beware, my child, of all sexual immorality; and first take a wife from the descendants of your fathers; do not take a foreign wife who is not of your father's tribe, for we are sons of prophets. Noah, Abraham, Isaac, Jacob, our fathers from of old — remember, my child, that they all took wives from among their kindred, and they were blessed in their children, and their descendants will inherit the land.",
+   "suggested": "Beware, my child, of all sexual immorality. Above all, marry a woman from among the descendants of your ancestors. Do not marry a foreign woman, one who is not of your father's tribe, for we are descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our ancestors of old, all took wives from among their kindred, and they were blessed in their children, and their descendants will inherit the land.",
+   "rationale": "\"A strange wife\" (gynaika allotrian) now reads as \"an odd wife\"; the Greek means a foreign woman, outside the tribe, as the next clause explains.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 4.12: \"do not take a foreign woman\"."
+   }
+  },
+  "4:13": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G4"
+   ],
+   "rationale": "Faithful; WEB-C usefully modernized RV's \"naughtiness\" to \"idleness\" for achreotēs."
+  },
+  "4:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "4:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "4:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful."
+  },
+  "4:17": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful; the footnote \"Or, tomb\" for taphon is right (the literal sense is \"on the tomb of the righteous\")."
+  },
+  "4:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "4:19": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Sinaiticus resumes in mid-verse (from 4:19b) with a different wording."
+   },
+   "rationale": "Faithful; \"every nation has no counsel\" is a literal Hebraism (= no nation has counsel) that a revision could smooth."
+  },
+  "4:20": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "4:21": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "5:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "5:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds the problem of a token of identity and not knowing the roads to Media."
+   },
+   "rationale": "Faithful."
+  },
+  "5:3": {
+   "verdict": "minor",
+   "confidence": "low",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds the history of the bond (twenty years, divided in two)."
+   },
+   "issues": [
+    "archaism"
+   ],
+   "literal": "And he gave him the bond (cheirographon) and said to him, \"Seek for yourself a man who will go with you, and I will give him wages while I live; and go and get the money.\"",
+   "suggested": "Then Tobit gave him the signed bond and said to him, \"Find yourself a man to go with you, and I will pay him wages as long as I live. Go and get the money.\"",
+   "rationale": "\"The handwriting\" for cheirographon is opaque today; the word means a signed bond or receipt (GII explains it was cut in two, each party keeping half).",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 5.3: \"gave him the bond\"."
+   }
+  },
+  "5:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = first part of Swete 5:4. GII: Raphael \"standing before him\", \"angel of God\"."
+   },
+   "rationale": "Faithful (WEB-C ends the verse before \"and he did not know it\", which RV/KJV put in 5:5)."
+  },
+  "5:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = end of Swete 5:4 + 5:5. GII has a longer dialogue (\"Where are you from, young man?\")."
+   },
+   "rationale": "Faithful."
+  },
+  "5:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII has Gabael living in Rages vs. Ecbatana geography (\"two days' journey\")."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful; \"our brother Gabael\" = our kinsman (G8)."
+  },
+  "5:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "5:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: Swete 5:8 + 5:9."
+   },
+   "global": [
+    "G6"
+   ],
+   "rationale": "Faithful (WEB-C 5:8 = Swete 5:8-9)."
+  },
+  "5:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 5:10. GII has some 150 words here (Tobit's lament over his blindness), which GI lacks entirely; NETS's introduction cites this verse as evidence that GI abridges GII."
+   },
+   "rationale": "Faithful (\"saluted one another\" = greeted each other)."
+  },
+  "5:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:11."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful; \"family\" follows A's patrias (B: patridos, \"homeland\")."
+  },
+  "5:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:12."
+   },
+   "rationale": "Faithful."
+  },
+  "5:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same",
+    "note": "Versification: = Swete 5:13."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful."
+  },
+  "5:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 5:14. GII differs in detail (Nathan, Semelias)."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful; \"Welcome\" for hygiainōn elthois is fine; \"of a great stock\" follows A (megalēs) against B (kalēs, \"good\")."
+  },
+  "5:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:15."
+   },
+   "rationale": "Faithful."
+  },
+  "5:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 5:16. GII adds Raphael's reassurance that the road is safe."
+   },
+   "rationale": "Faithful."
+  },
+  "5:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 5:17. GII adds Tobias kissing his parents; GI's dog is here (GII has it at 6:1-2)."
+   },
+   "rationale": "Faithful."
+  },
+  "5:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:18."
+   },
+   "rationale": "Faithful (\"staff of our hand\")."
+  },
+  "5:18": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same",
+    "note": "Versification: = Swete 5:19. GII identical."
+   },
+   "issues": [
+    "ambiguity silently resolved"
+   ],
+   "literal": "Let not money be added to money, but let it be a ransom (peripsēma) for our child.",
+   "suggested": "Do not add money to money; let it rather be a ransom for our child.",
+   "rationale": "Peripsēma tou paidiou can mean \"offscouring/refuse\" or \"ransom, scapegoat for\" (cf. 1 Cor 4:13); WEB-C/RV's \"as refuse compared to our child\" picks one sense without a note. Anna's point that the money should be given up for the boy reads more naturally as \"ransom\" (NETS).",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 5.19 (= WEB-C 5:18): \"let it be a ransom for our child\"."
+   }
+  },
+  "5:19": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:20."
+   },
+   "rationale": "Faithful."
+  },
+  "5:20": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 5:21."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful; \"my sister\" for adelphē of a wife (G8)."
+  },
+  "5:21": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 5:22."
+   },
+   "rationale": "Faithful."
+  },
+  "5:22": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete/Rahlfs 6:1."
+   },
+   "rationale": "Faithful."
+  },
+  "6:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:2. GII has the dog going with them here."
+   },
+   "rationale": "Faithful."
+  },
+  "6:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:3. GII: the fish tried to swallow the boy's foot."
+   },
+   "rationale": "Faithful."
+  },
+  "6:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:4."
+   },
+   "rationale": "Faithful (\"grab\", \"hauled\" are acceptable modernizations)."
+  },
+  "6:4": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:5. WEB-C's \"keep them with you\" resembles GII's \"put them away with you\", but the sense is the same."
+   },
+   "rationale": "Faithful; \"keep them with you\" for thes asphalōs (\"put them away safely\") is a slight loosening of RV's \"put them up safely\"."
+  },
+  "6:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:6. GII: Tobias salts part of the fish; they near \"Media\"."
+   },
+   "rationale": "Faithful."
+  },
+  "6:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:7."
+   },
+   "rationale": "Faithful."
+  },
+  "6:7": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "mixed",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:8. WEB-C changed RV toward GII's \"every affliction (apantēma) will flee from him\"."
+   },
+   "global": [
+    "G7"
+   ],
+   "issues": [
+    "silent recension mixing",
+    "accuracy"
+   ],
+   "literal": "And he said to him, \"The heart and the liver: if a demon or an evil spirit troubles anyone, one must make smoke of these before the man or woman, and he will no longer be troubled.\"",
+   "suggested": "He said to him, \"As for the heart and the liver, if a demon or an evil spirit troubles someone, you burn them to make smoke in front of the man or woman, and that person will never be troubled again.\"",
+   "rationale": "GI ends \"and he will never again be troubled\" (ou mēketi ochlēthē; RV \"the party shall be no more vexed\"). WEB-C's revision \"the affliction will flee\" imports the wording of GII (\"every affliction will flee from him\") without a note.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 6.8: \"he will never be troubled again\"; the \"flee\" wording is in NETS GII only."
+   }
+  },
+  "6:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:9."
+   },
+   "rationale": "Faithful (\"bile\" is a good modern equivalent of cholē, gall)."
+  },
+  "6:9": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:10. GII (and Swete's note on ℵ) read \"Ecbatana\", which fits the story; WEB-C correctly keeps GI."
+   },
+   "rationale": "Faithful to GI, which reads \"Rages\" here although the travellers are near Ecbatana (6:5); WEB-C follows its text without comment. A footnote would help."
+  },
+  "6:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:11 + start of 6:12. GII is much fuller (Tobias the nearest heir; Sarah \"sensible, brave and very beautiful\")."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful; \"only daughter\" follows A's added monogenēs."
+  },
+  "6:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = middle of Swete 6:12."
+   },
+   "rationale": "Faithful."
+  },
+  "6:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = end of Swete 6:12 + 6:13. GII repeats the plan to betroth her \"this night\"."
+   },
+   "rationale": "Faithful."
+  },
+  "6:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:14. GII adds that people say a demon kills them."
+   },
+   "rationale": "Faithful."
+  },
+  "6:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:15."
+   },
+   "global": [
+    "G7"
+   ],
+   "rationale": "Faithful."
+  },
+  "6:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:16."
+   },
+   "global": [
+    "G7"
+   ],
+   "rationale": "Faithful."
+  },
+  "6:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 6:17."
+   },
+   "rationale": "Faithful; the footnote \"Gr. if\" is accurate."
+  },
+  "6:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 6:18. GII: \"allotted to you before the world\", Tobias learns she is his kinswoman."
+   },
+   "global": [
+    "G7"
+   ],
+   "rationale": "Faithful."
+  },
+  "7:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "GII: Raguel is found sitting at the courtyard door and greets them first; WEB-C follows GI's \"Sarah met them\"."
+   },
+   "rationale": "Faithful; the plurals (\"They came\", \"met them ... and they her\") follow Alexandrinus (B has singulars)."
+  },
+  "7:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (\"cousin\" for anepsios)."
+  },
+  "7:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful."
+  },
+  "7:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B lacks the exchange; A has it (as does GII). A legitimate GI reading."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful to GI as printed by Hanhart/NETS; \"They said, 'We know him.' Then he said, 'Is he in good health?'\" is absent from Vaticanus but present in Alexandrinus (Swete's apparatus) and GII."
+  },
+  "7:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "7:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "7:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Raguel laments the blinding of a just man who gave alms."
+   },
+   "rationale": "Faithful."
+  },
+  "7:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 7:8 + 7:9. GII: Tobias asks Raphael directly to ask for Sarah."
+   },
+   "global": [
+    "G5"
+   ],
+   "rationale": "Faithful (WEB-C 7:8 = Swete 7:8-9); \"served them meat\" = food (G5); \"in the way\" = on the journey."
+  },
+  "7:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = first part of Swete 7:10. GII is much longer (Raguel: \"no one but you has the right ...\")."
+   },
+   "rationale": "Faithful."
+  },
+  "7:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = end of Swete 7:10."
+   },
+   "rationale": "Faithful."
+  },
+  "7:11": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "mixed",
+    "gii_differs": "substantial",
+    "note": "WEB-C changed RV (\"seven men\") toward GII (\"seven men of our kinsmen\")."
+   },
+   "issues": [
+    "silent recension mixing"
+   ],
+   "literal": "I have given my child to seven men, and whenever they went in to her, they died in the night. But for now be merry.\" And Tobias said, \"I will taste nothing here until you make a binding agreement and stand by it with me.\"",
+   "suggested": "I have given my daughter in marriage to seven men, and whenever one of them went in to her, he died that night. But for now, enjoy yourself.\" But Tobias said, \"I will not eat anything here until you make a binding agreement with me.\"",
+   "rationale": "GI has \"seven men\" only; \"of our relatives\" is GII's ton adelphōn hēmōn (\"of our kinsmen\"). WEB-C added it to the RV wording without a note. \"Make a covenant and enter into that covenant\" is serviceable for stēsēte kai stathēte pros me (\"make a binding agreement with me\").",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 7.11: \"seven husbands\"; NETS footnotes the agreement phrase as \"possibly make a binding agreement with me\"."
+   }
+  },
+  "7:12": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = end of Swete 7:11. GII: \"according to the decree of the book of Moses ... decided from heaven\"."
+   },
+   "global": [
+    "G8"
+   ],
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "And Raguel said, \"Take her from now on, according to the ordinance; you are her brother, and she is yours. And the merciful God will prosper you both with the best things.\"",
+   "suggested": "Raguel said, \"Take her from now on, as the law prescribes. You are her kinsman, and she is yours. May the merciful God give you both every success.\"",
+   "rationale": "Kata tēn krisin is \"according to the ordinance / decree\" (the legal right of the next of kin, cf. 6:12-13 and GII's \"the decree of the book of Moses\"), not mere \"custom\"; WEB-C's revision (RV had \"according to the manner\") weakens the legal claim.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 7.11: \"according to the decree\"."
+   }
+  },
+  "7:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 7:12."
+   },
+   "global": [
+    "G6"
+   ],
+   "rationale": "Faithful."
+  },
+  "7:14": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: = Swete 7:13. GII: \"a contract of cohabitation\"."
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "And he called Edna his wife, and taking a scroll (biblion) he wrote a contract, and they sealed it.",
+   "suggested": "He called his wife Edna, took a scroll, wrote out the marriage contract, and they sealed it.",
+   "rationale": "Biblion here is a sheet/scroll to write on, not a \"book\"; \"took a book, wrote a contract\" misleads. (The plural \"they sealed\" is B; A has \"he sealed\".)",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 7.13: \"taking a scroll, he wrote out a contract, and they set their seals to it\"."
+   }
+  },
+  "7:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 7:14."
+   },
+   "rationale": "Faithful."
+  },
+  "7:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 7:15."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful (\"Sister\" for his wife, G8)."
+  },
+  "7:17": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 7:16. GII has \"wiped away the tears\" (apemaxato)."
+   },
+   "rationale": "Faithful to GI's odd \"received (apedexato) the tears of her daughter\"."
+  },
+  "7:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 7:17."
+   },
+   "rationale": "Faithful; \"favor\" (charin) with the footnote \"Many ancient authorities read joy\" (charan, GII) documents the variant."
+  },
+  "8:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: he takes them \"from the bag he had\"."
+   },
+   "rationale": "Faithful."
+  },
+  "8:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Raphael pursues it and binds it \"there\" at once."
+   },
+   "global": [
+    "G7"
+   ],
+   "rationale": "Faithful (WEB-C mixes \"it fled\" and \"bound him\" for the neuter daimonion — a small pronoun inconsistency)."
+  },
+  "8:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful (\"Sister\" for his bride, G8)."
+  },
+  "8:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful (\"not for lust\", dia porneian; \"in truth\", i.e. with sincerity)."
+  },
+  "8:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = Swete 8:8 + first clause of 8:9."
+   },
+   "rationale": "Faithful."
+  },
+  "8:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "Versification: = rest of Swete 8:9. GII: Raguel takes his servants with him."
+   },
+   "rationale": "Faithful."
+  },
+  "8:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII adds \"and we become a laughingstock\"."
+   },
+   "rationale": "Faithful."
+  },
+  "8:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B lacks \"pure and holy\"; A has it. GII is shorter."
+   },
+   "rationale": "Faithful; \"pure and holy\" follows the B-corrector margin and A."
+  },
+  "8:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "8:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "8:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: \"before dawn\"."
+   },
+   "rationale": "Faithful."
+  },
+  "8:19": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII instead describes preparing the feast (bread, two oxen, four rams)."
+   },
+   "rationale": "Faithful."
+  },
+  "8:20": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Raguel's direct speech, \"gladden my daughter's grieving soul\"."
+   },
+   "rationale": "Faithful."
+  },
+  "8:21": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds \"I am your father and Edna your mother\"."
+   },
+   "rationale": "Faithful."
+  },
+  "9:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "9:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: four servants, Tobias tells him to hand over the bond and bring Gabael to the wedding."
+   },
+   "global": [
+    "G1",
+    "G8"
+   ],
+   "rationale": "Faithful (\"Brother Azarias\", G8)."
+  },
+  "9:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"you see what Raguel has sworn, and I cannot break his oath\"."
+   },
+   "rationale": "Faithful."
+  },
+  "9:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "9:5": {
+   "verdict": "minor",
+   "confidence": "low",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Raphael tells Gabael about the wedding, and Gabael counts out the bags."
+   },
+   "issues": [
+    "archaism"
+   ],
+   "literal": "And Raphael went and lodged with Gabael and gave him the bond (cheirographon); and he brought out the bags with their seals and gave them to him.",
+   "suggested": "So Raphael went and stayed with Gabael and gave him the signed bond. Gabael brought out the money bags, still sealed, and gave them to him.",
+   "rationale": "As at 5:3, \"the handwriting\" for cheirographon is opaque; it is a signed bond or receipt.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 9.5: \"gave him the bond\"."
+   }
+  },
+  "9:6": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Gabael finds Tobias reclining, weeps and blesses him at length."
+   },
+   "rationale": "Faithful to B (\"Tobias blessed his wife\"); NETS reads \"he blessed Tobias and his wife\" (Gabael blessing), a different construal of the same Greek tradition. Not a WEB-C error against Swete's B."
+  },
+  "10:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Tobit counts how many days for the journey there and back."
+   },
+   "rationale": "Faithful."
+  },
+  "10:2": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "other",
+    "gii_differs": "minor",
+    "note": "The text \"detained\" matches GII's kateschethē ekei; the footnote gives GI's \"put to shame\". Documented, so not silent mixing."
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "he said, \"Perhaps they have been put to shame (katēschyntai)? Or perhaps Gabael has died, and no one is giving him the money?\"",
+   "suggested": "he said, \"Could they have been put to shame? Or could Gabael be dead, with no one to give him the money?\"",
+   "rationale": "Vaticanus (and Swete's GI) reads katēschyntai, \"they are put to shame / disappointed\"; WEB-C's text \"detained\" follows the variant katescheitai, closer to GII's kateschethē (\"detained there\"). The RV footnote kept in WEB-C records the GI reading, so the choice is documented, but the main text does not translate the GI base text.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 10.2: \"Perhaps they were disappointed?\"; \"detained\" belongs to NETS GII."
+   }
+  },
+  "10:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "10:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"my child ... is no longer among the living\"; Anna weeps and laments."
+   },
+   "rationale": "Faithful."
+  },
+  "10:5": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "\"Do I not care, my child, that I let you go, the light of my eyes?\"",
+   "suggested": "\"Do I not care, my child, that I let you go, you, the light of my eyes?\"",
+   "rationale": "Swete prints ou melei moi ... as a question (\"Am I not anxious, that I let you go?\"); WEB-C/RV's \"I care about nothing, my child, since I have let you go\" turns Anna's rhetorical question into a statement of indifference. The footnote \"Some authorities read Woe is me\" correctly reports GII's ouai moi.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 10.5: \"Do I not care, my child, that I let you go ...?\""
+   }
+  },
+  "10:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds reassurance about the companion, \"one of our kinsmen\"."
+   },
+   "rationale": "Faithful (\"Don't worry\" for mē logon eche is a good modernization)."
+  },
+  "10:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Anna watches the road, refuses comfort; Tobias' fuller plea to Raguel."
+   },
+   "rationale": "Faithful."
+  },
+  "10:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "10:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B* lacks \"No\"; Bab and A add ouchi. GII: Mēdamōs (\"By no means\")."
+   },
+   "rationale": "Faithful; \"No.\" follows the ouchi of the B corrector and A."
+  },
+  "10:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII lists the property in detail (male and female servants, oxen, sheep, donkeys, camels, clothing, vessels)."
+   },
+   "rationale": "Faithful."
+  },
+  "10:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"and may I see your children before I die\"."
+   },
+   "rationale": "Faithful."
+  },
+  "10:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Edna: \"from now on I am your mother and Sarah your sister\"."
+   },
+   "global": [
+    "G6",
+    "G8"
+   ],
+   "rationale": "Faithful (\"in special trust\" for en parakatathēkē is good)."
+  },
+  "11:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "Versification: GII 10:13 + 11:1 correspond to GI 11:1. GII: blessing \"the Lord of heaven and earth, King of all\"; they reach Kaserin opposite Nineveh."
+   },
+   "rationale": "Faithful."
+  },
+  "11:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful."
+  },
+  "11:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "11:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "11:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "11:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B: \"my son\"; A and GII: \"your son\"."
+   },
+   "global": [
+    "G6"
+   ],
+   "rationale": "Faithful; \"your son\" follows A (sou) against B (mou, \"my son\")."
+  },
+  "11:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B lacks \"Tobias\"; A adds it. GII is a narrative aside (\"Raphael said to Tobias before he came near\")."
+   },
+   "rationale": "Faithful; the vocative \"Tobias\" follows A."
+  },
+  "11:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"apply the gall ... the medicine will make the white films shrink and peel off\"."
+   },
+   "rationale": "Faithful."
+  },
+  "11:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (\"I am ready to die\" for apo tou nyn apothanoumai is an acceptable idiom)."
+  },
+  "11:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "11:11": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Tobias blows into his eyes and applies the medicine."
+   },
+   "issues": [
+    "accuracy",
+    "consistency"
+   ],
+   "literal": "and he took hold of his father, and he sprinkled (prosepasen) the gall on his father's eyes, saying, \"Take courage, father.\"",
+   "suggested": "and took hold of his father. He sprinkled the bile on his father's eyes, saying, \"Take courage, father.\"",
+   "rationale": "Prosepasen is \"sprinkled on\". WEB-C's revision changed RV's \"strake\" to \"rubbed\", which duplicates 11:12 \"he rubbed them\" (dietripse, Tobit's own reaction when his eyes smarted) and makes Tobias do what the text assigns to Tobit.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 11.11: \"he sprinkled the gall on his father's eyes\"; 11.12 \"he rubbed them\"."
+   }
+  },
+  "11:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "No separate 11:12 in Sinaiticus."
+   },
+   "rationale": "Faithful."
+  },
+  "11:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "11:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII adds \"I see you, child, the light of my eyes\" and a fuller blessing."
+   },
+   "rationale": "Faithful."
+  },
+  "11:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Tobias reports the money, the marriage, and that Sarah is near the gate."
+   },
+   "global": [
+    "G6"
+   ],
+   "rationale": "Faithful."
+  },
+  "11:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B* \"Tobias\"; Bab/A \"Tobit\". GII: people marvel that he walks unaided."
+   },
+   "rationale": "Faithful; \"Tobit\" follows the B corrector and A (B* has \"Tobias\", an obvious slip)."
+  },
+  "11:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "GII expands the blessing and says the joy was \"among all the Jews in Nineveh\"."
+   },
+   "global": [
+    "G8"
+   ],
+   "rationale": "Faithful (\"Welcome, daughter\"; \"kindred\" for adelphois is a good revision). \"Before them\" and \"on him\" follow A (tōn, ton) over B (autou, autous)."
+  },
+  "11:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: Achikar and Nabad, \"his cousins\"."
+   },
+   "global": [
+    "G1"
+   ],
+   "rationale": "Faithful; \"his brother's son\" for exadelphos (nephew) is accurate."
+  },
+  "11:19": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "GII has no 11:19 (the feast is not narrated)."
+   },
+   "rationale": "Faithful."
+  },
+  "12:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: \"when the wedding was over\"."
+   },
+   "rationale": "Faithful."
+  },
+  "12:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful (\"led me for you in safety\" = brought me back to you safe)."
+  },
+  "12:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"it is right for him to receive half of all he came with\"."
+   },
+   "rationale": "Faithful."
+  },
+  "12:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "A omits \"Do good ... find you\"."
+   },
+   "rationale": "Faithful."
+  },
+  "12:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"prayer with truth\" (not \"with fasting\")."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful."
+  },
+  "12:9": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful; the future \"will purge away\" (apokathariei) became present \"purges\" in WEB-C, a harmless change."
+  },
+  "12:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII: \"before the glory of the Lord\"."
+   },
+   "rationale": "Faithful."
+  },
+  "12:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"I was sent to you to test you\"."
+   },
+   "rationale": "Faithful."
+  },
+  "12:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"one of the seven angels who stand ready and enter before the glory of the Lord\" (no presenting of prayers)."
+   },
+   "rationale": "Faithful; \"present the prayers of the saints\" (prosanapherousin) is GI only."
+  },
+  "12:16": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "same"
+   },
+   "rationale": "Faithful."
+  },
+  "12:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:18": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B has no verb; A adds ēlthon."
+   },
+   "rationale": "Faithful; the verb \"I came\" follows A (+ēlthon)."
+  },
+  "12:19": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:20": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "12:21": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B: \"did not see him\"; A adds eti (\"no more\"). GII: \"could no longer see him\"."
+   },
+   "rationale": "Faithful; \"no more\" follows A (+eti)."
+  },
+  "12:22": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B: \"his great and wonderful works\"; A: \"of God\". GII: \"angel of God\"."
+   },
+   "rationale": "Faithful; \"of God\" follows A (tou theou) for B's autou."
+  },
+  "13:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor",
+    "note": "GII lacks \"Tobit wrote a prayer for rejoicing\"."
+   },
+   "rationale": "Faithful."
+  },
+  "13:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"to Hades below the earth ... up from the great destruction\"."
+   },
+   "rationale": "Faithful; \"grave\" with the footnote \"Gr. Hades\" is accurate."
+  },
+  "13:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "13:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"there he has shown you his greatness\"; \"he is our Lord and our God, our Father, God forever\"."
+   },
+   "rationale": "Faithful."
+  },
+  "13:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "13:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: \"with your whole body\"; A, GII: \"mouth\". Sinaiticus breaks off after \"the King of the ages\"."
+   },
+   "rationale": "Faithful; \"with your whole mouth\" follows A (stomati; also GII and NETS \"with full voice\") against B's sōmati (\"body\")."
+  },
+  "13:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "13:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna."
+   },
+   "rationale": "Faithful."
+  },
+  "13:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "absent",
+    "note": "Sinaiticus lacuna. B: \"city of the Holy One\"; A: \"holy city\"."
+   },
+   "rationale": "Faithful; \"the holy city\" follows A (hagia) against B (hagiou, \"city of the Holy One\")."
+  },
+  "13:10": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"your tent will be rebuilt\", \"all the captives\"."
+   },
+   "rationale": "Faithful; \"with goodness\" is a stiff rendering of agathōs (\"worthily, well\"), and \"forever\" compresses \"for all the generations of the age\"."
+  },
+  "13:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: \"generations of generations will give you joy\"; A adds \"will praise you\". GII adds \"a bright light will shine to all the ends of the earth\"."
+   },
+   "rationale": "Faithful; \"will praise you, and sing songs of rejoicing\" follows A (ainesousin soi kai dōsousin agalliasin) against B (\"will give you exultation\")."
+  },
+  "13:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII lists those who destroy her walls and towers."
+   },
+   "rationale": "Faithful."
+  },
+  "13:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "13:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "Verse boundary: Swete's B text ends 13:14 with \"and my soul will be glad forever\"; A reads the plural and joins \"my soul\" to 13:15 (as Rahlfs, Hanhart and NETS do)."
+   },
+   "rationale": "Faithful; \"they will be made glad forever\" follows A's plural, leaving \"my soul\" to begin 13:15."
+  },
+  "13:15": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "minor",
+    "note": "B: eulogei (\"bless!\", addressed to the soul); A: eulogeitō (\"let ... bless\"). GII: \"my soul blesses the Lord\"."
+   },
+   "rationale": "Faithful; \"Let my soul bless\" = A's eulogeitō."
+  },
+  "13:16": {
+   "verdict": "minor",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Jerusalem's gates of sapphire and emerald, walls of precious stone, towers of gold."
+   },
+   "issues": [
+    "accuracy"
+   ],
+   "literal": "For Jerusalem will be built with sapphire and emerald, and your walls with precious stone, and the towers and the battlements with pure gold.",
+   "suggested": "For Jerusalem will be built with sapphire and emerald, and your walls with precious stones, and the towers and battlements with pure gold.",
+   "rationale": "The Greek pairs \"your walls\" with \"precious stone\" and \"the towers and battlements\" with \"pure gold\". WEB-C/RV's punctuation (\"sapphires, emeralds, and precious stones; your walls and towers and battlements with pure gold\") moves the walls into the gold clause.",
+   "xref": {
+    "result": "supported",
+    "note": "NETS GI 13.16: \"and your walls with precious stone, and the towers and battlements with pure gold\"."
+   }
+  },
+  "13:17": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "global": [
+    "G1"
+   ],
+   "rationale": "Faithful (\"Ophir\" for Soupheir is the standard identification)."
+  },
+  "13:18": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: hypsōsen pantas tous aiōnas; A adds eis. GII: \"Blessed be the God of Israel\"."
+   },
+   "rationale": "Faithful to A's eis pantas tous aiōnas (\"forever\"), with \"you\" supplied for Jerusalem; B reads \"who has exalted all the ages\" (NETS)."
+  },
+  "14:1": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Tobit dies in peace aged 112 and is buried in Nineveh (GI places his death in 14:11)."
+   },
+   "rationale": "Faithful."
+  },
+  "14:2": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: 62 years old when he lost his sight."
+   },
+   "global": [
+    "G2"
+   ],
+   "rationale": "Faithful; \"fifty-eight\" follows B (A has 80)."
+  },
+  "14:3": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: \"his son and his (son's) sons\". GII: \"when he was dying ...\"."
+   },
+   "rationale": "Faithful; \"the six sons of his son\" follows A's hex huious."
+  },
+  "14:4": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII names Nahum and adds Israel, Samaria and a long affirmation of prophecy."
+   },
+   "rationale": "Faithful; GI names Jonah."
+  },
+  "14:5": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B text lacks \"for all generations of the age\"; Bab(mg) and A add it."
+   },
+   "rationale": "Faithful; \"forever\" follows the B-corrector margin and A's addition (eis pasas tas geneas tou aiōnos)."
+  },
+  "14:6": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: the nations abandon their idols (rather than bury them)."
+   },
+   "rationale": "Faithful."
+  },
+  "14:7": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: Israel gathered to Jerusalem, the land of Abraham."
+   },
+   "rationale": "Faithful."
+  },
+  "14:8": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"do not stay here\"."
+   },
+   "rationale": "Faithful."
+  },
+  "14:9": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"serve God in truth\"."
+   },
+   "rationale": "Faithful."
+  },
+  "14:10": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: \"Adam\"; A: \"Aman\"; GII: \"Nadab\". GII also adds the warning about Nineveh's injustice."
+   },
+   "global": [
+    "G1",
+    "G2"
+   ],
+   "rationale": "Faithful; \"Aman\" and \"Achiacharus was saved\" follow A (B reads \"Adam\" and \"he saved Achiacharus\"); NETS GI also reads Haman. \"Manasses\" is GI's name (GII: \"by my giving alms Ahikar escaped\")."
+  },
+  "14:11": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"my soul is departing\", and he dies."
+   },
+   "rationale": "Faithful; \"Tobias\" is supplied as the subject of \"buried\"."
+  },
+  "14:12": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "14:13": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "minor"
+   },
+   "rationale": "Faithful."
+  },
+  "14:14": {
+   "verdict": "ok",
+   "confidence": "high",
+   "recension": {
+    "follows": "GI-A",
+    "gii_differs": "substantial",
+    "note": "B: 107; A: 127; GII: 117."
+   },
+   "rationale": "Faithful; \"one hundred twenty seven\" follows A (+eikosi) against B's 107; NETS GI has 127."
+  },
+  "14:15": {
+   "verdict": "ok",
+   "confidence": "medium",
+   "recension": {
+    "follows": "GI",
+    "gii_differs": "substantial",
+    "note": "GII: \"Ahikar (corrected: Nebuchadnezzar and Ahasuerus) ... king of Media\" and \"the sons of Nineveh and Assyria\"."
+   },
+   "rationale": "Faithful; WEB-C (with RV) omits the closing \"Amen\" of B and A, a scribal subscription. \"Nebuchadnezzar and Ahasuerus\" is GI's reading."
+  }
+ }
+}
