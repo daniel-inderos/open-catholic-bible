@@ -120,6 +120,9 @@ small { font-size: var(--fs-sm); }
 .prose strong { font-weight: 600; }
 .note { font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
 
+/* the divine name: "LORD" set in small capitals (translation policy §5.1) */
+.sc { font-variant-caps: small-caps; letter-spacing: 0.02em; }
+
 /* ---------- header / footer ---------- */
 .masthead .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); padding-top: var(--s3); padding-bottom: var(--s3); }
 .brand { font-family: var(--serif); font-size: var(--fs-lg); text-decoration: none; white-space: nowrap; }

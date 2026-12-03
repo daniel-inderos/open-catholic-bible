@@ -38,7 +38,10 @@ const volunteer = issue('[Reviewer] ', 'human-review', '**Background** (degrees,
         verse with the Hebrew or Greek{reviewers.length > 1 && ' without seeing one another’s work'}. Each flag is checked against independent scholarship, the reviews are compared,
         and every verdict, reason and disagreement is stored as data.</p>
       <p>People, ideally credentialed scholars, make the final calls. That step has not started.</p>
-      <p><a href={`${base}method/`}>Read the full method</a></p>
+      <p>The choices that apply across books, such as which Greek text of Tobit is followed, how the divine name is rendered,
+        and how passages like Luke 1:28 or Matthew 16:18 are translated, are set out in a <a href={`${base}policy/`}>translation policy</a>.
+        It is a draft, open to correction by priests and scholars.</p>
+      <p><a href={`${base}method/`}>Read the full method</a> · <a href={`${base}policy/`}>Read the draft translation policy</a></p>
 
       <h2 id="roadmap">Where it stands</h2>
       <p>{t.booksReviewed} of {t.canonBooks} books have been reviewed: {books.map((b, i) => <>{i > 0 && (i === books.length - 1 ? ' and ' : ', ')}<a href={`${base}read/${b.slug}/`}>{b.name}</a></>)}.
@@ -82,8 +85,9 @@ const volunteer = issue('[Reviewer] ', 'human-review', '**Background** (degrees,
       <ul>
         <li><strong><a href={dispute}>Dispute a verse.</a></strong> Think a verdict is wrong or a flag is missing? Each verse’s review in
           the <a href={`${base}read/`}>reader</a> has a link that opens a pre-filled issue.</li>
-        <li><strong><a href={policy}>Propose a book-wide rendering.</a></strong> Many flags depend on one decision applied everywhere, such as how to
-          render <em>go’el</em> in Ruth or “alms” in Tobit.</li>
+        <li><strong><a href={policy}>Propose a book-wide rendering or correct the policy.</a></strong> Many flags depend on one decision applied everywhere, such as how to
+          render <em>go’el</em> in Ruth or “alms” in Tobit. Those decisions are collected in the <a href={`${base}policy/`}>draft translation policy</a>;
+          cite its section numbers.</li>
         <li><strong><a href={volunteer}>Volunteer as a reviewer.</a></strong> The project most needs people who read Biblical Hebrew, Aramaic or
           Septuagint Greek.</li>
         <li><strong><a href={REPO_URL}>Improve the data and code.</a></strong> Everything is plain JSON and Python, plus this static site.</li>

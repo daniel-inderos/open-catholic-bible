@@ -36,7 +36,9 @@ The site never modifies `data/` or `reviews/`.
 (deep link `#v5`), which leads with the WEB-C text, the suggested revision and one line of consensus, and keeps the original
 language, each model's reasoning, cross-checks and adjudication behind "Details" · `/findings/` a few numbers, one chart and the
 top flags per book, with the tables behind "More detail" · `/about/` why, roadmap, Church approval, licenses in brief, how to
-contribute · `/method/` the full method and blindness provenance from git history · `/sources/` every input and its license.
+contribute · `/method/` the full method and blindness provenance from git history · `/sources/` every input and its license ·
+`/policy/` the draft translation policy, rendered at build time from `../docs/translation-policy.md` (the single source; the page
+adds a header, a contents list and small capitals for LORD, and removes the tooling's `<!-- books: -->` markers).
 `/roadmap` and `/contribute` redirect into `/about/`.
 
 ## Design
@@ -47,7 +49,10 @@ Deliberately plain: neutrals plus one accent, Source Serif 4 for scripture and h
 
 ## Deploying
 
-Static output in `web/dist/`. Vercel: root directory `web`, build `npm run build`, output `dist`. GitHub Pages under a
+Static output in `web/dist/`. The build reads files outside `web/` (`../data`, `../reviews`, `../docs`), so it needs the
+whole repository checked out. Vercel uses the root `vercel.json` (repository root as the project root; install
+`npm ci --prefix web`, build `npm run build --prefix web`, output `web/dist`). The dev server is allowed to read `..`
+(`vite.server.fs.allow` in `astro.config.mjs`) for the policy page. GitHub Pages under a
 sub-path: build with `BASE_PATH=/open-catholic-bible SITE_URL=https://<user>.github.io`. The git history is used to show
 when each review was committed; on shallow clones that table says "git history unavailable".
 

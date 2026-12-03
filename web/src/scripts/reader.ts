@@ -1,7 +1,7 @@
 // Client-side reader: verse selection, the review panel, and the reading
 // options. All data comes from the JSON the page embeds at build time; nothing
 // is fetched.
-import { escapeHtml as esc, inlineMd } from '../lib/format.ts';
+import { divineNameHtml, escapeHtml as esc, inlineMd } from '../lib/format.ts';
 import { consensusLine, leadRevision, reviewedBy, VERDICT_WORD, type ReviewWithParts as Review } from '../lib/verse.ts';
 import type { GlobalIssue, Reviewer, Verse } from '../lib/types.ts';
 
@@ -69,10 +69,10 @@ export function initReader() {
       const parts = (v.reviews[rid] as Review | undefined)?.revisionParts;
       el.classList.remove('revised', 'partial-rev');
       vt.removeAttribute('title');
-      vt.textContent = v.web.text;
+      vt.innerHTML = divineNameHtml(v.web.text);
       if (mode !== 'revised' || !parts) return;
       if (parts.full) {
-        vt.textContent = parts.full;
+        vt.innerHTML = divineNameHtml(parts.full);
         el.classList.add('revised');
         shown++;
       } else {

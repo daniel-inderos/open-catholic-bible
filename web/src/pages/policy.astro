@@ -1,0 +1,60 @@
+---
+// Renders docs/translation-policy.md (the single source of truth) at /policy/.
+import Base from '../layouts/Base.astro';
+import { frontmatter, compiledContent, getHeadings } from '../../../docs/translation-policy.md';
+import { smallCapsLord } from '../lib/format.ts';
+import { REPO_URL } from '../site.config.ts';
+
+const fm = frontmatter as { title?: string; version?: string; status?: string; date?: string | Date };
+// The date is quoted in the front matter; an unquoted YAML date arrives as a Date object, so accept both.
+const when = typeof fm.date === 'string' ? new Date(`${fm.date}T00:00:00Z`) : fm.date ? new Date(fm.date.valueOf()) : null;
+const date = when && !Number.isNaN(when.getTime())
+  ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
+const contents = getHeadings().filter((h) => h.depth === 2);
+
+let html = await compiledContent();
+html = html
+  .replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '') // the page header below replaces the document title
+  .replace(/<!--[\s\S]*?-->/g, '') // scope markers used by the review tooling
+  .replace(/<table>/g, '<div class="table-wrap"><table class="data">')
+  .replace(/<\/table>/g, '</table></div>');
+html = smallCapsLord(html);
+---
+<Base title="Translation policy" section="about" description="The Open Catholic Bible's draft translation policy: base texts, the divine name, gender language, register, doctrinally sensitive passages, disputed readings and key terms. Open to correction.">
+  <div class="page">
+    <header class="page-head">
+      <p class="draft-tag">Draft v{fm.version} · {date} · open to correction</p>
+      <h1>Translation policy</h1>
+      <p class="lede">How the project decides what the English should say. Every rule here is provisional, nothing here has Church approval,
+        and corrections from priests and scholars are wanted.</p>
+      <p class="note">Source: <a href={`${REPO_URL}/blob/main/docs/translation-policy.md`}><code>docs/translation-policy.md</code></a> ·
+        key terms as data: <a href={`${REPO_URL}/blob/main/docs/glossary.json`}><code>docs/glossary.json</code></a> ·
+        <a href={`${REPO_URL}/issues/new?labels=policy&title=${encodeURIComponent('[Policy §] ')}`}>propose a correction</a></p>
+    </header>
+
+    <details class="more toc">
+      <summary>Contents</summary>
+      <ol class="plain">
+        {contents.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}
+      </ol>
+    </details>
+
+    <article class="prose policy" set:html={html} />
+  </div>
+</Base>
+
+<style>
+  .draft-tag { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); letter-spacing: 0.02em; margin-bottom: var(--s3); }
+  .toc { margin-bottom: var(--s6); }
+  .plain { font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); padding-left: 1.4em; }
+  .policy :global(blockquote) { margin: 0 0 var(--s5); padding: var(--s1) 0 var(--s1) var(--s4); border-left: 2px solid var(--accent); font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+  .policy :global(blockquote p) { margin: 0; }
+  .policy :global(h2) { font-size: 1.5rem; }
+  .policy :global(h3) { font-size: var(--fs-md); font-family: var(--sans); }
+  .policy :global(h2), .policy :global(h3) { scroll-margin-top: var(--s5); }
+  .policy :global(ul), .policy :global(ol) { overflow-wrap: anywhere; }
+  .policy :global(.table-wrap) { margin: 0 0 var(--s5); }
+  .policy :global(table.data) { font-family: var(--sans); line-height: 1.45; }
+  .policy :global(table.data td), .policy :global(table.data th) { min-width: 6rem; }
+</style>

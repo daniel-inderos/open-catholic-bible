@@ -45,6 +45,13 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
         improvable) or <em>significant</em> (the English conveys a different meaning). With it go the kind of issue, a literal rendering of the
         original, a suggested revision, a one-line reason and a confidence level. Issues that recur across a book are recorded once, so they can
         be settled as translation policy instead of re-argued verse by verse.</p>
+      <p id="policy"><strong>The translation policy.</strong> Reviews follow a written, draft <a href={`${base}policy/`}>translation policy</a>:
+        base texts (for Tobit, the short Greek text GI that WEB-C translates), the divine name, gender language, register, doctrinally sensitive
+        passages and a key-term glossary. Each model receives a brief generated from it, with the sections and glossary entries that apply to the
+        book. From now on every flag is tagged <em>accuracy</em> (meaning, omission, addition, textual base) or <em>policy</em> (style and
+        wording choices such as archaism or consistency), cites the policy sections it relies on, and offers one complete suggestion, with
+        alternatives kept separate. A suggestion may not mix the two Greek forms of a book. The reviews shown here were written before the
+        policy existed.</p>
       <p>The models reviewing today are {list(reviewers.map((r) => r.label))}. A new model joins by adding its own folder of review files, and this
         site picks it up automatically.</p>
       <p id="blind"><strong>What “blind” means.</strong> No model sees another’s review of a book before its own is committed to the repository.
@@ -98,7 +105,7 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
       <ol>
         <li><strong>Public domain in, public domain out.</strong> Only open inputs; the project’s own output is CC0.</li>
         <li><strong>Every decision is data.</strong> A verse’s text should never change without a record explaining why.</li>
-        <li><strong>Conservative by default.</strong> Stylistic preference alone is not a flag.</li>
+        <li><strong>Conservative by default.</strong> Stylistic preference alone is not a flag; a style flag must rest on the <a href={`${base}policy/`}>translation policy</a>.</li>
         <li><strong>Show uncertainty.</strong> Confidence levels, unresolved cruxes and flags that failed cross-checking stay visible.</li>
         <li><strong>Catholic canon and tradition.</strong> 73 books, with the deuterocanonical books translated from the Greek.</li>
       </ol>

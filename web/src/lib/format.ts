@@ -17,6 +17,23 @@ export function inlineMd(s: string | null | undefined): string {
   return h;
 }
 
+/**
+ * Small capitals for the divine name (translation policy §5.1): WEB-C writes YHWH as "LORD"
+ * (and "GOD" after "Lord"). Returns escaped HTML with those words set as small caps.
+ */
+export function divineNameHtml(s: string): string {
+  return smallCapsLord(escapeHtml(s));
+}
+
+/** Same, for HTML that is already safe: only text between tags is touched, and <code> is left alone. */
+export function smallCapsLord(html: string): string {
+  return html
+    .split(/(<code[^>]*>[\s\S]*?<\/code>)/)
+    .map((part) => (part.startsWith('<code') ? part : part.replace(/(^|>)([^<]+)/g, (_m, lead: string, text: string) =>
+      lead + text.replace(/\b(LORD|GOD)\b/g, (w) => `<span class="sc">${w.charAt(0)}${w.slice(1).toLowerCase()}</span>`))))
+    .join('');
+}
+
 export const pct = (x: number | null | undefined, digits = 0) =>
   x == null ? '—' : `${(x * 100).toFixed(digits)}%`;
 

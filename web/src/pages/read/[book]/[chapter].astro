@@ -2,6 +2,7 @@
 import '@fontsource/gentium-book-plus/400.css';
 import '@fontsource-variable/noto-serif-hebrew/index.css';
 import Base from '../../../layouts/Base.astro';
+import { divineNameHtml } from '../../../lib/format.ts';
 import '../../../styles/panel.css';
 import { getBooks, reviewer } from '../../../lib/data.ts';
 import type { BookData } from '../../../lib/types.ts';
@@ -56,7 +57,7 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
           return (
             <span class={`v f-${sev}`} id={`v${v.verse}`} data-key={v.key}>
               <button type="button" class="vn" aria-label={`Verse ${v.verse}: ${status}. Open review.`} aria-controls="verse-panel">{v.verse}</button>
-              <span class="vt">{v.web.text}</span>{' '}
+              <span class="vt" set:html={divineNameHtml(v.web.text)} />{' '}
             </span>
           );
         })}
