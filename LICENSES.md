@@ -5,16 +5,44 @@
 Scripts, data derived by this project, review annotations and reports are dedicated to the public domain under
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) — see `LICENSE`.
 
-Note: `data/ruth.aligned.json` and `reviews/ruth.review.json` contain Hebrew words, lemmas and morphology codes taken
-from the Open Scriptures Hebrew Bible (CC BY 4.0, below). Those embedded portions remain under CC BY 4.0 and require
-attribution when redistributed; the CC0 dedication covers only this project's own contributions.
+Some files are not entirely the project's own work: they embed openly licensed original-language material. Each such
+file has **one** license, the one that governs the file as a whole, listed below and, machine-readably, in
+[`licenses.json`](licenses.json) (checked by `scripts/audit_licenses.py`). The CC0 dedication covers only this project's
+own contributions inside them.
 
-Likewise, `data/tobit.aligned.json` and the generated Tobit review JSON embed Greek text from two digitizations of
-Swete's (public-domain) edition: the verse text from **eliranwong/LXX-Swete-1930 (GPL-3.0)** and Swete's critical
-apparatus from **First1KGreek (CC BY-SA 4.0)**. The 1907 printed edition is in the public domain, and a faithful
-transcription of a public-domain text probably attracts no new copyright in the US; but we honour the digitizers'
-licenses: those embedded Greek portions are redistributed under GPL-3.0 / CC BY-SA 4.0 respectively (CC BY-SA 4.0 is
-one-way compatible with GPL-3.0), not CC0. Our English review text, annotations and scripts remain CC0.
+## One license per file
+
+| File(s) | License of the file | Why |
+|---|---|---|
+| `data/tobit.aligned.json` | **GPL-3.0** | Mixed: Swete's Greek text from the **eliranwong/LXX-Swete-1930** digitization (GPL-3.0) together with Swete's apparatus from **First1KGreek** (CC BY-SA 4.0), plus public-domain English (WEB-C, RV 1895) and CC0 alignment. |
+| `reviews/<model>/tobit.review.json` (3 files) | **GPL-3.0** | Mixed, as above: each embeds the Greek verse text and the apparatus for every verse, plus CC0 review annotations. |
+| `reviews/<model>/tobit.review.md` (3 files) | **GPL-3.0** | Mixed, as above: the reports quote the Greek text and the apparatus lines of the flagged verses. |
+| `data/ruth.aligned.json` | **CC BY 4.0** | Open Scriptures Hebrew Bible lemmas and morphology (CC BY 4.0) with the public-domain WLC text and WEB-C. Not mixed with a share-alike license. Attribution: *"Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"*. |
+| `reviews/**/ruth.review.{json,md}`, `docs/review-packets/*` | **CC0 1.0** | Project work plus the public-domain WLC Hebrew text and WEB-C; no OSHB lemmas or morphology. |
+| `data/versification/tobit.json`, the comparison and adjudication files, `docs/*`, `reviews/derived/*` | **CC0 1.0** | Project work. They quote short Greek or Hebrew words and phrases (a few words at a time) from public-domain editions, as commentary. |
+| `sources/swete/*` | GPL-3.0 | Input, unchanged license. |
+| `sources/first1kgreek/*` | CC BY-SA 4.0 | Input, unchanged license. |
+| `sources/morphhb/*` | CC BY 4.0 | Input, unchanged license. |
+| `sources/web-c/*`, `sources/rv1895/*` | public domain | Inputs. |
+| The built website's Tobit reader pages (`/read/tobit/...`) | GPL-3.0 | They show the Greek text and the apparatus. The rest of the site is CC0. |
+
+**Why GPL-3.0 for the mixed files.** CC BY-SA 4.0 lists GPLv3 as a compatible license, so CC BY-SA 4.0 material may be
+included in a GPL-3.0 work (the reverse is not allowed). A file that combines the First1KGreek apparatus with the
+eliranwong Greek text is therefore distributed under GPL-3.0 as a whole, with attribution to both: *Swete, ed.;
+digitized by Eliran Wong (LXX-Swete-1930), GPL-3.0; apparatus from First1KGreek, Open Greek and Latin / Harvard College
+Library, CC BY-SA 4.0.* The 1907 printed edition is in the public domain, and a faithful transcription of a public-domain
+text probably attracts no new copyright in the US; the project honours the digitizers' licenses anyway.
+
+> **This is not legal advice.** It is the maintainer's reading of the licenses, written for transparency. If you plan to
+> redistribute these files, check the licenses yourself or ask a lawyer.
+
+## The English text (planned CC0 release)
+
+The project's eventual revised English text will be released as a **CC0, English-only** file, with no Hebrew, Greek or
+other source-language text in it, so that it carries none of the licenses above. `scripts/export_english.py` builds that
+file from the English alone (today: WEB-C, unchanged, public domain) and refuses to write any line that contains Greek or
+Hebrew characters; WEB-C footnotes that quote the Hebrew are left out. The revised text will not be called the "World
+English Bible" (an eBible.org trademark).
 
 ## Inputs
 

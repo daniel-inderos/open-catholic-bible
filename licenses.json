@@ -1,0 +1,22 @@
+{
+ "note": "One license per file (first matching pattern wins). For a file that mixes inputs, `license` is the single license that governs the file as a whole and `contains` lists what is in it. CC BY-SA 4.0 material combined with GPL-3.0 material is labelled GPL-3.0 (CC BY-SA 4.0 is one-way compatible with GPLv3). Checked by scripts/audit_licenses.py. This is not legal advice; see LICENSES.md.",
+ "files": [
+  {"pattern": "sources/web-c/*", "license": "public domain", "contains": ["WEB Catholic Edition (public domain)"]},
+  {"pattern": "sources/rv1895/*", "license": "public domain", "contains": ["Revised Version 1895 (public domain)"]},
+  {"pattern": "sources/morphhb/*", "license": "CC BY 4.0", "contains": ["Westminster Leningrad Codex text (public domain)", "OSHB lemmas, morphology and markup (CC BY 4.0)"]},
+  {"pattern": "sources/swete/*", "license": "GPL-3.0", "contains": ["Swete's Greek Tobit, eliranwong/LXX-Swete-1930 digitization (GPL-3.0)"]},
+  {"pattern": "sources/first1kgreek/*", "license": "CC BY-SA 4.0", "contains": ["First1KGreek TEI of Swete's Tobit with apparatus (CC BY-SA 4.0)"]},
+  {"pattern": "sources/SHA256SUMS.tobit", "license": "CC0 1.0", "contains": ["checksums (project)"]},
+  {"pattern": "data/ruth.aligned.json", "license": "CC BY 4.0", "contains": ["WEB-C text (public domain)", "WLC Hebrew text (public domain)", "OSHB lemmas and morphology (CC BY 4.0)", "alignment (CC0, project)"]},
+  {"pattern": "data/tobit.aligned.json", "license": "GPL-3.0", "mixed": true, "contains": ["WEB-C and RV 1895 text (public domain)", "Swete's Greek GI and GII text, eliranwong digitization (GPL-3.0)", "Swete's apparatus, First1KGreek (CC BY-SA 4.0)", "alignment and versification notes (CC0, project)"]},
+  {"pattern": "data/versification/tobit.json", "license": "CC0 1.0", "contains": ["verse mapping (project)", "short Greek anchor phrases (at most a few words) quoted from Swete's public-domain edition"]},
+  {"pattern": "reviews/*/tobit.review.json", "license": "GPL-3.0", "mixed": true, "contains": ["review annotations (CC0, project)", "WEB-C and RV 1895 text (public domain)", "Swete's Greek text (GPL-3.0)", "Swete's apparatus, First1KGreek (CC BY-SA 4.0)"]},
+  {"pattern": "reviews/*/tobit.review.md", "license": "GPL-3.0", "mixed": true, "contains": ["review report (CC0, project)", "Swete's Greek text of flagged verses (GPL-3.0)", "Swete's apparatus lines, First1KGreek (CC BY-SA 4.0)"]},
+  {"pattern": "reviews/*ruth.review.json", "license": "CC0 1.0", "contains": ["review annotations (project)", "WEB-C and WLC Hebrew text (public domain); no OSHB lemmas or morphology"]},
+  {"pattern": "reviews/*/ruth.review.json", "license": "CC0 1.0", "contains": ["review annotations (project)", "WEB-C and WLC Hebrew text (public domain); no OSHB lemmas or morphology"]},
+  {"pattern": "docs/review-packets/*", "license": "CC0 1.0", "contains": ["packet (project)", "WEB-C and WLC Hebrew text (public domain)"]},
+  {"pattern": "reviews/*", "license": "CC0 1.0", "contains": ["project prose and data; may quote short Greek or Hebrew words and phrases from public-domain editions"]},
+  {"pattern": "docs/*", "license": "CC0 1.0", "contains": ["project prose and data; may quote short Greek or Hebrew words"]},
+  {"pattern": "data/*", "license": "CC0 1.0", "contains": ["project data"]}
+ ]
+}
