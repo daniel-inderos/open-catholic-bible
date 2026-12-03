@@ -1,0 +1,759 @@
+{
+  "reviewer": "GPT 6.2 Astra",
+  "method": "I evaluated the aligned wording before consulting the other reviewers. The brief named eight previously flagged references, and the required comparison script included examples from Ruth. Literal fields give a close gloss of the clause used for the decision. A defensible main-text reading may still warrant a note.",
+  "global_issues": {},
+  "verses": {
+    "1:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "A man went to sojourn in Moab because of famine",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: a man went to sojourn in Moab because of famine.",
+      "confidence": "high"
+    },
+    "1:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The two sons were Ephrathites from Bethlehem",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the two sons were Ephrathites from Bethlehem.",
+      "confidence": "high"
+    },
+    "1:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Naomi remained with her two sons",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: naomi remained with her two sons.",
+      "confidence": "high"
+    },
+    "1:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They took Moabite wives and lived there about ten years",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they took Moabite wives and lived there about ten years.",
+      "confidence": "high"
+    },
+    "1:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Both sons died and she survived husband and children",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: both sons died and she survived husband and children.",
+      "confidence": "high"
+    },
+    "1:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The Lord attended to his people by giving bread",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the Lord attended to his people by giving bread.",
+      "confidence": "high"
+    },
+    "1:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The women set out to return to Judah",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the women set out to return to Judah.",
+      "confidence": "high"
+    },
+    "1:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Each should return to her mother's house",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: each should return to her mother's house.",
+      "confidence": "high"
+    },
+    "1:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May each find rest in a husband's household",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may each find rest in a husband's household.",
+      "confidence": "high"
+    },
+    "1:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "With you we shall return to your people",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: with you we shall return to your people.",
+      "confidence": "high"
+    },
+    "1:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Do I still have sons within me for husbands?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: do I still have sons within me for husbands?.",
+      "confidence": "high"
+    },
+    "1:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Even were I with a husband tonight and bore sons",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: even were I with a husband tonight and bore sons.",
+      "confidence": "high"
+    },
+    "1:13": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "literal": "It is very bitter to me on your account or more than to you",
+      "suggested": "I find this very bitter. Add a note that Naomi may be comparing her plight with theirs.",
+      "rationale": "The causal translation is possible, but loses the bitterness motif and the alternative comparative force of min.",
+      "confidence": "medium",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET discusses both causal and comparative readings."
+      }
+    },
+    "1:14": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Ruth clung to her",
+      "suggested": "But Ruth clung to her.",
+      "rationale": "Staying describes the outcome of dabaq and loses the force of the attachment that contrasts with Orpah's farewell.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET links Ruth's clinging to her determination."
+      }
+    },
+    "1:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Return after your sister-in-law",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: return after your sister-in-law.",
+      "confidence": "high"
+    },
+    "1:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Where you lodge I will lodge",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: where you lodge I will lodge.",
+      "confidence": "high"
+    },
+    "1:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Death will divide me from you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: death will divide me from you.",
+      "confidence": "high"
+    },
+    "1:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She ceased speaking to her once she saw her resolve",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she ceased speaking to her once she saw her resolve.",
+      "confidence": "high"
+    },
+    "1:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The town stirred and the women asked whether this was Naomi",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the town stirred and the women asked whether this was Naomi.",
+      "confidence": "high"
+    },
+    "1:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Shaddai has embittered my life",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: shaddai has embittered my life.",
+      "confidence": "high"
+    },
+    "1:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I left full and the Lord brought me back empty",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i left full and the Lord brought me back empty.",
+      "confidence": "high"
+    },
+    "1:22": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They reached Bethlehem at the start of the barley harvest",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they reached Bethlehem at the start of the barley harvest.",
+      "confidence": "high"
+    },
+    "2:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Her husband's relative was a man of standing",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: her husband's relative was a man of standing.",
+      "confidence": "high"
+    },
+    "2:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let me glean where I find favor",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let me glean where I find favor.",
+      "confidence": "high"
+    },
+    "2:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "By chance she came to the plot belonging to Boaz",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: by chance she came to the plot belonging to Boaz.",
+      "confidence": "high"
+    },
+    "2:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The workers return Boaz's blessing",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the workers return Boaz's blessing.",
+      "confidence": "high"
+    },
+    "2:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "To whom does this young woman belong?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: to whom does this young woman belong?.",
+      "confidence": "high"
+    },
+    "2:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She is the Moabite girl who returned with Naomi",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she is the Moabite girl who returned with Naomi.",
+      "confidence": "high"
+    },
+    "2:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She has stood here since morning with little sitting in the shelter",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she has stood here since morning with little sitting in the shelter.",
+      "confidence": "high"
+    },
+    "2:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Keep close to my female workers",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: keep close to my female workers.",
+      "confidence": "high"
+    },
+    "2:9": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Follow after them (the women)",
+      "suggested": "Watch the field they reap, and follow the young women.",
+      "rationale": "After the masculine verb for reaping comes a feminine plural suffix. English naturally makes the reapers the antecedent of both.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET identifies the women as the referent of the suffix."
+      }
+    },
+    "2:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Why notice me when I am a foreigner?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: why notice me when I am a foreigner?.",
+      "confidence": "high"
+    },
+    "2:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "It was fully reported to me how you left your homeland",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: it was fully reported to me how you left your homeland.",
+      "confidence": "high"
+    },
+    "2:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May your recompense be complete under the wings of Israel's God",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may your recompense be complete under the wings of Israel's God.",
+      "confidence": "high"
+    },
+    "2:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You spoke to your servant's heart",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you spoke to your servant's heart.",
+      "confidence": "high"
+    },
+    "2:14": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "He handed her roasted grain",
+      "suggested": "Boaz passed her roasted grain.",
+      "rationale": "The singular wayyiqtol makes this a personal act of hospitality. WEB-C assigns it to the group.",
+      "confidence": "medium",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET discusses the disputed serving verb with a singular agent."
+      }
+    },
+    "2:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let her glean even among the sheaves without humiliation",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let her glean even among the sheaves without humiliation.",
+      "confidence": "high"
+    },
+    "2:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Deliberately pull some stalks free for her",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: deliberately pull some stalks free for her.",
+      "confidence": "high"
+    },
+    "2:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She beat out about an ephah of barley",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she beat out about an ephah of barley.",
+      "confidence": "high"
+    },
+    "2:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She also handed over what remained from her meal",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she also handed over what remained from her meal.",
+      "confidence": "high"
+    },
+    "2:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Bless the one who took notice of you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: bless the one who took notice of you.",
+      "confidence": "high"
+    },
+    "2:20": {
+      "verdict": "minor",
+      "issues": [
+        "omission"
+      ],
+      "literal": "The man is near to us, one of our redeemers",
+      "suggested": "He is one of our family redeemers. Add a note that the kindness may be the Lord's or Boaz's.",
+      "rationale": "The second clause adds a legal role to ordinary kinship. The relative clause also leaves its antecedent open.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET discusses the family office and the competing antecedents."
+      }
+    },
+    "2:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Stay close to my lads through the whole harvest",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: stay close to my lads through the whole harvest.",
+      "confidence": "high"
+    },
+    "2:22": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Go with his young women so no one accosts you elsewhere",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: go with his young women so no one accosts you elsewhere.",
+      "confidence": "high"
+    },
+    "2:23": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She gleaned until both barley and wheat were in",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she gleaned until both barley and wheat were in.",
+      "confidence": "high"
+    },
+    "3:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Shall I seek a resting place for you?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: shall I seek a resting place for you?.",
+      "confidence": "high"
+    },
+    "3:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Boaz is winnowing barley tonight",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: boaz is winnowing barley tonight.",
+      "confidence": "high"
+    },
+    "3:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Wash, anoint yourself, put on your clothes and go down",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: wash, anoint yourself, put on your clothes and go down.",
+      "confidence": "high"
+    },
+    "3:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Mark where he lies, uncover the place of his feet and lie down",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: mark where he lies, uncover the place of his feet and lie down.",
+      "confidence": "high"
+    },
+    "3:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I will do everything you say to me",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i will do everything you say to me.",
+      "confidence": "high"
+    },
+    "3:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She went down and followed her mother-in-law's instructions",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she went down and followed her mother-in-law's instructions.",
+      "confidence": "high"
+    },
+    "3:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He lay at the end of the heap and she came secretly",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he lay at the end of the heap and she came secretly.",
+      "confidence": "high"
+    },
+    "3:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "At midnight he shuddered and turned",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: at midnight he shuddered and turned.",
+      "confidence": "high"
+    },
+    "3:9": {
+      "verdict": "minor",
+      "issues": [
+        "omission"
+      ],
+      "literal": "Spread your wing over your servant because you are a redeemer",
+      "suggested": "Spread the corner of your garment over me, for you are a family redeemer.",
+      "rationale": "Goel gives the reason for the appeal. Mere relatedness does not identify the responsibility invoked.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET explains the office in its marriage and property setting."
+      }
+    },
+    "3:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Your later loyalty exceeds the first",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: your later loyalty exceeds the first.",
+      "confidence": "high"
+    },
+    "3:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The whole gate of my people knows your worth",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the whole gate of my people knows your worth.",
+      "confidence": "high"
+    },
+    "3:12": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "I am a redeemer but one is closer",
+      "suggested": "I am a family redeemer, but there is another redeemer closer than I.",
+      "rationale": "The same legal title applies to both men. Closeness determines precedence among them.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET applies the same family guardian term to both men."
+      }
+    },
+    "3:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "If he declines to redeem you I will do it",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: if he declines to redeem you I will do it.",
+      "confidence": "high"
+    },
+    "3:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She rose before anyone could recognize another",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she rose before anyone could recognize another.",
+      "confidence": "high"
+    },
+    "3:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He measured six of barley and went into town",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he measured six of barley and went into town.",
+      "confidence": "high"
+    },
+    "3:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Who are you, my daughter? (a question about her circumstances)",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: who are you, my daughter? (a question about her circumstances).",
+      "confidence": "high"
+    },
+    "3:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Do not go empty to your mother-in-law",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: do not go empty to your mother-in-law.",
+      "confidence": "high"
+    },
+    "3:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Sit until you know how the matter falls",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: sit until you know how the matter falls.",
+      "confidence": "high"
+    },
+    "4:1": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "The redeemer passed and Boaz addressed him as so-and-so",
+      "suggested": "Come over and sit here, So-and-so.",
+      "rationale": "The narrator substitutes a placeholder for the name. Friend makes the anonymity sound like Boaz's choice of greeting.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET explains the deliberate anonymity and the difficulty of reproducing it in direct speech."
+      }
+    },
+    "4:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Ten town elders sat down",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: ten town elders sat down.",
+      "confidence": "high"
+    },
+    "4:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Naomi is disposing of Elimelech's portion",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: naomi is disposing of Elimelech's portion.",
+      "confidence": "high"
+    },
+    "4:4": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "literal": "If he does not redeem, tell me",
+      "suggested": "Keep the direct address and note that the Hebrew shifts to “if he will not redeem.”",
+      "rationale": "The person change could mark a turn toward the witnesses. Smoothing it hides a staging possibility.",
+      "confidence": "medium",
+      "xref": {
+        "result": "supported",
+        "note": "NET discusses the third-person verb and its possible audience."
+      }
+    },
+    "4:5": {
+      "verdict": "significant",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "literal": "When you acquire the field from Naomi, Ruth the dead man's wife is involved in the acquisition",
+      "suggested": "When you acquire the field from Naomi, you also acquire Ruth as wife. Note the alternative seller reading and written “I acquire.”",
+      "rationale": "WEB-C makes Ruth a second seller and leaves the marriage obligation implicit. Both the construction before her name and the person of the verb are disputed.",
+      "confidence": "medium",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NET considers multiple constructions and favors the marriage reading in light of the public transaction."
+      }
+    },
+    "4:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take my redemption right lest I impair my inheritance",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take my redemption right lest I impair my inheritance.",
+      "confidence": "high"
+    },
+    "4:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The sandal confirmed a transfer in Israel",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the sandal confirmed a transfer in Israel.",
+      "confidence": "high"
+    },
+    "4:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Buy it for yourself, and he removed his sandal",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: buy it for yourself, and he removed his sandal.",
+      "confidence": "high"
+    },
+    "4:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You witness my acquisition of the property from Naomi",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you witness my acquisition of the property from Naomi.",
+      "confidence": "high"
+    },
+    "4:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I acquire Mahlon's widow to preserve the dead man's name",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i acquire Mahlon's widow to preserve the dead man's name.",
+      "confidence": "high"
+    },
+    "4:11": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Do valiantly in Ephrathah and call a name in Bethlehem",
+      "suggested": "May you prosper in Ephrathah and win renown in Bethlehem.",
+      "rationale": "The masculine singular imperative addresses Boaz. Treat you worthily changes him into the recipient of someone else's action.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET discusses multiple senses of the wish about Boaz's achievement and reputation."
+      }
+    },
+    "4:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May your house be like Perez's through this woman's offspring",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may your house be like Perez's through this woman's offspring.",
+      "confidence": "high"
+    },
+    "4:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The Lord gave her conception and she bore a son",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the Lord gave her conception and she bore a son.",
+      "confidence": "high"
+    },
+    "4:14": {
+      "verdict": "minor",
+      "issues": [
+        "omission"
+      ],
+      "literal": "The Lord has provided a redeemer today",
+      "suggested": "The Lord has given you a family redeemer today.",
+      "rationale": "The women's blessing reuses the book's legal and familial keyword in a new generation. Mere proximity loses the echo.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NET identifies the newborn's future role in supporting Naomi."
+      }
+    },
+    "4:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Her son will sustain you in old age",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: her son will sustain you in old age.",
+      "confidence": "high"
+    },
+    "4:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Naomi held him and became his caregiver",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: naomi held him and became his caregiver.",
+      "confidence": "high"
+    },
+    "4:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The neighbors named him Obed and called him Naomi's son",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the neighbors named him Obed and called him Naomi's son.",
+      "confidence": "high"
+    },
+    "4:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Perez fathered Hezron",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: perez fathered Hezron.",
+      "confidence": "high"
+    },
+    "4:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Hezron fathered Ram and Ram fathered Amminadab",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: hezron fathered Ram and Ram fathered Amminadab.",
+      "confidence": "high"
+    },
+    "4:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Amminadab fathered Nahshon and Nahshon fathered Salmah",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: amminadab fathered Nahshon and Nahshon fathered Salmah.",
+      "confidence": "high"
+    },
+    "4:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Salmon fathered Boaz and Boaz fathered Obed",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: salmon fathered Boaz and Boaz fathered Obed.",
+      "confidence": "high"
+    },
+    "4:22": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Obed fathered Jesse and Jesse fathered David",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: obed fathered Jesse and Jesse fathered David.",
+      "confidence": "high"
+    }
+  }
+}
