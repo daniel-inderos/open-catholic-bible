@@ -1,9 +1,11 @@
 {
  "book": "TOB",
- "description": "Hand-maintained verse mapping for Tobit. WEB-C (and its base, the Revised Version 1895 Apocrypha) uses the older English (KJV/RV) verse division. Swete's and Rahlfs' Greek editions divide the short text (GI) differently at 1:6-7, 5:4-6:17, 7:8-18 and 8:8-9 (in chapters 5-7 the numbers themselves shift by one). Every WEB-C verse not listed under web_to_gi maps 1:1 to the GI verse with the same number. A segment is either a whole Greek verse or part of one, cut at an anchor phrase: 'from' = start at this phrase (inclusive), 'to' = stop before this phrase. Anchors are matched on words with punctuation stripped. Every Greek word of GI is assigned to exactly one WEB-C verse (align.py checks this), so a Greek clause that WEB-C does not translate stays attached to the nearest WEB-C verse and is visible to reviewers.",
+ "description": "Hand-maintained verse mapping for Tobit. WEB-C (and its base, the Revised Version 1895 Apocrypha) uses the older English (KJV/RV) verse division. Swete's and Rahlfs' Greek editions divide the short text (GI) differently at 1:6-7, 1:16-17, 5:4-6:17, 7:8-18, 8:8-9 and 13:14-15 (in chapters 5-7 the numbers themselves shift by one). Every WEB-C verse not listed under web_to_gi maps 1:1 to the GI verse with the same number. A segment is either a whole Greek verse or part of one, cut at an anchor phrase: 'from' = start at this phrase (inclusive), 'to' = stop before this phrase. Anchors are matched on words with punctuation stripped. Every Greek word of GI is assigned to exactly one WEB-C verse (align.py checks this), so a Greek clause that WEB-C does not translate stays attached to the nearest WEB-C verse and is visible to reviewers.",
  "web_to_gi": {
   "1:6": [{"ref": "1:6"}, {"ref": "1:7", "to": "τὴν δεκάτην ἐδίδουν"}],
   "1:7": [{"ref": "1:7", "from": "τὴν δεκάτην ἐδίδουν"}],
+  "1:16": [{"ref": "1:16"}, {"ref": "1:17", "to": "καὶ ἱμάτια"}],
+  "1:17": [{"ref": "1:17", "from": "καὶ ἱμάτια"}],
   "5:4": [{"ref": "5:4", "to": "καὶ οὐκ ᾔδει"}],
   "5:5": [{"ref": "5:4", "from": "καὶ οὐκ ᾔδει"}, {"ref": "5:5"}],
   "5:8": [{"ref": "5:8"}, {"ref": "5:9"}],
@@ -50,7 +52,9 @@
   "7:17": [{"ref": "7:16"}],
   "7:18": [{"ref": "7:17"}],
   "8:8": [{"ref": "8:8"}, {"ref": "8:9", "to": "Καὶ ἀναστὰς Ῥαγουὴλ"}],
-  "8:9": [{"ref": "8:9", "from": "Καὶ ἀναστὰς Ῥαγουὴλ"}]
+  "8:9": [{"ref": "8:9", "from": "Καὶ ἀναστὰς Ῥαγουὴλ"}],
+  "13:14": [{"ref": "13:14", "to": "ἡ ψυχή μου"}],
+  "13:15": [{"ref": "13:14", "from": "ἡ ψυχή μου"}, {"ref": "13:15"}]
  },
  "gi_to_gii": {
   "10:12": {

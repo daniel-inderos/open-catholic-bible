@@ -44,7 +44,19 @@ scripts/fetch_sources.sh          # optional: sources are already committed
 python3 scripts/align.py          # -> data/ruth.aligned.json
 python3 scripts/align.py --book TOB   # -> data/tobit.aligned.json
 python3 scripts/build_review.py   # -> reviews/ruth.review.{json,md}
+# Tobit reviews (one annotations file per model) and the comparison:
+for m in claude-opus-5-5 gemini-4-neon; do
+  python3 scripts/build_review.py --aligned data/tobit.aligned.json \
+    --annotations reviews/$m/tobit.annotations.json \
+    --json-out reviews/$m/tobit.review.json --md-out reviews/$m/tobit.review.md
+done
+python3 scripts/compare_reviews.py \
+  --review-a reviews/claude-opus-5-5/tobit.review.json --review-b reviews/gemini-4-neon/tobit.review.json \
+  --judgments reviews/comparison/tobit.judgments.json --baseline reviews/comparison/ruth.claude-vs-gemini.json \
+  --json-out reviews/comparison/tobit.claude-vs-gemini.json --md-out reviews/comparison/tobit.claude-vs-gemini.md
 ```
+
+**Tobit results** (two blind reviews, reconciled in [`reviews/comparison/tobit.claude-vs-gemini.md`](reviews/comparison/tobit.claude-vs-gemini.md)): Claude Opus 5.5 flagged 21 verses (1 `significant`), Gemini 4 Neon 42 (11 `significant`); adjudicated, 42/244 verses need a change, 5 of them `significant` (1:21, 1:22, 2:11, 2:14, 3:8). Agreement: 85.7% exact (κ = 0.38), 89.8% binary (κ = 0.55), lower than Ruth (κ = 0.68 / 0.69) because of threshold and severity calibration, not disagreement about the Greek.
 
 Python 3.9+, standard library only.
 
@@ -75,7 +87,7 @@ Issues that recur across a book (e.g. how to render *go'el*, "Behold") are recor
 
 Ruth's English and Hebrew verse numbers coincide, so `align.py` maps 1:1. Many books (Psalms titles, Joel, Malachi, Daniel, Esther with Greek additions, etc.) differ.
 
-**Tobit** uses an explicit table, `data/versification/tobit.json`. WEB-C (via the RV/KJV) divides verses differently from Swete/Rahlfs/Göttingen (whose numbers NETS, NABRE and NRSV share) at **1:6-7, 5:4-6:17, 7:8-18 and 8:8-9**: e.g. Greek 6:1 ("and she stopped weeping") is WEB-C 5:22, so WEB-C 6:1-17 = Greek 6:2-18, and WEB-C splits Greek 7:10 and 7:11 in two each. Splits are made at anchor phrases in the Greek, and `align.py` checks that every Greek word is assigned to exactly one WEB-C verse, so nothing can silently drop out. GII (Sinaiticus) follows GI's numbers except where noted in the table (GI 11:1 = GII 10:13 + 11:1; no GII 11:19); its lacunae (4:7-18, 11:12, 13:7-9) are kept as empty, not filled. The Vulgate/Douay Tobit is a different text with its own numbering and is not mapped.
+**Tobit** uses an explicit table, `data/versification/tobit.json`. WEB-C (via the RV/KJV) divides verses differently from Swete/Rahlfs/Göttingen (whose numbers NETS, NABRE and NRSV share) at **1:6-7, 1:16-17, 5:4-6:17, 7:8-18, 8:8-9 and 13:14-15**: e.g. Greek 6:1 ("and she stopped weeping") is WEB-C 5:22, so WEB-C 6:1-17 = Greek 6:2-18, and WEB-C splits Greek 7:10 and 7:11 in two each. Splits are made at anchor phrases in the Greek, and `align.py` checks that every Greek word is assigned to exactly one WEB-C verse, so nothing can silently drop out. GII (Sinaiticus) follows GI's numbers except where noted in the table (GI 11:1 = GII 10:13 + 11:1; no GII 11:19); its lacunae (4:7-18, 11:12, 13:7-9) are kept as empty, not filled. The Vulgate/Douay Tobit is a different text with its own numbering and is not mapped.
 
 ## Name
 

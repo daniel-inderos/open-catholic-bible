@@ -776,22 +776,28 @@
    "rv1895_text": "And in the days of Enemessar I did many almsdeeds to my brethren: I gave my bread to the hungry,",
    "greek_form": "GI",
    "greek_refs": [
-    "1:16"
+    "1:16",
+    "1:17"
    ],
-   "greek_text": "καὶ ἐν ταῖς ἡμέραις Ἐνεμεσσάρου ἐλεημοσύνας πολλὰς ἐποίουν τοῖς ἀδελφοῖς μου·",
+   "greek_text": "καὶ ἐν ταῖς ἡμέραις Ἐνεμεσσάρου ἐλεημοσύνας πολλὰς ἐποίουν τοῖς ἀδελφοῖς μου· τοὺς ἄρτους μου ἐδίδουν τοῖς πεινῶσιν",
    "greek_apparatus": [
     {
      "ref": "1:16",
      "text": "εν τπις] pr και ℵc.a? | εποιουν] ουν sup ras 4 litt Aᵃ"
+    },
+    {
+     "ref": "1:17",
+     "text": "ιματια] τα ιμ. μου A | εριμμενον A | οπισω] επι A | Νινευη] pr εις A"
     }
    ],
    "greek_other_form": "GII",
    "greek_other_refs": [
-    "1:16"
+    "1:16",
+    "1:17"
    ],
    "greek_other_status": "present",
-   "greek_other_text": "ἐν ταῖς ἡμέραις Ἐνεμεσσάρου ἐλεημοσύνας πολλὰς ἐποίησα τοῖς ἀδελφοῖς μου τοῖς ἐκ τοῦ γένους μου·",
-   "versification_note": null,
+   "greek_other_text": "ἐν ταῖς ἡμέραις Ἐνεμεσσάρου ἐλεημοσύνας πολλὰς ἐποίησα τοῖς ἀδελφοῖς μου τοῖς ἐκ τοῦ γένους μου· τοὺς ἄρτους μου ἐδίδουν τοῖς πεινῶσιν καὶ ἱμάτια τοῖς γυμνοῖς, καὶ εἴ τινα τῶν ἐκ τοῦ ἔθνους μου ἐθεώρουν τεθνηκότα καὶ ἐρριμμένον ὀπίσω τοῦ τείχους Νινευή, ἔθαπτον αὐτόν.",
+   "versification_note": "WEB-C 1:16 = GI 1:16 + GI 1:17 (first part) (English KJV/RV verse division differs from Swete/Rahlfs).",
    "verdict": "ok",
    "final_verdict": "ok",
    "issue_types": [],
@@ -820,7 +826,7 @@
    "greek_refs": [
     "1:17"
    ],
-   "greek_text": "τοὺς ἄρτους μου ἐδίδουν τοῖς πεινῶσιν καὶ ἱμάτια τοῖς γυμνοῖς, καὶ εἴ τινα ἐκ τοῦ γένους μου ἐθεώρουν τεθνηκότα καὶ ῥεριμμένον ὀπίσω τοῦ τείχους Νινευή, ἔθαπτον αὐτόν.",
+   "greek_text": "καὶ ἱμάτια τοῖς γυμνοῖς, καὶ εἴ τινα ἐκ τοῦ γένους μου ἐθεώρουν τεθνηκότα καὶ ῥεριμμένον ὀπίσω τοῦ τείχους Νινευή, ἔθαπτον αὐτόν.",
    "greek_apparatus": [
     {
      "ref": "1:17",
@@ -833,7 +839,7 @@
    ],
    "greek_other_status": "present",
    "greek_other_text": "τοὺς ἄρτους μου ἐδίδουν τοῖς πεινῶσιν καὶ ἱμάτια τοῖς γυμνοῖς, καὶ εἴ τινα τῶν ἐκ τοῦ ἔθνους μου ἐθεώρουν τεθνηκότα καὶ ἐρριμμένον ὀπίσω τοῦ τείχους Νινευή, ἔθαπτον αὐτόν.",
-   "versification_note": null,
+   "versification_note": "WEB-C 1:17 = GI 1:17 (last part) (English KJV/RV verse division differs from Swete/Rahlfs).",
    "verdict": "ok",
    "final_verdict": "ok",
    "issue_types": [],
@@ -1281,8 +1287,8 @@
    "ref": "Tobit 2:6",
    "chapter": 2,
    "verse": 6,
-   "web_text": "and remembered the prophecy of Amos, as he said, + 2:6 Amos 8:10 “Your feasts will be turned into mourning, and all your mirth into lamentation.”",
-   "rv1895_text": "and remembered the prophecy of Amos, as he said, + 2:6 Amos viii. 10. Your feasts shall be turned into mourning, And all your mirth into lamentation.",
+   "web_text": "and remembered the prophecy of Amos, as he said, “Your feasts will be turned into mourning, and all your mirth into lamentation.”",
+   "rv1895_text": "and remembered the prophecy of Amos, as he said, Your feasts shall be turned into mourning, And all your mirth into lamentation.",
    "greek_form": "GI",
    "greek_refs": [
     "2:6"
@@ -9068,7 +9074,7 @@
    "greek_refs": [
     "13:14"
    ],
-   "greek_text": "ὢ μακάριοι οἱ ἀγαπῶντές σε· χαρήσονται ἐπὶ τῇ εἰρήνῃ σου. μακάριοι ὅσοι ἐλυπήθησαν ἐπὶ ταῖς μάστιξίν σου, ὅτι ἐπὶ σοὶ χαρήσονται θεασάμενοι πᾶσαν τὴν δόξαν σου· καὶ εὐφρανθήσεται εἰς τὸν αἰῶνα ἡ ψυχή μου.",
+   "greek_text": "ὢ μακάριοι οἱ ἀγαπῶντές σε· χαρήσονται ἐπὶ τῇ εἰρήνῃ σου. μακάριοι ὅσοι ἐλυπήθησαν ἐπὶ ταῖς μάστιξίν σου, ὅτι ἐπὶ σοὶ χαρήσονται θεασάμενοι πᾶσαν τὴν δόξαν σου· καὶ εὐφρανθήσεται εἰς τὸν αἰῶνα",
    "greek_apparatus": [
     {
      "ref": "13:14",
@@ -9081,7 +9087,7 @@
    ],
    "greek_other_status": "present",
    "greek_other_text": "μακάριοι οἱ ἀγαπῶντές σε, καὶ μακάριοι οἳ χαρήσονται ἐπὶ τῇ εἰρήνῃ σου· καὶ μακάριοι πάντες οἱ ἄνθρωποι οἳ ἐπὶ σοὶ λυπηθήσονται, ἐπὶ πάσαις ταῖς μάστιξίν σου, ὅτι ἐν σοὶ χαρήσονται καὶ ὄψονται πᾶσαν τὴν χαράν σου εἰς τὸν αἰῶνα.",
-   "versification_note": null,
+   "versification_note": "WEB-C 13:14 = GI 13:14 (first part) (English KJV/RV verse division differs from Swete/Rahlfs).",
    "verdict": "ok",
    "final_verdict": "ok",
    "issue_types": [],
@@ -9105,10 +9111,15 @@
    "rv1895_text": "Let my soul bless God the great King.",
    "greek_form": "GI",
    "greek_refs": [
+    "13:14",
     "13:15"
    ],
-   "greek_text": "εὐλόγει τὸν θεὸν τὸν βασιλέα τὸν μέγαν,",
+   "greek_text": "ἡ ψυχή μου. εὐλόγει τὸν θεὸν τὸν βασιλέα τὸν μέγαν,",
    "greek_apparatus": [
+    {
+     "ref": "13:14",
+     "text": "οσοι] οι A | ταις μαστιξιν] pr πασαις Bᵃ?ᵇ A | ευφρανθησονται A | αιωνα· A"
+    },
     {
      "ref": "13:15",
      "text": "ευλογειτω A"
@@ -9116,11 +9127,12 @@
    ],
    "greek_other_form": "GII",
    "greek_other_refs": [
+    "13:14",
     "13:15"
    ],
    "greek_other_status": "present",
-   "greek_other_text": "ἡ ψυχή μου εὐλογεῖ τὸν κύριον τὸν βασιλέα τὸν μέγαν,",
-   "versification_note": null,
+   "greek_other_text": "μακάριοι οἱ ἀγαπῶντές σε, καὶ μακάριοι οἳ χαρήσονται ἐπὶ τῇ εἰρήνῃ σου· καὶ μακάριοι πάντες οἱ ἄνθρωποι οἳ ἐπὶ σοὶ λυπηθήσονται, ἐπὶ πάσαις ταῖς μάστιξίν σου, ὅτι ἐν σοὶ χαρήσονται καὶ ὄψονται πᾶσαν τὴν χαράν σου εἰς τὸν αἰῶνα. ἡ ψυχή μου εὐλογεῖ τὸν κύριον τὸν βασιλέα τὸν μέγαν,",
+   "versification_note": "WEB-C 13:15 = GI 13:14 (last part) + GI 13:15 (English KJV/RV verse division differs from Swete/Rahlfs).",
    "verdict": "ok",
    "final_verdict": "ok",
    "issue_types": [],

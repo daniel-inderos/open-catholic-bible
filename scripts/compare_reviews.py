@@ -11,15 +11,32 @@ Usage:
         --judgments reviews/comparison/ruth.judgments.json \
         --json-out reviews/comparison/ruth.claude-vs-gemini.json \
         --md-out reviews/comparison/ruth.claude-vs-gemini.md
+
+    python3 scripts/compare_reviews.py \
+        --review-a reviews/claude-opus-5-5/tobit.review.json \
+        --review-b reviews/gemini-4-neon/tobit.review.json \
+        --judgments reviews/comparison/tobit.judgments.json \
+        --baseline reviews/comparison/ruth.claude-vs-gemini.json \
+        --json-out reviews/comparison/tobit.claude-vs-gemini.json \
+        --md-out reviews/comparison/tobit.claude-vs-gemini.md
+
+For Greek books (reviews with a per-verse `recension` field) the report adds
+issue-type and recension-label comparisons. `--baseline` adds a section that
+compares the headline numbers with an earlier book's comparison JSON.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from collections import Counter
 from pathlib import Path
 
 VERDICTS = ("ok", "minor", "significant")
+BOOKS = {
+    "RUT": {"name": "Ruth", "source": "OSHB/WLC Hebrew"},
+    "TOB": {"name": "Tobit", "source": "the Greek it translates (GI: Swete's Codex Vaticanus text with his apparatus for Alexandrinus; GII/Sinaiticus shown for comparison)"},
+}
 
 
 def vkey(r: dict) -> str:
@@ -117,8 +134,11 @@ def compute(rev_a: dict, rev_b: dict, label_a: str, label_b: str) -> dict:
             "b_rationale": rb["rationale"],
             "b_xref": rb["cross_check"]["result"] if rb["cross_check"] else None,
         }
+        if "recension" in ra or "recension" in rb:  # Greek books only; Ruth output unchanged
+            verse_details[k]["a_recension"] = ra.get("recension")
+            verse_details[k]["b_recension"] = rb.get("recension")
 
-    return {
+    comp = {
         "book": rev_a["book"],
         "verse_count": len(keys),
         "model_a": {"label": label_a, "reviewer": rev_a["reviewer"], "downgraded_after_xref": downgraded_a},
@@ -128,6 +148,34 @@ def compute(rev_a: dict, rev_b: dict, label_a: str, label_b: str) -> dict:
         "issue_types_final": {"a": dict(issues_a), "b": dict(issues_b)},
         "cross_check_results": {"a": dict(xref_a), "b": dict(xref_b)},
         "verses": verse_details,
+    }
+    if any("recension" in va[k] for k in keys):
+        comp["recension"] = recension_stats(va, vb, keys)
+        comp["xref_source"] = (rev_a.get("cross_check_source") or {}).get("short")
+    return comp
+
+
+def recension_stats(va: dict, vb: dict, keys: list[str]) -> dict:
+    fa = {k: (va[k].get("recension") or {}).get("follows") for k in keys}
+    fb = {k: (vb[k].get("recension") or {}).get("follows") for k in keys}
+    ga = {k: (va[k].get("recension") or {}).get("gii_differs") for k in keys}
+    gb = {k: (vb[k].get("recension") or {}).get("gii_differs") for k in keys}
+    follows_labels = ("GI", "GI-A", "GII", "mixed", "other")
+    gii_labels = ("same", "minor", "substantial", "absent")
+    non_gi = lambda f: f in ("GII", "mixed", "other")
+    mix = "silent recension mixing"
+    return {
+        "follows_counts": {"a": dict(Counter(fa.values())), "b": dict(Counter(fb.values()))},
+        "gii_differs_counts": {"a": dict(Counter(ga.values())), "b": dict(Counter(gb.values()))},
+        "follows_agreement": sum(1 for k in keys if fa[k] == fb[k]),
+        "follows_kappa": round(cohen_kappa([(fa[k], fb[k]) for k in keys], follows_labels), 4),
+        "gii_differs_agreement": sum(1 for k in keys if ga[k] == gb[k]),
+        "gii_differs_kappa": round(cohen_kappa([(ga[k], gb[k]) for k in keys], gii_labels), 4),
+        "follows_confusion": {x: {y: sum(1 for k in keys if fa[k] == x and fb[k] == y) for y in follows_labels} for x in follows_labels},
+        "non_gi_a": [k for k in keys if non_gi(fa[k])],
+        "non_gi_b": [k for k in keys if non_gi(fb[k])],
+        "silent_mixing_a": [k for k in keys if mix in va[k]["issue_types"] and va[k]["final_verdict"] != "ok"],
+        "silent_mixing_b": [k for k in keys if mix in vb[k]["issue_types"] and vb[k]["final_verdict"] != "ok"],
     }
 
 
@@ -156,24 +204,39 @@ def render_confusion_md(mat: dict[str, dict[str, int]], label_a: str, label_b: s
     return lines
 
 
-def render_md(comp: dict, judgments: dict | None) -> str:
+def _join_refs(refs: list[str]) -> str:
+    b = [f"**{k}**" for k in refs]
+    return b[0] if len(b) == 1 else ", ".join(b[:-1]) + " and " + b[-1]
+
+
+def render_md(comp: dict, judgments: dict | None, paths: dict | None = None, baseline: dict | None = None) -> str:
     la = comp["model_a"]["label"]
     lb = comp["model_b"]["label"]
     fin = comp["final"]
     ini = comp["initial"]
     n = comp["verse_count"]
     vd = comp["verses"]
+    book = BOOKS.get(comp["book"], {"name": comp["book"], "source": "the source text"})
+    name = book["name"]
+    xs = comp.get("xref_source") or "NET"
+    paths = paths or {}
+    md_dir = paths.get("md_dir", Path("reviews/comparison"))
+
+    def link(p: Path) -> str:
+        return f"[`{p}`]({os.path.relpath(p, md_dir)})"
 
     out: list[str] = []
     w = out.append
+    sec = iter(range(1, 100))
 
-    w(f"# Ruth — Inter-Model Review Comparison ({la} vs. {lb})\n")
-    w(f"Comparison of two independent verse-by-verse reviews of WEB Catholic Edition (`eng-web-c`) against OSHB/WLC Hebrew across all {n} verses of Ruth.\n")
-    w(f"- **Model A ({la}):** [`reviews/ruth.review.json`](../ruth.review.json) ({comp['model_a']['reviewer']})")
-    w(f"- **Model B ({lb}):** [`reviews/gemini-4-neon/ruth.review.json`](../gemini-4-neon/ruth.review.json) ({comp['model_b']['reviewer']})")
-    w("- **Machine-readable stats:** [`ruth.claude-vs-gemini.json`](ruth.claude-vs-gemini.json) (generated by [`scripts/compare_reviews.py`](../../scripts/compare_reviews.py))\n")
+    w(f"# {name} — Inter-Model Review Comparison ({la} vs. {lb})\n")
+    w(f"Comparison of two independent verse-by-verse reviews of WEB Catholic Edition (`eng-web-c`) against {book['source']} across all {n} verses of {name}.\n")
+    w(f"- **Model A ({la}):** {link(paths.get('a', Path('reviews/ruth.review.json')))} ({comp['model_a']['reviewer']})")
+    w(f"- **Model B ({lb}):** {link(paths.get('b', Path('reviews/gemini-4-neon/ruth.review.json')))} ({comp['model_b']['reviewer']})")
+    js = paths.get("json", Path("reviews/comparison/ruth.claude-vs-gemini.json"))
+    w(f"- **Machine-readable stats:** [`{js.name}`]({os.path.relpath(js, md_dir)}) (generated by [`scripts/compare_reviews.py`]({os.path.relpath(Path('scripts/compare_reviews.py'), md_dir)}))\n")
 
-    w("## 1. Verdict counts & agreement summary\n")
+    w(f"## {next(sec)}. Verdict counts & agreement summary\n")
     w(f"| Verdict | {la} (initial) | {la} (final) | {lb} (initial) | {lb} (final) |")
     w("|---|---:|---:|---:|---:|")
     for v in VERDICTS:
@@ -181,7 +244,7 @@ def render_md(comp: dict, judgments: dict | None) -> str:
     w(f"| **total flagged** | **{ini['flagged_a']}** | **{fin['flagged_a']}** | **{ini['flagged_b']}** | **{fin['flagged_b']}** |")
     w(f"| **total verses** | **{n}** | **{n}** | **{n}** | **{n}** |\n")
 
-    w("| Agreement metric | Initial pass | After NET cross-check (final) |")
+    w(f"| Agreement metric | Initial pass | After {xs} cross-check (final) |")
     w("|---|---:|---:|")
     w(f"| Exact 3-class agreement (`ok` / `minor` / `significant`) | {ini['exact_agreement']}/{n} ({ini['exact_agreement_rate']:.1%}) | {fin['exact_agreement']}/{n} ({fin['exact_agreement_rate']:.1%}) |")
     w(f"| Cohen's κ (3-class) | {ini['cohen_kappa_3class']:.3f} | {fin['cohen_kappa_3class']:.3f} |")
@@ -189,8 +252,8 @@ def render_md(comp: dict, judgments: dict | None) -> str:
     w(f"| Cohen's κ (binary) | {ini['cohen_kappa_binary']:.3f} | {fin['cohen_kappa_binary']:.3f} |")
     w(f"| Flagged-set Jaccard overlap | {ini['flagged_jaccard']:.1%} ({len(ini['both_flagged'])}/{len(ini['both_flagged'])+len(ini['only_a'])+len(ini['only_b'])}) | {fin['flagged_jaccard']:.1%} ({len(fin['both_flagged'])}/{len(fin['both_flagged'])+len(fin['only_a'])+len(fin['only_b'])}) |\n")
 
-    w("## 2. Confusion tables\n")
-    w("### Final verdicts (after NET cross-check)\n")
+    w(f"## {next(sec)}. Confusion tables\n")
+    w(f"### Final verdicts (after {xs} cross-check)\n")
     out.extend(render_confusion_md(fin["confusion_matrix"], la, lb))
     w("")
     w("### Initial verdicts (before cross-check)\n")
@@ -198,15 +261,25 @@ def render_md(comp: dict, judgments: dict | None) -> str:
     w("")
 
     if judgments and judgments.get("spotlights"):
-        w("## 3. Spotlight checks: known earlier miss (2:20) & false positive (1:18)\n")
+        default = "Spotlight checks: known earlier miss (2:20) & false positive (1:18)" if comp["book"] == "RUT" else "Spotlight checks"
+        w(f"## {next(sec)}. {judgments.get('spotlights_heading', default)}\n")
         for item in judgments["spotlights"]:
             w(f"### {item['title']}\n")
             w(item["analysis"] + "\n")
 
-    w(f"## 4. Verses both models flagged ({len(fin['both_flagged'])} verses)\n")
+    sig_both = [k for k in fin["both_flagged_exact"] if vd[k]["a_final"] == "significant"]
+    if len(sig_both) == 2:
+        sig_txt = f" (including both headline `significant` errors at {_join_refs(sig_both)})"
+    elif sig_both:
+        sig_txt = f" (including the `significant` verdict{'s' if len(sig_both) > 1 else ''} at {_join_refs(sig_both)})"
+    else:
+        sig_txt = " (no verse was rated `significant` by both)"
+    nd = len(fin["both_flagged_severity_diff"])
+    w(f"## {next(sec)}. Verses both models flagged ({len(fin['both_flagged'])} verses)\n")
     w(f"Both models independently flagged **{len(fin['both_flagged'])}** verses after cross-check: "
-      f"**{len(fin['both_flagged_exact'])}** exact verdict matches (including both headline `significant` errors at **4:5** and **4:11**) "
-      f"and **{len(fin['both_flagged_severity_diff'])}** severity disagreement (**{', '.join(fin['both_flagged_severity_diff'])}**).\n")
+      f"**{len(fin['both_flagged_exact'])}** exact verdict matches{sig_txt} "
+      f"and **{nd}** severity disagreement{'' if nd == 1 else 's'}"
+      + (f" (**{', '.join(fin['both_flagged_severity_diff'])}**)" if nd else "") + ".\n")
     w(f"| Verse | {la} | {lb} | Notes / overlap |")
     w("|---|---|---|---|")
     both_notes = (judgments or {}).get("both_flagged_notes", {})
@@ -216,15 +289,15 @@ def render_md(comp: dict, judgments: dict | None) -> str:
         w(f"| **{k}** | {d['a_final']} ({md_escape(', '.join(d['a_issues']))}) | {d['b_final']} ({md_escape(', '.join(d['b_issues']))}) | {md_escape(note)} |")
     w("")
 
-    w(f"## 5. Verses flagged only by {la} ({len(fin['only_a'])} final; {len(ini['only_a'])} initial)\n")
+    w(f"## {next(sec)}. Verses flagged only by {la} ({len(fin['only_a'])} final; {len(ini['only_a'])} initial)\n")
     if comp["model_a"]["downgraded_after_xref"]:
-        w(f"*Note: {la} also initially flagged {', '.join(comp['model_a']['downgraded_after_xref'])} as `minor` and downgraded them to `ok` after NET cross-checking; {lb} rated them `ok` from the start.*\n")
+        w(f"*Note: {la} also initially flagged {', '.join(comp['model_a']['downgraded_after_xref'])} as `minor` and downgraded them to `ok` after {xs} cross-checking; {lb} rated them `ok` from the start.*\n")
     only_a_j = (judgments or {}).get("only_a", {})
     for k in ini["only_a"]:
         d = vd[k]
         j = only_a_j.get(k, {})
         status = f"{d['a_verdict']} → {d['a_final']}" if d["a_verdict"] != d["a_final"] else d["a_final"]
-        w(f"### Ruth {k} — {la}: `{status}` vs. {lb}: `{d['b_final']}`\n")
+        w(f"### {name} {k} — {la}: `{status}` vs. {lb}: `{d['b_final']}`\n")
         w(f"- **{la}:** {d['a_rationale']}")
         w(f"- **{lb}:** {d['b_rationale']}")
         if j:
@@ -232,12 +305,12 @@ def render_md(comp: dict, judgments: dict | None) -> str:
         else:
             w("")
 
-    w(f"## 6. Verses flagged only by {lb} ({len(fin['only_b'])} verses)\n")
+    w(f"## {next(sec)}. Verses flagged only by {lb} ({len(fin['only_b'])} verses)\n")
     only_b_j = (judgments or {}).get("only_b", {})
     for k in fin["only_b"]:
         d = vd[k]
         j = only_b_j.get(k, {})
-        w(f"### Ruth {k} — {la}: `{d['a_final']}` vs. {lb}: `{d['b_final']}`\n")
+        w(f"### {name} {k} — {la}: `{d['a_final']}` vs. {lb}: `{d['b_final']}`\n")
         w(f"- **{la}:** {d['a_rationale']}")
         w(f"- **{lb}:** {d['b_rationale']}")
         if j:
@@ -245,8 +318,68 @@ def render_md(comp: dict, judgments: dict | None) -> str:
         else:
             w("")
 
+    if judgments and judgments.get("winner_tally"):
+        w(f"## {next(sec)}. Adjudication tally\n")
+        w("| Outcome | Verses |")
+        w("|---|---:|")
+        for label, cnt in judgments["winner_tally"].items():
+            w(f"| {md_escape(label)} | {cnt} |")
+        w("")
+        adj = judgments.get("adjudicated_counts")
+        if adj:
+            w(f"**Adjudicated verdicts (both reviews reconciled):** ok {adj['ok']} · minor {adj['minor']} · "
+              f"significant {adj['significant']} ({', '.join(adj.get('significant_verses', []))}) — "
+              f"{adj['minor'] + adj['significant']}/{n} verses flagged ({(adj['minor'] + adj['significant'])/n:.1%}).\n")
+
+    rec = comp.get("recension")
+    if rec:
+        w(f"## {next(sec)}. Issue types and recension labels\n")
+        ia, ib = comp["issue_types_final"]["a"], comp["issue_types_final"]["b"]
+        w(f"| Issue type (final flagged verses) | {la} | {lb} |")
+        w("|---|---:|---:|")
+        for t in sorted(set(ia) | set(ib), key=lambda t: -(ia.get(t, 0) + ib.get(t, 0))):
+            w(f"| {t} | {ia.get(t, 0)} | {ib.get(t, 0)} |")
+        w("")
+        w(f"| Recension: WEB-C wording follows | {la} | {lb} |")
+        w("|---|---:|---:|")
+        for f in ("GI", "GI-A", "GII", "mixed", "other"):
+            w(f"| {f} | {rec['follows_counts']['a'].get(f, 0)} | {rec['follows_counts']['b'].get(f, 0)} |")
+        w("")
+        w(f"- Agreement on `follows`: {rec['follows_agreement']}/{n} ({rec['follows_agreement']/n:.1%}), κ = {rec['follows_kappa']:.3f}.")
+        w(f"- Agreement on `gii_differs`: {rec['gii_differs_agreement']}/{n} ({rec['gii_differs_agreement']/n:.1%}), κ = {rec['gii_differs_kappa']:.3f}.")
+        both_ng = [k for k in rec["non_gi_a"] if k in rec["non_gi_b"]]
+        w(f"- Verses labelled GII/mixed/other: {la} {len(rec['non_gi_a'])} ({', '.join(rec['non_gi_a']) or '—'}); "
+          f"{lb} {len(rec['non_gi_b'])} ({', '.join(rec['non_gi_b']) or '—'}); both: {', '.join(both_ng) or '—'}.")
+        both_mix = [k for k in rec["silent_mixing_a"] if k in rec["silent_mixing_b"]]
+        w(f"- Flagged as `silent recension mixing`: {la} {', '.join(rec['silent_mixing_a']) or '—'}; "
+          f"{lb} {', '.join(rec['silent_mixing_b']) or '—'}; both: {', '.join(both_mix) or '—'}.\n")
+        if judgments and judgments.get("recension_notes"):
+            for line in judgments["recension_notes"]:
+                w(f"- {line}")
+            w("")
+
+    if baseline:
+        bname = BOOKS.get(baseline["book"], {"name": baseline["book"]})["name"]
+        bn, bf = baseline["verse_count"], baseline["final"]
+        w(f"## {next(sec)}. Compared with {bname}\n")
+        w(f"| Metric (final verdicts) | {bname} | {name} |")
+        w("|---|---:|---:|")
+        w(f"| Verses | {bn} | {n} |")
+        for side, lab in (("a", la), ("b", lb)):
+            w(f"| {lab}: flagged (minor + significant) | {bf['flagged_' + side]} ({bf['flagged_' + side]/bn:.1%}) | {fin['flagged_' + side]} ({fin['flagged_' + side]/n:.1%}) |")
+            w(f"| {lab}: significant | {bf['counts_' + side]['significant']} | {fin['counts_' + side]['significant']} |")
+        w(f"| Exact 3-class agreement | {bf['exact_agreement_rate']:.1%} | {fin['exact_agreement_rate']:.1%} |")
+        w(f"| Cohen's κ (3-class) | {bf['cohen_kappa_3class']:.3f} | {fin['cohen_kappa_3class']:.3f} |")
+        w(f"| Binary agreement | {bf['binary_agreement_rate']:.1%} | {fin['binary_agreement_rate']:.1%} |")
+        w(f"| Cohen's κ (binary) | {bf['cohen_kappa_binary']:.3f} | {fin['cohen_kappa_binary']:.3f} |")
+        w(f"| Flagged-set Jaccard | {bf['flagged_jaccard']:.1%} | {fin['flagged_jaccard']:.1%} |\n")
+        if judgments and judgments.get("baseline_notes"):
+            for line in judgments["baseline_notes"]:
+                w(f"- {line}")
+            w("")
+
     if judgments and judgments.get("takeaways"):
-        w("## 7. Takeaways: value of a two-model review\n")
+        w(f"## {next(sec)}. Takeaways: value of a two-model review\n")
         for line in judgments["takeaways"]:
             w(f"- {line}")
         w("")
@@ -261,6 +394,8 @@ def main(argv=None) -> int:
     ap.add_argument("--label-a", default="Claude Opus 5.5")
     ap.add_argument("--label-b", default="Gemini 4 Neon")
     ap.add_argument("--judgments", type=Path, default=Path("reviews/comparison/ruth.judgments.json"))
+    ap.add_argument("--baseline", type=Path, default=None,
+                    help="an earlier book's comparison JSON to compare headline numbers with")
     ap.add_argument("--json-out", type=Path, default=Path("reviews/comparison/ruth.claude-vs-gemini.json"))
     ap.add_argument("--md-out", type=Path, default=Path("reviews/comparison/ruth.claude-vs-gemini.md"))
     args = ap.parse_args(argv)
@@ -268,15 +403,24 @@ def main(argv=None) -> int:
     rev_a = json.loads(args.review_a.read_text(encoding="utf-8"))
     rev_b = json.loads(args.review_b.read_text(encoding="utf-8"))
     judgments = json.loads(args.judgments.read_text(encoding="utf-8")) if args.judgments and args.judgments.exists() else None
+    baseline = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
 
     comp = compute(rev_a, rev_b, args.label_a, args.label_b)
     if judgments:
         comp["adjudications"] = judgments
+    if baseline:
+        bf = baseline["final"]
+        comp["baseline"] = {
+            "book": baseline["book"], "verse_count": baseline["verse_count"],
+            **{k: bf[k] for k in ("counts_a", "counts_b", "flagged_a", "flagged_b", "exact_agreement_rate",
+                                   "cohen_kappa_3class", "binary_agreement_rate", "cohen_kappa_binary", "flagged_jaccard")},
+        }
 
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.md_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(comp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    args.md_out.write_text(render_md(comp, judgments), encoding="utf-8")
+    paths = {"a": args.review_a, "b": args.review_b, "json": args.json_out, "md_dir": args.md_out.parent}
+    args.md_out.write_text(render_md(comp, judgments, paths, baseline), encoding="utf-8")
 
     fin = comp["final"]
     print(

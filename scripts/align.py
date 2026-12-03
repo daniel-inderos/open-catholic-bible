@@ -430,7 +430,7 @@ def align_greek(args) -> int:
         },
         "versification": {
             "table": str(args.versification),
-            "summary": "WEB-C/RV verse divisions differ from Swete/Rahlfs at 1:6-7, 5:4-6:17, 7:8-18 and 8:8-9 (numbers shift by one in 5:9-6:17 and 7:13-18); elsewhere 1:1. See versification_note on each verse.",
+            "summary": "WEB-C/RV verse divisions differ from Swete/Rahlfs at 1:6-7, 1:16-17, 5:4-6:17, 7:8-18, 8:8-9 and 13:14-15 (numbers shift by one in 5:9-6:17 and 7:13-18); elsewhere 1:1. See versification_note on each verse.",
         },
         "morphology": "included (opt-in, local only)" if args.morph_dir else
                       "not included: the only Tobit morphology found (OpenScriptorium/lxx-morph) derives from the CATSS/Rahlfs text, whose license chain is not open; see LICENSES.md and fetch_sources.sh --with-morph",

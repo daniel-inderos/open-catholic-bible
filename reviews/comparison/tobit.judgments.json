@@ -1,0 +1,92 @@
+{
+ "adjudicator": "Claude Opus 5.5 (after both blind reviews were committed), checked against Swete's GI text and apparatus and NETS (cited/paraphrased only) — requires human review",
+ "spotlights_heading": "Spotlights: the two headline severity disagreements",
+ "spotlights": [
+  {
+   "title": "Tobit 3:16 — Claude `significant`, Gemini `minor`: \"the great God\" vs. GI's \"the great Raphael\"",
+   "analysis": "Both models found the same fact: Vaticanus reads that the prayer was heard \"before the glory of the great Raphael\", GII reads \"before the glory of God\", and WEB-C (from the RV) prints \"the great God\" with no note. They differ only on severity. Claude treated it as a change of meaning against the base text; Gemini treated it as WEB-C silently correcting an obvious scribal slip (Raphael is sent in the very next clause, so \"the glory of the great Raphael\" is almost certainly a corruption). On reflection Gemini's grading is the better one: the English conveys what the text very probably meant, and the defect is that the departure from GI is not disclosed. **Adjudicated `minor` (silent recension mixing); fix = keep \"God\" and add a footnote.**"
+  },
+  {
+   "title": "Tobit 1:22 — Claude `minor`, Gemini `significant`: \"Achiacharus requested me\"",
+   "analysis": "Claude flagged only the adversative \"but he was my brother's son\" (Greek de = \"now\"). Gemini saw the bigger problem: GI ēxiōsen ... peri emou means Achiacharus *interceded for* Tobit (with the new king), which is what the RV's \"made request for me\" said. WEB-C's shortening to \"requested me\" now reads as Achiacharus *summoning* Tobit, which changes who asked whom for what and why Tobit could return to Nineveh. NETS supports \"interceded for me\". **Gemini right; adjudicated `significant`.** This is Claude's clearest miss in the book."
+  }
+ ],
+ "both_flagged_notes": {
+  "1:6": "Exact match (`minor`): both caught gegraptai (\"as it is written\") weakened to \"as it has been ordained\".",
+  "1:21": "Same finding (WEB-C's \"fifty five days\" is in neither GI = 50 nor GII = 40). Claude `minor`, Gemini `significant`. Adjudicated **significant** (Gemini): a different number is a different factual claim, and no Greek witness supports it.",
+  "1:22": "Claude caught only \"but\" for de; Gemini also caught \"requested me\" for \"interceded for me\". Adjudicated **significant** (Gemini) — see spotlight.",
+  "2:11": "Same finding (\"wove cloth in the women's chambers\" for \"worked for hire at women's work\"). Adjudicated **significant** (Gemini): Anna's hired status is what drives 2:12-14 (wages, the bonus kid), and WEB-C loses it.",
+  "2:14": "Same finding (\"I was ashamed of her\" for \"I flushed with anger at her\"). Adjudicated **significant** (Gemini): it reverses Tobit's emotion in the scene where his self-righteousness is rebuked.",
+  "3:8": "Same finding (WEB-C silently swapped GI's \"had no benefit from\" for GII's \"borne the name of\"). Adjudicated **significant** (Gemini): WEB-C itself introduced a reading with a different meaning, with no note. Gemini's extra \"omission\" of \"as with wives\" is weak (\"before they had lain with her\" covers it).",
+  "3:16": "Same finding, opposite severities. Adjudicated **minor** (Gemini) — see spotlight.",
+  "4:12": "Exact match (`minor`): both caught \"a strange wife\" for gynaika allotrian (a foreign woman).",
+  "5:3": "Same finding (\"the handwriting\" for cheirographon, a signed bond). Claude `minor`, Gemini `significant`. Adjudicated **minor** (Claude): opaque wording, but no reader will take a different event from it.",
+  "5:18": "Both `minor`, complementary: Claude caught \"refuse\" vs. \"ransom\" (peripsēma); Gemini also caught the inserted \"be greedy\". Both supported by NETS.",
+  "6:7": "Exact match (`minor`, silent recension mixing): both caught WEB-C's \"the affliction will flee\" imported from GII in place of GI's \"he will never again be troubled\".",
+  "7:11": "Same finding (\"of our relatives\" imported from GII). Claude `minor`, Gemini `significant`. Adjudicated **minor** (Claude): the addition is undisclosed but does not change the story; the fix is to drop it or footnote it.",
+  "7:12": "Exact match (`minor`): both caught \"according to custom\" for kata tēn krisin (\"according to the decree/ordinance\").",
+  "7:14": "Exact match (`minor`): both caught \"took a book\" for biblion (a scroll/sheet). They differ only on whether WEB-C's \"sealed it\" follows A (Gemini) or not.",
+  "9:5": "Same finding as 5:3. Adjudicated **minor** (Claude).",
+  "10:2": "Both `minor`, different reasons: Claude flagged that the text (\"detained\") follows a non-GI reading while the GI reading is only in the footnote; Gemini flagged the archaic \"perchance\" and judged the footnote enough disclosure. Both points are valid; the verse stays `minor`.",
+  "10:5": "Exact match (`minor`): both caught Anna's rhetorical question (\"Do I not care, my child...?\") turned into \"I care about nothing\".",
+  "11:11": "Exact match (`minor`): both caught \"rubbed\" for prosepasen (\"sprinkled\"), which duplicates Tobit's own rubbing in 11:12.",
+  "13:16": "Same finding (punctuation makes the walls gold instead of precious stone). Claude `minor`, Gemini `significant`. Adjudicated **minor** (Claude): a real error, but in a decorative list with no narrative or doctrinal weight."
+ },
+ "only_a": {
+  "3:3": {"winner": "Split (slight edge to Claude)", "reason": "\"Ignorances\" (agnoēmata) is a real but obsolete English word for sins committed unknowingly; Gemini judged it still clear. Low-stakes archaism; `minor`, low confidence."},
+  "3:15": {"winner": "Claude right", "reason": "\"Command some regard to be had of me, and pity taken of me\" is opaque archaic English for \"look on me and have mercy on me\", and \"nor brother near him\" hides adelphos engys (a near kinsman she could marry), which matters for the plot. Gemini's own rationale mentions the kinship issue only as a global."}
+ },
+ "only_b": {
+  "1:4": {"winner": "Claude right", "reason": "\"Built therein\" makes explicit what GI's sentence implies (the temple is in Jerusalem); calling this silent recension mixing from GII's en autē over-reads a natural English \"there\". The \"for all ages\" compression is stylistic."},
+  "1:18": {"winner": "Gemini right", "reason": "Kleptōn is \"by stealth\" (NETS); \"privately\" now suggests a private funeral and loses the defiance of the king that the story turns on. Valid `minor` that Claude passed."},
+  "2:2": {"winner": "Both (different bookkeeping)", "reason": "\"Meat\" for opsa (food) — Claude tracked it as global issue G5 rather than a per-verse flag; Gemini flagged the verse. Same finding."},
+  "2:5": {"winner": "Gemini right", "reason": "\"In heaviness\" for en lypē (\"in sorrow\") is an archaism a revision should change. Valid, low-impact `minor`."},
+  "2:13": {"winner": "Gemini right (low stakes)", "reason": "\"The kid ... began to cry\" invites a human-child reading; krazein here is \"bleat\" (NETS). Partly supported (NETS keeps \"kid\")."},
+  "4:2": {"winner": "Split (slight edge to Gemini)", "reason": "\"About the money\" is not in GI and matches GII's peri tou argyriou toutou word for word, so Gemini is technically right that it is GII wording; Claude judged it a harmless explicitation already in the RV. Worth a `minor` flag for consistency with how 6:4 and 7:11 are treated."},
+  "4:3": {"winner": "Gemini right", "reason": "\"Don't despise your mother\" is too strong for hyperidēs (\"neglect\", NETS). Gemini's second point (\"if\" vs \"when\") is weaker, since NETS also has \"if\"."},
+  "4:13": {"winner": "Gemini right", "reason": "\"Don't scorn your kindred ... to take a wife of them\" is obscure enough to read as a prohibition on marrying them; NETS: \"do not act arrogantly ... in taking\"."},
+  "4:14": {"winner": "Gemini right to flag; severity `minor`, not `significant`", "reason": "\"Give it to him out of hand\" is an obsolete idiom for \"at once\" that now suggests the opposite, and \"wait with you\" loses \"stay overnight\" (the Lev 19:13 echo). Real problems, but the sense is recoverable; `minor`."},
+  "4:19": {"winner": "Gemini right", "reason": "Claude noticed the wooden \"every nation has no counsel\" in its own rationale but rated the verse `ok` — inconsistent with how it graded similar archaisms. `minor`."},
+  "6:4": {"winner": "Gemini right", "reason": "WEB-C's revision \"keep them with you\" drops asphalōs (\"safely\") and matches GII's \"with you\"; Claude noticed the loosening but passed it. Same pattern as 6:7 and 7:11 (WEB-C's own edits drifting toward GII). `minor`."},
+  "7:8": {"winner": "Gemini right", "reason": "Besides \"meat\" (Claude's G5), WEB-C dropped pleiona (\"abundant\") when modernizing the RV's \"set store of meat before them\". A small real omission Claude missed."},
+  "10:6": {"winner": "Gemini right (stylistic)", "reason": "\"Hold your peace\" for Siga (\"Be quiet\") is an archaism; low-impact `minor`."},
+  "10:7": {"winner": "Gemini right (stylistic)", "reason": "\"Hold your peace\" again, and \"look no more to see me\" for \"no longer hope to see me\". Low-impact `minor`."},
+  "11:8": {"winner": "Gemini right (stylistic)", "reason": "\"Being pricked with it\" for dēchtheis (\"when it stings\"), while WEB-C modernized the same verb in 11:12. Low-impact `minor`."},
+  "12:6": {"winner": "Gemini right", "reason": "WEB-C (from RV) omits tous logous (\"the words/accounts of\" the works of God). Small but real omission."},
+  "12:13": {"winner": "Gemini right", "reason": "\"Cover the dead\" for peristeilēs ton nekron (prepare for burial / bury; NETS \"bury\"). Valid `minor`."},
+  "12:22": {"winner": "Gemini right", "reason": "\"Confessed\" for exomologounto, where WEB-C elsewhere uses \"give thanks\"; in modern English \"confessed\" suggests admitting guilt. Good consistency catch."},
+  "13:4": {"winner": "Gemini right", "reason": "\"He is our Lord, and God is our Father\" splits a sentence whose single subject (autos) is Lord, God and Father; NETS keeps one subject. Good catch Claude missed."},
+  "13:12": {"winner": "Gemini right to flag; severity `minor`, not `significant`", "reason": "WEB-C's re-ordering makes \"forever\" modify \"love you\" instead of \"will be blessed\" (NETS: \"blessed forever will be all who love you\"). A real scope ambiguity, but small; `minor`."},
+  "13:17": {"winner": "Claude right", "reason": "\"Carbuncle\" is a recognized gemstone name and NETS GI keeps it; Gemini's own cross-check was only partial. Not worth a flag."},
+  "13:18": {"winner": "Gemini right", "reason": "\"Who has exalted you forever\" follows A's \"forever\" but supplies \"you\", which neither B nor A has. Claude noted the supplied word in its rationale but passed the verse; a `minor` (disclose or drop) is fairer."},
+  "14:11": {"winner": "Gemini right (stylistic)", "reason": "\"He gave up the ghost\" for exelipen autou hē psychē (\"his soul left him\") is a dated idiom. Low-impact `minor`."}
+ },
+ "winner_tally": {
+  "Both flagged, same finding (severity adjudicated where they differed)": 19,
+  "of which Gemini's severity upheld": 6,
+  "of which Claude's severity upheld": 4,
+  "Only Claude flagged — Claude upheld (incl. split)": 2,
+  "Only Gemini flagged — Gemini upheld (incl. split / severity reduced)": 20,
+  "Only Gemini flagged — same finding as a Claude global issue": 1,
+  "Only Gemini flagged — Claude upheld (not a real issue)": 2
+ },
+ "recension_notes": [
+  "Both models independently concluded that WEB-C translates GI (the short text) and found the same four undisclosed GII imports: 3:8 (\"borne the name\"), 3:16 (\"glory of the great God\"), 6:7 (\"the affliction will flee\") and 7:11 (\"of our relatives\"). Three of the four (3:8, 6:7, 7:11) are WEB-C's own changes to the RV, not inherited from it.",
+  "Gemini found three more GII-flavoured spots (4:2 \"about the money\", 6:4 \"keep them with you\", 13:18 the supplied \"you\"); 6:4 fits the same pattern of WEB-C edits drifting toward GII. Both also labelled 3:17 mixed (naming Raphael as the subject follows GII), without flagging it.",
+  "1:21 (\"fifty five days\") is the one reading neither Greek form supports; both models labelled it `other`. 10:2 (\"detained\") follows a non-GI reading but is footnoted, so both agree it is not silent.",
+  "Gemini marked 53 verses as following Alexandrinus/B-corrector readings (GI-A) against Claude's 32; it worked through Swete's apparatus more exhaustively. Neither model counted a GI-A reading as an error, which is the intended policy (GI is a family, and Hanhart/NETS often print the A reading).",
+  "Gemini reported a clause-boundary misalignment at 1:16-17 (WEB-C 1:16 ends with the first clause of Swete 1:17); this was confirmed and fixed in data/versification/tobit.json, together with 13:14-15 (\"my soul\"), which both models noticed."
+ ],
+ "adjudicated_counts": {"ok": 202, "minor": 37, "significant": 5, "significant_verses": ["1:21", "1:22", "2:11", "2:14", "3:8"]},
+ "baseline_notes": [
+  "Adjudicated result for Tobit: 42 of 244 verses (17.2%) need a change — 37 `minor`, 5 `significant` (1:21, 1:22, 2:11, 2:14, 3:8). Ruth's two reviews flagged 27-33% of verses. Tobit's much lower rate reflects that WEB-C's base (the RV Apocrypha) is a careful, literal translation of GI; most problems are inherited archaisms and a handful of WEB-C's own edits.",
+  "Agreement is lower than in Ruth on every chance-corrected measure (κ3 0.38 vs 0.68; κ binary 0.55 vs 0.69; flagged-set Jaccard 43% vs 65%), while raw binary agreement is slightly higher (89.8% vs 87.1%) only because far more verses are `ok` in Tobit. The gap has two causes, both systematic rather than random: (1) Gemini flagged many inherited archaisms per verse that Claude either passed or filed under a book-wide global issue; (2) Gemini graded severity much higher (11 `significant` vs 1).",
+  "Where both models flagged a verse, they always identified the same underlying problem (19/19). Every substantive disagreement was about threshold or severity, not about what the Greek says."
+ ],
+ "takeaways": [
+  "**Blindness held for both reviews.** Claude's review was committed (83742b8) before any Gemini file was opened; Gemini's activity log shows it read only README.md, build_review.py, the versification table, the aligned data, its own NETS download and its own output, in a worktree that did not contain Claude's Tobit files.",
+  "**The two models are complementary in a predictable way.** Claude was conservative on per-verse archaisms (21 flags, all upheld, one with reduced severity) and missed real issues at 1:18, 1:22, 4:3, 4:13, 7:8, 12:6, 12:13, 12:22 and 13:4. Gemini caught those but over-graded severity (6 of its 11 `significant` verdicts were adjudicated `minor`). Using Gemini's recall with Claude-style severity calibration gives the adjudicated result.",
+  "**The silent-recension-mixing check works.** Both reviewers independently found the same undisclosed GII imports, and most of them were introduced by WEB-C's modernization of the RV rather than inherited. This is the kind of error a single-source review would not catch, and it will matter more in books with two Greek forms or Greek additions (Esther, Daniel, Sirach).",
+  "**NETS was an effective cross-check.** Of 64 flags across both models, 59 were supported, 4 partially, 1 not supported (which Gemini withdrew). Because NETS translates GI and GII in parallel, it also confirmed the recension labels."
+ ]
+}
