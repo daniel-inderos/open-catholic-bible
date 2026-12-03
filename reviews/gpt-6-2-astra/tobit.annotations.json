@@ -1,0 +1,3304 @@
+{
+  "reviewer": "GPT 6.2 Astra",
+  "method": "I evaluated the aligned wording before consulting the other reviewers. The brief named eight previously flagged references, and the required comparison script included examples from Ruth. Literal fields give a close gloss of the clause used for the decision. A defensible main-text reading may still warrant a note. GI includes attested Alexandrinus readings. A difference from Vaticanus alone does not warrant changing WEB-C. GII labels describe the supplied parallel segment, including gaps and overlaps. NETS uses its own critical GI text and numbering.",
+  "global_issues": {},
+  "verses": {
+    "1:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit's line reaches Asiel in Naphtali",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit's line reaches Asiel in Naphtali.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended genealogy."
+      }
+    },
+    "1:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Taken from Thisbe on the right of Kedesh",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: taken from Thisbe on the right of Kedesh.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "More geography."
+      }
+    },
+    "1:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I practiced charity among my exiled kin",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i practiced charity among my exiled kin.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Naphtali withdrew from the chosen sanctuary",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: naphtali withdrew from the chosen sanctuary.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They sacrificed to Baal the heifer",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they sacrificed to Baal the heifer.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different cult description."
+      }
+    },
+    "1:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I took first produce, tithes and first shearings to Jerusalem",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i took first produce, tithes and first shearings to Jerusalem.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Fuller offerings."
+      }
+    },
+    "1:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I sold the second tithe and spent it in Jerusalem",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i sold the second tithe and spent it in Jerusalem.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Tithe distributed differently."
+      }
+    },
+    "1:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I gave the third as my paternal grandmother directed",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i gave the third as my paternal grandmother directed.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Specifies recipients and cycle."
+      }
+    },
+    "1:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Anna of our clan bore me Tobias",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: anna of our clan bore me Tobias.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "When we were taken captive to Nineveh my relatives ate gentile bread",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A has singular captivity. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A has singular captivity."
+      }
+    },
+    "1:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I guarded myself from eating",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i guarded myself from eating.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I remembered God with my whole soul",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i remembered God with my whole soul.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "1:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I became the king's buyer",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i became the king's buyer.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Ten talents were entrusted to Gabael, Gabrias's brother",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: ten talents were entrusted to Gabael, Gabrias's brother.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Under his successor the roads became unsettled",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: under his successor the roads became unsettled.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I gave bread to those who hungered",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i gave bread to those who hungered.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I buried those cast behind the wall",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A places the body on the wall; WEB-C notes the alternative. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A places the body on the wall; WEB-C notes the alternative."
+      }
+    },
+    "1:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I buried the king's victims secretly",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i buried the king's victims secretly.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded explanation of royal wrath."
+      }
+    },
+    "1:19": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "An informer reported my burials and I went into hiding",
+      "suggested": "He reported my burials to the king, so I hid.",
+      "rationale": "The punctuation makes the hiding sound like part of the informer's report. The Greek shifts back to the narrator's response.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS also separates report and reaction."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Nothing remained except my wife and son",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: nothing remained except my wife and son.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "1:21": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Fifty days had not elapsed",
+      "suggested": "Before fifty days had passed…",
+      "rationale": "The cardinal is fifty in B and forty in the long form. Neither supplies the additional five.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS distinguishes the two numbers in its parallel texts."
+      },
+      "recension": {
+        "follows": "other",
+        "gii_differs": "substantial",
+        "note": "Fifty-five matches neither column. Forty days."
+      }
+    },
+    "1:22": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Achiacharus petitioned on my behalf",
+      "suggested": "Achiacharus interceded for me, and I came to Nineveh.",
+      "rationale": "Peri emou marks the beneficiary of a petition. Requested me makes Tobit its object and obscures the cause of his return.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS depicts advocacy in both forms."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extra career history."
+      }
+    },
+    "2:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "My family was restored to me and I reclined at Pentecost",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: my family was restored to me and I reclined at Pentecost.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:2": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "literal": "Seeing many dishes I sent for a poor kinsman",
+      "suggested": "I saw plenty of food.",
+      "rationale": "Opsa can cover prepared dishes generally. Meat now suggests specifically animal flesh.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS uses a broad term for the provisions."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "More detailed invitation."
+      }
+    },
+    "2:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "A strangled kinsman lay in the marketplace",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: a strangled kinsman lay in the marketplace.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer account of finding the body."
+      }
+    },
+    "2:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I rose without tasting the meal and moved the body indoors",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i rose without tasting the meal and moved the body indoors.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I washed and ate in sorrow",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i washed and ate in sorrow.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "2:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Amos foretold mourning in place of festivities",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: amos foretold mourning in place of festivities.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "At sundown I dug and buried him",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: at sundown I dug and buried him.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "2:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The neighbors mocked the man who had fled yet buried again",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the neighbors mocked the man who had fled yet buried again.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Defiled, I slept outdoors with my face exposed",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: defiled, I slept outdoors with my face exposed.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The doctors did not help and my relative supported me until I went to Elymais",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the doctors did not help and my relative supported me until I went to Elymais.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended medical history."
+      }
+    },
+    "2:11": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "literal": "Anna earned wages at women's work",
+      "suggested": "My wife Anna earned her living doing women's work.",
+      "rationale": "The paid activity is clearer than the specific craft or workroom. The next verse establishes the wage arrangement.",
+      "confidence": "medium",
+      "xref": {
+        "result": "supported",
+        "note": "NETS leaves the trade unspecified in GI. GII mentions weaving in the following scene."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Her employers added a young goat to her pay",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: her employers added a young goat to her pay.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Adds date and weaving."
+      }
+    },
+    "2:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Return it if stolen, for stolen food is forbidden",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: return it if stolen, for stolen food is forbidden.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "2:14": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "I flushed toward her and she questioned my righteous deeds",
+      "suggested": "I flushed as I confronted her.",
+      "rationale": "The color verb describes his reaction directed toward Anna. Ashamed of her confidently assigns a particular motive.",
+      "confidence": "medium",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NETS interprets his flush as anger toward Anna."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I wept in grief and prayed in pain",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i wept in grief and prayed in pain.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Your ways are mercy and truth",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: your ways are mercy and truth.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:3": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "literal": "Do not punish my sins or unwitting offenses",
+      "suggested": "Do not punish my sins or my unwitting offenses.",
+      "rationale": "The plural denotes acts done unknowingly. Ignorances can suggest gaps in Tobit's knowledge.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS treats them as offenses."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Our disobedience led to dispersal and reproach",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: our disobedience led to dispersal and reproach.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Your judgments are true because we broke your commands",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: your judgments are true because we broke your commands.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take my spirit and do not turn away your face",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take my spirit and do not turn away your face.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer lament."
+      }
+    },
+    "3:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Her father's maids also reproached Sarah that day",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: her father's maids also reproached Sarah that day.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "One maid."
+      }
+    },
+    "3:8": {
+      "verdict": "significant",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "You gained nothing from any one of the seven",
+      "suggested": "You have gained nothing from any of them. Note the alternative reading about bearing a name.",
+      "rationale": "B's verb denotes benefit. A possible B correction resembles the GII naming verb, so borrowing from GII is uncertain.",
+      "confidence": "high",
+      "xref": {
+        "result": "partially_supported",
+        "note": "NETS differentiates the benefit reading in GI from naming in GII."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "The naming wording is also a possible correction within B. One accuser and a different final taunt."
+      }
+    },
+    "3:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Why beat us? May we see no children from you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: why beat us? May we see no children from you.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She thought of her father's grief and disgrace",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she thought of her father's grief and disgrace.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended deliberation."
+      }
+    },
+    "3:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She prayed at the window and blessed God's name",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she prayed at the window and blessed God's name.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I have directed my eyes and face toward you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i have directed my eyes and face toward you.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "3:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Release me from the earth and the taunts",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: release me from the earth and the taunts.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "3:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You know my innocence regarding a man",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you know my innocence regarding a man.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I am an only child without a near heir for marriage",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i am an only child without a near heir for marriage.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "3:16": {
+      "verdict": "significant",
+      "issues": [
+        "silent recension mixing"
+      ],
+      "literal": "Both prayers were heard before the glory of great Raphael",
+      "suggested": "Both prayers were heard before the glory of great Raphael. Note the alternate reading referring to God.",
+      "rationale": "WEB-C has the great modifier of GI with the divine referent of GII. A critical GI translation should document the decision.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS places Raphael here in GI and God in GII."
+      },
+      "recension": {
+        "follows": "mixed",
+        "gii_differs": "substantial",
+        "note": "God aligns with GII, great with GI. Divine referent."
+      }
+    },
+    "3:17": {
+      "verdict": "minor",
+      "issues": [
+        "silent recension mixing"
+      ],
+      "literal": "He was sent to heal the two and bind the demon",
+      "suggested": "He was sent to heal them both (following the GI wording in 3:16).",
+      "rationale": "Moving the explicit angel name to this clause completes the shift begun in 3:16.",
+      "confidence": "high",
+      "recension": {
+        "follows": "mixed",
+        "gii_differs": "substantial",
+        "note": "Naming Raphael here tracks GII after switching the referent in the previous sentence; binding the demon tracks GI. Changes the demon clause."
+      },
+      "xref": {
+        "result": "supported",
+        "note": "NETS names the agent in the preceding GI verse and at the start of this GII verse."
+      }
+    },
+    "4:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit recalled the silver deposited at Rages",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit recalled the silver deposited at Rages.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "4:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let me tell my son before I die",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let me tell my son before I die.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "4:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Honor your mother and do not cause her pain",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: honor your mother and do not cause her pain.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "4:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Bury her with me in one tomb",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: bury her with me in one tomb.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "4:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Remember God and do not transgress his commands",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A and a B correction include sinning. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A and a B correction include sinning."
+      }
+    },
+    "4:6": {
+      "verdict": "minor",
+      "issues": [
+        "ambiguity silently resolved"
+      ],
+      "literal": "Success attends doing truth; to all who practice justice…",
+      "suggested": "If you practice truth, your undertakings will prosper. Consider linking the next words to the command to give alms.",
+      "rationale": "The dative phrase can introduce the recipients in verse 7. WEB-C instead extends the promise of success.",
+      "confidence": "medium",
+      "xref": {
+        "result": "supported",
+        "note": "NETS attaches the beneficiaries to the following command."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "4:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Give alms and do not avert your face from a poor person",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: give alms and do not avert your face from a poor person.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Give in proportion even when you have little",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: give in proportion even when you have little.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You are storing treasure against need",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you are storing treasure against need.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Alms rescue from death and darkness",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: alms rescue from death and darkness.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Giving alms is a good gift before the Most High",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: giving alms is a good gift before the Most High.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The ancestors married within their kin and received offspring",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the ancestors married within their kin and received offspring.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Pride brings ruin and uselessness brings want",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: pride brings ruin and uselessness brings want.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:14": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "literal": "Do not let a worker's pay lodge overnight",
+      "suggested": "Pay workers immediately, before their wages stay with you overnight.",
+      "rationale": "Out of hand has shifted in everyday use. The time contrast is the point of parautika and aulisthēto.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS retains the overnight limit and immediate payment."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Do to no one what you hate",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: do to no one what you hate.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Share bread, clothes and surplus without grudging",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: share bread, clothes and surplus without grudging.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Pour out bread on the grave of the righteous",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: pour out bread on the grave of the righteous.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Seek prudent advice and value useful counsel",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: seek prudent advice and value useful counsel.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "4:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Ask that God make your paths straight",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A has the singular verb of willing. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A has the singular verb of willing. Incomplete opening in the aligned long witness."
+      }
+    },
+    "4:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I deposited ten talents with Gabael at Rages",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i deposited ten talents with Gabael at Rages.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "4:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You have much if you fear God and avoid sin",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you have much if you fear God and avoid sin.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I will do all you charged me",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i will do all you charged me.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "5:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "How can I obtain the money without knowing him?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: how can I obtain the money without knowing him?.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Recognition problem expanded."
+      }
+    },
+    "5:3": {
+      "verdict": "minor",
+      "issues": [
+        "archaism"
+      ],
+      "literal": "He gave him the written bond and told him to find a companion",
+      "suggested": "He handed him the bond.",
+      "rationale": "Cheirographon is the written instrument needed to collect the deposit. Handwriting can mean merely a person's script.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS identifies the document as a bond."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Divided bond and time elapsed."
+      }
+    },
+    "5:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He found Raphael, an angel",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he found Raphael, an angel.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Angel encounter expanded."
+      }
+    },
+    "5:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He did not know this and asked about the road to Rages",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he did not know this and asked about the road to Rages.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer introduction."
+      }
+    },
+    "5:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I have lodged with Gabael and know the road",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i have lodged with Gabael and know the road.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Detailed itinerary."
+      }
+    },
+    "5:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Wait while I tell my father",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: wait while I tell my father.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:8": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Go and do not linger",
+      "suggested": "Go, but do not take long.",
+      "rationale": "Chronizein concerns taking too much time. Don't wait can mean start at once and misses the request for a prompt return.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS warns Tobias against delay."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They greeted each other",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they greeted each other.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended greeting and conversation."
+      }
+    },
+    "5:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Of what tribe and homeland are you?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A asks for family where B asks for homeland. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A asks for family where B asks for homeland."
+      }
+    },
+    "5:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Are you seeking a clan or a hired companion?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: are you seeking a clan or a hired companion?.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I am Azarias son of the great Ananias",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i am Azarias son of the great Ananias.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "5:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I knew the brothers who brought firstlings and tithes with us",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i knew the brothers who brought firstlings and tithes with us.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "A drachma daily plus provisions like my son's?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: a drachma daily plus provisions like my son's?.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I will add to the pay if both return well",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i will add to the pay if both return well.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He blessed the journey and the boy's dog followed",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he blessed the journey and the boy's dog followed.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Is our child not the staff in our hand?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: is our child not the staff in our hand?.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let money be refuse compared with our child",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let money be refuse compared with our child.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "What the Lord gave for living suffices",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: what the Lord gave for living suffices.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "5:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You will see him return safely",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you will see him return safely.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded parental reassurance."
+      }
+    },
+    "5:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "A good angel will accompany him",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: a good angel will accompany him.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "5:22": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She stopped weeping",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she stopped weeping.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "6:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They lodged by the Tigris in the evening",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they lodged by the Tigris in the evening.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "A fish sought to swallow the boy",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: a fish sought to swallow the boy.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Attacks a foot."
+      }
+    },
+    "6:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He seized the fish and drew it ashore",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he seized the fish and drew it ashore.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Keep the heart, liver and gall safe",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: keep the heart, liver and gall safe.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Instructions expanded."
+      }
+    },
+    "6:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They roasted the fish and approached Ecbatana",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they roasted the fish and approached Ecbatana.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Fish salted and destination differs."
+      }
+    },
+    "6:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "What are those organs for?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: what are those organs for?.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:7": {
+      "verdict": "minor",
+      "issues": [
+        "silent recension mixing"
+      ],
+      "literal": "The afflicted person will no longer be troubled",
+      "suggested": "Make smoke before the afflicted person, who will no longer be troubled.",
+      "rationale": "The English closing clause makes the affliction flee as in GII. B describes the person's future freedom from disturbance. Dependence is plausible but cannot be proved from the metaphor alone.",
+      "confidence": "medium",
+      "xref": {
+        "result": "supported",
+        "note": "NETS confirms the change of grammatical subject across the columns."
+      },
+      "recension": {
+        "follows": "mixed",
+        "gii_differs": "substantial",
+        "note": "The departure of the affliction resembles GII. Affliction itself flees."
+      }
+    },
+    "6:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Gall is for someone with white films on the eyes",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: gall is for someone with white films on the eyes.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "As they neared Rhage",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: as they neared Rhage.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Ecbatana named."
+      }
+    },
+    "6:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel has a daughter named Sarah",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A supplies only-born. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A supplies only-born. Extended family/property information."
+      }
+    },
+    "6:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Her inheritance falls to you alone of her family",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: her inheritance falls to you alone of her family.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer inheritance account."
+      }
+    },
+    "6:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "We will celebrate the marriage on returning from Rages",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: we will celebrate the marriage on returning from Rages.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended marriage discussion."
+      }
+    },
+    "6:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "All seven died in the bridal chamber",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: all seven died in the bridal chamber.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I am an only son and fear leaving my parents without burial",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i am an only son and fear leaving my parents without burial.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different account of the threat."
+      }
+    },
+    "6:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Remember your father's instruction to marry among your kin",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: remember your father's instruction to marry among your kin.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "On entering the chamber use the heart and liver on incense embers",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: on entering the chamber use the heart and liver on incense embers.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "6:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The demon will flee and the couple should pray together",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the demon will flee and the couple should pray together.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer marriage instructions."
+      }
+    },
+    "7:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Sarah met the travelers and led them in",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: sarah met the travelers and led them in.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different welcome."
+      }
+    },
+    "7:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The youth resembles my cousin Tobit",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the youth resembles my cousin Tobit.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "We are Naphtalite captives from Nineveh",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: we are Naphtalite captives from Nineveh.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Do you know our brother Tobit?",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A supplies the reply and question missing in B. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A supplies the reply and question missing in B. Extra dialogue."
+      }
+    },
+    "7:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He lives and is well; he is my father",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he lives and is well; he is my father.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "7:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel sprang up, kissed him and wept",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: raguel sprang up, kissed him and wept.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "7:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He blessed the son and mourned Tobit's lost sight",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he blessed the son and mourned Tobit's lost sight.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The women wept and the guests were welcomed with a ram",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the women wept and the guests were welcomed with a ram.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He conveyed the matter to Raguel",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he conveyed the matter to Raguel.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer discussion."
+      }
+    },
+    "7:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "It falls to you to take my child",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: it falls to you to take my child.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded legal context."
+      }
+    },
+    "7:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobias refuses food until they settle the agreement",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobias refuses food until they settle the agreement.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Fuller marriage negotiations."
+      }
+    },
+    "7:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take her according to the ruling as her kinsman",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take her according to the ruling as her kinsman.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Overlapping gii unit contains longer pledge."
+      }
+    },
+    "7:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He gave Sarah by the hand under Moses' law",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he gave Sarah by the hand under Moses' law.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He wrote the contract and they sealed it",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A makes the sealing singular. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A makes the sealing singular. More about the contract."
+      }
+    },
+    "7:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They began to eat",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they began to eat.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "7:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Prepare the other room and bring her there",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: prepare the other room and bring her there.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Edna wept and received her daughter's tears",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: edna wept and received her daughter's tears.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "7:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May heaven's Lord grant favor in exchange for this sorrow",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may heaven's Lord grant favor in exchange for this sorrow.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "After supper they brought Tobias to her",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: after supper they brought Tobias to her.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He remembered Raphael's instructions and made smoke",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he remembered Raphael's instructions and made smoke.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The demon fled to upper Egypt and the angel bound it",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the demon fled to upper Egypt and the angel bound it.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Raphael pursues."
+      }
+    },
+    "8:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They rose to pray for mercy",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they rose to pray for mercy.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May the heavens and all creation bless you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may the heavens and all creation bless you.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Eve was given to Adam as helper and support",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: eve was given to Adam as helper and support.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "8:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I take her in sincerity and ask to grow old with her",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i take her in sincerity and ask to grow old with her.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She joined his amen and both slept",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she joined his amen and both slept.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer shared prayer ending."
+      }
+    },
+    "8:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel went and dug a grave",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: raguel went and dug a grave.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Servants involved."
+      }
+    },
+    "8:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "For fear this one too might die",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: for fear this one too might die.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel returned to his house",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: raguel returned to his house.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Send a maid to see whether he lives",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: send a maid to see whether he lives.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She found both asleep",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she found both asleep.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "8:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She reported that he lived",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she reported that he lived.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "8:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Bless God with every blessing, all holy ones and angels",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A and corrected B supply pure and holy. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A and corrected B supply pure and holy. Shorter blessing."
+      }
+    },
+    "8:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "What I feared did not happen",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: what I feared did not happen.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Show mercy to two only children and complete their lives in health",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: show mercy to two only children and complete their lives in health.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He ordered the servants to fill the grave",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he ordered the servants to fill the grave.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He held a fourteen-day wedding",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he held a fourteen-day wedding.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Preparations described."
+      }
+    },
+    "8:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He made him swear to stay the full fourteen days",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he made him swear to stay the full fourteen days.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "8:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take half now and the rest after our deaths",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take half now and the rest after our deaths.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded farewell promise."
+      }
+    },
+    "9:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobias called Raphael",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobias called Raphael.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "9:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take a servant and two camels and bring Gabael to the wedding",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take a servant and two camels and bring Gabael to the wedding.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "9:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel has sworn I may not leave",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: raguel has sworn I may not leave.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "9:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "My father counts the days and delay will grieve him",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: my father counts the days and delay will grieve him.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "9:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The bond was exchanged for sealed bags",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the bond was exchanged for sealed bags.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended journey and exchange."
+      }
+    },
+    "9:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They came together and Tobias blessed his wife",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they came together and Tobias blessed his wife.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Much longer arrival and blessing."
+      }
+    },
+    "10:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "His father counted each day of the journey",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: his father counted each day of the journey.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "10:2": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Perhaps they have been put to shame?",
+      "suggested": "Perhaps they have been put to shame? Keep the alternate detention reading in a note.",
+      "rationale": "WEB-C selects the long-form explanation for the delay. Its existing note does disclose the other sense, though without naming the forms.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS contrasts a plural expression of disappointment with detention in GII."
+      },
+      "recension": {
+        "follows": "GII",
+        "gii_differs": "substantial",
+        "note": "Detention is the GII reading; WEB-C footnotes the alternative. Detention rather than shame."
+      }
+    },
+    "10:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He grieved greatly",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he grieved greatly.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "10:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "His mother concluded that delay meant death",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: his mother concluded that delay meant death.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "10:5": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Do I not care that I let you go, light of my eyes?",
+      "suggested": "My child, do I not care that I let you go, the light of my eyes?",
+      "rationale": "Swete punctuates the words as a question. WEB-C supplies nothing as the scope of her indifference.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS also reads a rhetorical question in GI."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "10:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Be quiet and do not fret; he is well",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: be quiet and do not fret; he is well.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer reassurance."
+      }
+    },
+    "10:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "She watched the road by day and wept by night; Tobias asked to leave",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: she watched the road by day and wept by night; Tobias asked to leave.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer vigil and entreaty."
+      }
+    },
+    "10:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Stay and I will send news to your father",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: stay and I will send news to your father.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "10:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Send me to my father",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: send me to my father.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "10:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Raguel gave Sarah and half his property",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: raguel gave Sarah and half his property.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded inventory."
+      }
+    },
+    "10:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The God of heaven will prosper you before my death",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the God of heaven will prosper you before my death.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Extended farewell."
+      }
+    },
+    "10:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Honor your new parents; Edna entrusted Sarah to Tobias",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: honor your new parents; Edna entrusted Sarah to Tobias.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer parental instructions."
+      }
+    },
+    "11:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He blessed God and his in-laws on leaving",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he blessed God and his in-laws on leaving.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded travel setting."
+      }
+    },
+    "11:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You know how you left your father",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you know how you left your father.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let us run ahead and prepare the house",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let us run ahead and prepare the house.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take the gall; the dog followed them",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take the gall; the dog followed them.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Anna watched the road for her child",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: anna watched the road for her child.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "11:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Look, my son is coming with his companion",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A reads your son. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A reads your son."
+      }
+    },
+    "11:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I know your father will open his eyes",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i know your father will open his eyes.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He will rub his eyes and shed the white films",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he will rub his eyes and shed the white films.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different description of healing."
+      }
+    },
+    "11:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Anna embraced her son and both wept",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: anna embraced her son and both wept.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit stumbled toward the door",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit stumbled toward the door.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "His son supported him and applied the gall",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: his son supported him and applied the gall.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "His eyes stung and he rubbed them",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: his eyes stung and he rubbed them.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "11:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The films peeled from the eye corners and he embraced his son",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the films peeled from the eye corners and he embraced his son.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Blessed be God, his name and his holy angels",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: blessed be God, his name and his holy angels.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer thanksgiving."
+      }
+    },
+    "11:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You afflicted me and showed mercy; now I see my son",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you afflicted me and showed mercy; now I see my son.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer welcome."
+      }
+    },
+    "11:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The father went joyfully to meet his daughter-in-law",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A and corrected B give the father’s name. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A and corrected B give the father’s name."
+      }
+    },
+    "11:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He blessed Sarah and her parents in front of the kin",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A gives plural witnesses and singular beneficiary. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A gives plural witnesses and singular beneficiary. Expanded welcome and blessing."
+      }
+    },
+    "11:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Achiacharus and his relative Nasbas arrived",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: achiacharus and his relative Nasbas arrived.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "11:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Seven days of wedding rejoicing followed",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: seven days of wedding rejoicing followed.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "12:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "See to the man's wages and add something",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: see to the man's wages and add something.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Giving half will not harm me",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: giving half will not harm me.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He brought me safely back, healed you both and fetched the money",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he brought me safely back, healed you both and fetched the money.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The elder said he deserved it",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the elder said he deserved it.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Take half of what you brought",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: take half of what you brought.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Praise God openly for his works among you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: praise God openly for his works among you.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Keep royal secrets but disclose God's deeds",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: keep royal secrets but disclose God's deeds.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Prayer with fasting, charity and righteousness is good",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: prayer with fasting, charity and righteousness is good.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Truth versus fasting."
+      }
+    },
+    "12:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Alms cleanse sin and deliver from death",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: alms cleanse sin and deliver from death.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Sinners act as enemies of their own lives",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: sinners act as enemies of their own lives.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I shall hide nothing from you",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i shall hide nothing from you.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I presented the memorial of your joint prayer",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i presented the memorial of your joint prayer.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I was with you when you left dinner to bury the dead",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i was with you when you left dinner to bury the dead.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Testing described."
+      }
+    },
+    "12:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "God sent me to heal you and Sarah",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: god sent me to heal you and Sarah.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I am one of seven who present the holy ones' prayers",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i am one of seven who present the holy ones' prayers.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different account of the angels' role."
+      }
+    },
+    "12:16": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Both fell face down in fear",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: both fell face down in fear.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "12:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Peace will be yours; bless God forever",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: peace will be yours; bless God forever.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:18": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I came through God's will",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i came through God's will.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:19": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "You saw a vision and I did not eat or drink",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: you saw a vision and I did not eat or drink.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:20": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "I ascend to my sender; record what happened",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: i ascend to my sender; record what happened.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "12:21": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They rose and could no longer see him",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they rose and could no longer see him.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "same",
+        "note": ""
+      }
+    },
+    "12:22": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They acknowledged the wonders and the angel's appearance",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: they acknowledged the wonders and the angel's appearance.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit wrote a prayer of joy blessing God's kingdom",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit wrote a prayer of joy blessing God's kingdom.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He brings down to Hades and raises up",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he brings down to Hades and raises up.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Give thanks among the nations where he dispersed us",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: give thanks among the nations where he dispersed us.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Show his greatness among the living",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: show his greatness among the living.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He chastises and regathers us",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he chastises and regathers us.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Acknowledge him with your entire body",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A has mouth in place of body. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A has mouth in place of body. Long witness breaks off."
+      }
+    },
+    "13:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "My soul exalts heaven's king",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: my soul exalts heaven's king.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "13:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Let all acknowledge him in Jerusalem",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: let all acknowledge him in Jerusalem.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "absent",
+        "note": ""
+      }
+    },
+    "13:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Jerusalem is the city of the Holy One",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A has the adjective holy in place of the genitive. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "absent",
+        "note": "A has the adjective holy in place of the genitive."
+      }
+    },
+    "13:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "May the tent be rebuilt and the afflicted loved there",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: may the tent be rebuilt and the afflicted loved there.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Distant nations bring gifts to the heavenly king",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A adds praise. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A adds praise. Light and wider address."
+      }
+    },
+    "13:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Blessed are those who love you forever",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: blessed are those who love you forever.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded curses."
+      }
+    },
+    "13:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Rejoice that the righteous ones' children gather",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: rejoice that the righteous ones' children gather.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "My soul will rejoice forever (the subject continues into the next unit)",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A makes the final verb plural. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A makes the final verb plural."
+      }
+    },
+    "13:15": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "My soul; bless God the great king",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A has a third-person imperative and attaches my soul here. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A has a third-person imperative and attaches my soul here."
+      }
+    },
+    "13:16": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "Your walls with precious stone and towers with pure gold",
+      "suggested": "Jerusalem will be built with sapphires and emeralds, your walls with precious stone, and your towers and battlements with pure gold.",
+      "rationale": "WEB-C's punctuation assigns gold to the walls as well. The precious stone belongs with the walls in this sequence.",
+      "confidence": "high",
+      "xref": {
+        "result": "supported",
+        "note": "NETS pairs the walls with stone and the fortifications with gold."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Longer rebuilding imagery."
+      }
+    },
+    "13:17": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Streets paved with beryl and stones from Ophir",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: streets paved with beryl and stones from Ophir.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "13:18": {
+      "verdict": "minor",
+      "issues": [
+        "accuracy"
+      ],
+      "literal": "God who exalted all ages",
+      "suggested": "Blessed be God, who has exalted all ages. Note the possibility of understanding an implied object and an expression of duration.",
+      "rationale": "B has an accusative after exalted, with no explicit second-person object. The A preposition facilitates the temporal reading.",
+      "confidence": "medium",
+      "xref": {
+        "result": "supported",
+        "note": "NETS treats the ages as the object in GI."
+      },
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A supplies a preposition for the temporal phrase. Expanded acclamations."
+      }
+    },
+    "14:1": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit ceased giving thanks",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit ceased giving thanks.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Death notice added."
+      }
+    },
+    "14:2": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Sight lost at fifty-eight was restored after eight years",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: sight lost at fifty-eight was restored after eight years.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different age and chronology."
+      }
+    },
+    "14:3": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He called his son and his son's sons",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A supports the number six. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A supports the number six."
+      }
+    },
+    "14:4": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Jonah foretold Nineveh's fall, and the sanctuary will burn",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: jonah foretold Nineveh's fall, and the sanctuary will burn.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Nahum and expanded prophecy."
+      }
+    },
+    "14:5": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "They will rebuild after exile as the prophets said",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A and corrected B expand the duration. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "minor",
+        "note": "A and corrected B expand the duration."
+      }
+    },
+    "14:6": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The nations turn to fear God and bury their idols",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the nations turn to fear God and bury their idols.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded indictment of idols."
+      }
+    },
+    "14:7": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "The Lord exalts his people and the nations bless him",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: the Lord exalts his people and the nations bless him.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Expanded eschatological account."
+      }
+    },
+    "14:8": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Leave Nineveh, for Jonah's word stands",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: leave Nineveh, for Jonah's word stands.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "14:9": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Keep the law and practice mercy",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: keep the law and practice mercy.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Instructions to descendants."
+      }
+    },
+    "14:10": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Adam ensnared Achiacharus but fell into the trap",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A supplies Aman and the passive rescue. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A supplies Aman and the passive rescue. Different names and account of rescue."
+      }
+    },
+    "14:11": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Tobit died at one hundred fifty-eight after praising charity",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: tobit died at one hundred fifty-eight after praising charity.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different concluding maxim."
+      }
+    },
+    "14:12": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "Anna was buried with him and Tobias moved to Raguel",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: anna was buried with him and Tobias moved to Raguel.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "14:13": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He buried his in-laws and inherited both estates",
+      "suggested": "Retain WEB-C.",
+      "rationale": "The English preserves the clause’s central sense: he buried his in-laws and inherited both estates.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "minor",
+        "note": ""
+      }
+    },
+    "14:14": {
+      "verdict": "ok",
+      "issues": [],
+      "literal": "He died in Ecbatana at one hundred seven",
+      "suggested": "Retain WEB-C.",
+      "rationale": "A adds twenty to 107. Retain this attested short-form reading.",
+      "confidence": "high",
+      "recension": {
+        "follows": "GI-A",
+        "gii_differs": "substantial",
+        "note": "A adds twenty to 107. Age differs."
+      }
+    },
+    "14:15": {
+      "verdict": "minor",
+      "issues": [
+        "omission"
+      ],
+      "literal": "He heard of Nineveh's capture and rejoiced before death; amen",
+      "suggested": "Add Amen after the final rejoicing, or note its presence in B.",
+      "rationale": "The aligned GI ends with an acclamation omitted from WEB-C.",
+      "confidence": "high",
+      "xref": {
+        "result": "not_supported",
+        "note": "NETS ends GI without this acclamation; the case for a note rests on Swete."
+      },
+      "recension": {
+        "follows": "GI",
+        "gii_differs": "substantial",
+        "note": "Different conqueror and closing praise."
+      }
+    }
+  },
+  "cross_check_source": {
+    "name": "A New English Translation of the Septuagint, Tobit, parallel Greek forms",
+    "short": "NETS",
+    "url": "https://ccat.sas.upenn.edu/nets/edition/19-tobit-nets.pdf"
+  }
+}

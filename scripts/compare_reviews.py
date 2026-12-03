@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare two independent AI reviews of the same book (built by build_review.py)
+"""Compare two or three independent AI reviews of the same book (built by build_review.py)
 and emit (1) machine-readable comparison JSON and (2) a readable Markdown report.
 
 Usage:
@@ -20,6 +20,10 @@ Usage:
         --json-out reviews/comparison/tobit.claude-vs-gemini.json \
         --md-out reviews/comparison/tobit.claude-vs-gemini.md
 
+For a three-way comparison, add --review-c and --three-way-judgments. The latter
+accepts a verse-keyed object with a verdict and reason for every disagreement.
+The default output names for three reviews are <book>.three-way.json and .md.
+
 For Greek books (reviews with a per-verse `recension` field) the report adds
 issue-type and recension-label comparisons. `--baseline` adds a section that
 compares the headline numbers with an earlier book's comparison JSON.
@@ -30,6 +34,7 @@ import argparse
 import json
 import os
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 
 VERDICTS = ("ok", "minor", "significant")
@@ -387,6 +392,91 @@ def render_md(comp: dict, judgments: dict | None, paths: dict | None = None, bas
     return "\n".join(out)
 
 
+def fleiss(rows):
+    """Unweighted Fleiss kappa for complete panels of three raters."""
+    totals = Counter()
+    matching_pairs = 0
+    for votes in rows:
+        counts = Counter(votes)
+        totals.update(counts)
+        matching_pairs += sum(n * (n - 1) for n in counts.values())
+    observed = matching_pairs / (6 * len(rows))
+    expected = sum((n / (3 * len(rows))) ** 2 for n in totals.values())
+    return round((observed - expected) / (1 - expected), 4) if expected < 1 else None
+
+
+def compare_three(reviews, labels, judgments):
+    if len(set(labels)) != 3 or len({r["book"] for r in reviews}) != 1:
+        raise ValueError("Provide three distinct reviewer labels and reviews of one book.")
+    indexes = [{vkey(v): v for v in review["verses"]} for review in reviews]
+    keys = list(indexes[0])
+    for index, review in zip(indexes, reviews):
+        if not keys or set(index) != set(keys) or len(index) != len(review["verses"]):
+            raise ValueError("Each review must cover the same nonempty verse set exactly once.")
+        if any(v["final_verdict"] not in VERDICTS for v in index.values()):
+            raise ValueError("Unexpected final verdict.")
+
+    pairwise = []
+    for i, j in combinations(range(3), 2):
+        stats = analyze_stage(indexes[i], indexes[j], keys, "final_verdict")
+        names = ("exact_agreement", "exact_agreement_rate", "binary_agreement",
+                 "binary_agreement_rate", "cohen_kappa_3class", "cohen_kappa_binary")
+        pairwise.append({"reviewers": [labels[i], labels[j]], **{k: stats[k] for k in names}})
+    verses = {}
+    groups = {name: [] for name in ("unanimous", "two_vs_one", "three_distinct", "solo_flags")}
+    for key in keys:
+        votes = {label: index[key]["final_verdict"] for label, index in zip(labels, indexes)}
+        tally = Counter(votes.values())
+        verdict, count = tally.most_common(1)[0]
+        groups[{1: "three_distinct", 2: "two_vs_one", 3: "unanimous"}[count]].append(key)
+        flagged = 3 - tally["ok"]
+        if flagged == 1:
+            groups["solo_flags"].append(key)
+        entry = {"votes": votes, "majority_verdict": verdict if count >= 2 else None,
+                 "majority_flagged": flagged >= 2}
+        if judgments is not None and count < 3:
+            judgment = judgments[key]
+            if judgment["verdict"] not in VERDICTS or not judgment["reason"].strip():
+                raise ValueError(f"Invalid judgment for {key}")
+            entry["gpt_post_hoc_judgment"] = {**judgment, "agreeing_reviewers": [
+                label for label, vote in votes.items() if vote == judgment["verdict"]]}
+        verses[key] = entry
+    if judgments is not None and set(judgments) != set(keys) - set(groups["unanimous"]):
+        raise ValueError("Judgments must cover exactly the non-unanimous verses.")
+    rows = [list(v["votes"].values()) for v in verses.values()]
+    return {"book": reviews[0]["book"], "stage": "final", "reviewers": labels,
+            "verse_count": len(keys), "pairwise": pairwise, "fleiss_kappa_3class": fleiss(rows),
+            "fleiss_kappa_binary": fleiss([[v != "ok" for v in row] for row in rows]),
+            "majority_flagged_count": sum(v["majority_flagged"] for v in verses.values()),
+            **groups, "verses": verses}
+
+
+def render_three(comp):
+    labels = comp["reviewers"]
+    out = [f"# {BOOKS[comp['book']]['name']} three-way comparison", "",
+           f"At least two reviewers flagged {comp['majority_flagged_count']} of {comp['verse_count']} verses after cross-checking.",
+           f"Unweighted Fleiss’ κ was {comp['fleiss_kappa_3class']} across three verdicts and {comp['fleiss_kappa_binary']} for flag versus OK.", "",
+           "| Reviewers | Exact | Cohen’s κ | Binary | Cohen’s κ |", "|---|---:|---:|---:|---:|"]
+    n = comp["verse_count"]
+    for p in comp["pairwise"]:
+        out.append(f"| {' / '.join(p['reviewers'])} | {p['exact_agreement']} ({p['exact_agreement']/n:.1%}) | "
+                   f"{p['cohen_kappa_3class']} | {p['binary_agreement']} ({p['binary_agreement']/n:.1%}) | {p['cohen_kappa_binary']} |")
+    for group, title in (("unanimous", "Unanimous"), ("two_vs_one", "Two against one"),
+                         ("three_distinct", "Three different verdicts"), ("solo_flags", "Only one reviewer flagged")):
+        refs = comp[group]
+        out.extend(["", f"## {title} ({len(refs)})", "", ", ".join(refs) or "None"])
+    out.extend(["", "## Final votes by verse", "",
+                "A three-way severity tie has no majority verdict. The binary flag vote still has a majority.", "",
+                "| Verse | " + " | ".join(labels) + " | Majority | Majority flagged | GPT’s post-hoc judgment |",
+                "|---|---|---|---|---|---|---|"])
+    for ref, v in comp["verses"].items():
+        j = v.get("gpt_post_hoc_judgment")
+        note = (f"{j['verdict']} ({', '.join(j['agreeing_reviewers']) or 'independent verdict'}). {j['reason']}" if j else "")
+        out.append("| " + " | ".join([ref, *v["votes"].values(), v["majority_verdict"] or "No majority",
+                                      "Yes" if v["majority_flagged"] else "No", md_escape(note)]) + " |")
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--review-a", type=Path, default=Path("reviews/ruth.review.json"))
@@ -396,12 +486,29 @@ def main(argv=None) -> int:
     ap.add_argument("--judgments", type=Path, default=Path("reviews/comparison/ruth.judgments.json"))
     ap.add_argument("--baseline", type=Path, default=None,
                     help="an earlier book's comparison JSON to compare headline numbers with")
-    ap.add_argument("--json-out", type=Path, default=Path("reviews/comparison/ruth.claude-vs-gemini.json"))
-    ap.add_argument("--md-out", type=Path, default=Path("reviews/comparison/ruth.claude-vs-gemini.md"))
+    ap.add_argument("--json-out", type=Path)
+    ap.add_argument("--md-out", type=Path)
+    ap.add_argument("--review-c", type=Path, help="Enable a three-way final-verdict comparison.")
+    ap.add_argument("--label-c", default="GPT 6.2 Astra")
+    ap.add_argument("--three-way-judgments", type=Path, help="GPT post-hoc decisions keyed by disputed verse.")
     args = ap.parse_args(argv)
 
     rev_a = json.loads(args.review_a.read_text(encoding="utf-8"))
     rev_b = json.loads(args.review_b.read_text(encoding="utf-8"))
+    if args.review_c:
+        review_c = json.loads(args.review_c.read_text(encoding="utf-8"))
+        judgments = json.loads(args.three_way_judgments.read_text(encoding="utf-8")) if args.three_way_judgments else None
+        comp = compare_three([rev_a, rev_b, review_c], [args.label_a, args.label_b, args.label_c], judgments)
+        stem = BOOKS[comp["book"]]["name"].lower() + ".three-way"
+        json_out = args.json_out or Path("reviews/comparison", stem + ".json")
+        md_out = args.md_out or Path("reviews/comparison", stem + ".md")
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        md_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(json.dumps(comp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        md_out.write_text(render_three(comp), encoding="utf-8")
+        return 0
+    args.json_out = args.json_out or Path("reviews/comparison/ruth.claude-vs-gemini.json")
+    args.md_out = args.md_out or Path("reviews/comparison/ruth.claude-vs-gemini.md")
     judgments = json.loads(args.judgments.read_text(encoding="utf-8")) if args.judgments and args.judgments.exists() else None
     baseline = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
 
