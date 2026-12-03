@@ -19,7 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { CANON, USFM_ALIASES, slugifyBook } from '../src/lib/canon.ts';
 import type {
   Adjudication, BookData, CanonBook, ComparisonInfo, ComparisonNote, GlobalIssue, GlobalIssueCluster, Highlight,
-  ModelStats, OriginalText, PairStats, Reviewer, ReviewProvenance, SiteSummary, Verdict, Verse, VerseReview,
+  IndependentAdjudication, IndependentRuling, ModelStats, OriginalText, PairStats, Reviewer, ReviewProvenance,
+  SiteSummary, SuggestionJudgment, Verdict, Verse, VerseReview,
 } from '../src/lib/types.ts';
 import { VERDICTS } from '../src/lib/types.ts';
 
@@ -28,6 +29,7 @@ const ROOT = path.resolve(process.env.OCB_ROOT ?? path.join(HERE, '..', '..'));
 const DATA_DIR = path.join(ROOT, 'data');
 const REVIEWS_DIR = path.join(ROOT, 'reviews');
 const COMPARISON_DIR = path.join(REVIEWS_DIR, 'comparison');
+const ADJUDICATION_DIR = path.join(REVIEWS_DIR, 'adjudication');
 const OUT_DIR = path.join(HERE, '..', 'src', 'generated');
 
 const warnings: string[] = [];
@@ -453,6 +455,71 @@ function shortAdjudicator(s: string | null): string {
   return s ? s.split(/\s*\(/)[0].trim() || s : 'unattributed';
 }
 
+interface LoadedIndependent {
+  meta: IndependentAdjudication;
+  byRef: Map<string, IndependentRuling>;
+}
+
+/** reviews/adjudication/<book>.adjudication.json — the independent rulings, keyed by book name. */
+function loadIndependent(): Map<string, LoadedIndependent> {
+  const out = new Map<string, LoadedIndependent>();
+  if (!fs.existsSync(ADJUDICATION_DIR)) return out;
+  for (const f of fs.readdirSync(ADJUDICATION_DIR).sort()) {
+    if (!f.endsWith('.adjudication.json')) continue;
+    const full = path.join(ADJUDICATION_DIR, f);
+    let json: any;
+    try { json = readJson(full); } catch (e) { warn(`could not parse ${rel(full)}`); continue; }
+    const bookName = String(json.book ?? '');
+    if (!bookName) { warn(`${rel(full)} has no book`); continue; }
+    const counts = json.summary?.by_verdict ?? {};
+    const tracks = json.summary?.by_track ?? {};
+    const meta: IndependentAdjudication = {
+      file: rel(full),
+      modelId: str(json.adjudicator?.model_id) ?? 'grok-4.7',
+      provider: str(json.adjudicator?.provider) ?? 'xAI via T3 Code',
+      label: str(json.adjudicator?.label) ?? 'Grok 4.7 (xAI)',
+      date: str(json.date) ?? str(json.adjudicator?.date) ?? '',
+      policyVersion: String(json.policy_version ?? ''),
+      judged: Number(json.summary?.judged ?? 0),
+      counts: { ok: counts.ok ?? 0, minor: counts.minor ?? 0, significant: counts.significant ?? 0 },
+      tracks: { accuracy: tracks.accuracy ?? 0, policy: tracks.policy ?? 0, null: tracks.null ?? 0 },
+      sidedWith: json.summary?.sided_with ?? {},
+      ties: asArray(json.summary?.ties_resolved).map((t: any) => ({ ref: String(t.ref), verdict: t.verdict as Verdict, reason: String(t.reason ?? '') })),
+      invalidSuggestionCount: Number(json.summary?.invalid_suggestion_count ?? 0),
+      needsHumanDecision: asArray(json.summary?.needs_human_decision).map(String),
+    };
+    const byRef = new Map<string, IndependentRuling>();
+    for (const v of asArray(json.verses)) {
+      if (!v || typeof v !== 'object' || !VERSE_KEY.test(String(v.ref))) { warn(`${rel(full)}: skipped a ruling with ref ${v?.ref}`); continue; }
+      const suggestions: SuggestionJudgment[] = asArray(v.suggestions).map((s: any) => ({
+        reviewer: String(s.reviewer ?? ''),
+        text: str(s.text),
+        valid: Boolean(s.valid),
+        adoptable: Boolean(s.adoptable),
+        reason: String(s.reason ?? ''),
+      }));
+      byRef.set(String(v.ref), {
+        ref: String(v.ref),
+        pattern: v.pattern === 'three_distinct' ? 'three_distinct' : 'two_vs_one',
+        votes: v.votes ?? {},
+        verdict: isVerdict(v.verdict) ? v.verdict : 'ok',
+        track: v.track === 'accuracy' || v.track === 'policy' ? v.track : null,
+        sidedWith: asArray(v.sided_with).map(String),
+        confidence: v.confidence === 'high' || v.confidence === 'low' ? v.confidence : 'medium',
+        needsHumanDecision: Boolean(v.needs_human_decision),
+        oneLine: String(v.one_line ?? ''),
+        rationale: String(v.rationale ?? ''),
+        policySections: asArray(v.policy_sections).map(String),
+        suggestions,
+        recommendedText: str(v.recommended_text),
+        note: str(v.note),
+      });
+    }
+    out.set(bookName, { meta, byRef });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- global issue clustering
 
 const STOP = new Set(['rendered', 'rendering', 'across', 'several', 'english', 'words', 'inconsistent', 'archaic', 'literal', 'family', 'with', 'from', 'than', 'that', 'this', 'the', 'and', 'for']);
@@ -513,6 +580,7 @@ function main() {
   });
 
   const comparisons = loadComparisons(reviewers);
+  const independent = loadIndependent();
   const books: BookData[] = [];
   const canonByCode = new Map(CANON.map((c) => [c.usfm, c]));
 
@@ -526,6 +594,7 @@ function main() {
     ids.forEach((id) => reviewers.get(id)!.books.push(slug));
     const maps = new Map(files.map((f) => [f.reviewerId, reviewVerseMap(f)]));
     const comps = comparisons.filter((c) => c.book === code).sort((a, b) => b.info.models.length - a.info.models.length);
+    const ind = independent.get(canon.name) ?? null;
 
     const isGreek = Boolean(al.json.verses[0]?.greek);
     const language: 'Hebrew' | 'Greek' = isGreek ? 'Greek' : 'Hebrew';
@@ -598,12 +667,14 @@ function main() {
           adjudications,
           majority,
         },
+        independent: ind?.byRef.get(key) ?? null,
       };
     });
 
     // Warn about review keys that do not exist in the aligned data.
     const keys = new Set(verses.map((v) => v.key));
     for (const [id, m] of maps) for (const k of m.keys()) if (!keys.has(k)) warn(`${canon.name}: ${id} reviews ${k}, not in aligned data`);
+    if (ind) for (const k of ind.byRef.keys()) if (!keys.has(k)) warn(`${canon.name}: independent adjudication has ${k}, not in aligned data`);
 
     // Global issues
     const globalIssues: GlobalIssue[] = files.flatMap((f) =>
@@ -719,7 +790,8 @@ function main() {
       greekFormFollowed: al.json.greek_form_followed ?? null,
       crossCheckSource: crossSrc ? (crossSrc.name ?? crossSrc.short ?? null) : (files.map((f) => f.json.verses?.find?.((v: any) => v.cross_check?.source)?.cross_check?.source).find(Boolean) ?? null),
       reviewers: ids, provenance, verses, globalIssues, globalClusters: clusterGlobals(globalIssues),
-      modelStats, pairs, fleissKappa: fk, union, comparisons: comps.map((c) => c.info), adjudications, highlights, recensionMixing,
+      modelStats, pairs, fleissKappa: fk, union, comparisons: comps.map((c) => c.info), adjudications,
+      independentAdjudication: ind?.meta ?? null, highlights, recensionMixing,
     });
     console.log(`  ${canon.name}: ${verses.length} verses, reviewers [${ids.join(', ')}], ${comps.length} comparison file(s), ${union.flaggedAny} flagged by ≥1`);
   }

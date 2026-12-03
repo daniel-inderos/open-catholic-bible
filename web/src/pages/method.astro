@@ -88,12 +88,17 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
 
       <h2 id="compare">5. Comparison and adjudication</h2>
       <p>Once every review of a book is committed, the reviews are compared verse by verse. The <a href={`${base}findings/`}>findings</a> report how
-        often the models gave identical verdicts, and Cohen’s or Fleiss’ κ, which corrects that figure for the agreement expected by chance.
-        Every disagreement is then adjudicated in writing, and the adjudication is stored per verse and shown in the reader.</p>
+        often the models gave identical verdicts, and Cohen’s or Fleiss’ κ, which corrects that figure for the agreement expected by chance.</p>
+      <p>Where the three final verdicts are not unanimous, an independent adjudicator writes a ruling for that verse: a verdict, a track
+        (accuracy or policy), a rationale, and at most one recommended text. For this pilot the adjudicator is Grok 4.7 (xAI), a model that
+        did not write any of the three reviews. The ruling is advisory. A human decides every change, and no recommended text has been adopted.</p>
+      <p><strong>A known limitation.</strong> Grok is a different model family and a different provider from Claude Opus 5.5, Gemini 4 Neon,
+        and GPT 6.2 Astra. Large models still share overlapping public training data, which likely includes the NET Bible notes and the
+        standard commentaries. Independence is therefore partial, and agreement among the models is not accuracy.</p>
       {adjudicators.length > 0 && (
-        <p><strong>A known limitation.</strong> So far the adjudication has been drafted by {adjudicators.length === 1 ? 'a model that is also one of the reviewers' : 'models that are also reviewers'}{' '}
-          ({adjudicators.join('; ')}). It was done after all blind reviews were committed, but it is not independent, and where two adjudications
-          exist they do not always agree. That is one more reason the final step belongs to people.</p>
+        <p>Earlier written judgments, drafted by {adjudicators.length === 1 ? 'a model that is also one of the reviewers' : 'models that are also reviewers'}{' '}
+          ({adjudicators.join('; ')}), stay on record. They are labeled reviewer-model judgments (not independent). Where they differ from
+          the independent ruling, the independent ruling is shown first. Neither one changes the text.</p>
       )}
 
       <h2 id="human">6. Human review</h2>

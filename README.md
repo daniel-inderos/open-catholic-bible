@@ -59,7 +59,11 @@ python3 scripts/compare_reviews.py \
   --json-out reviews/comparison/tobit.claude-vs-gemini.json --md-out reviews/comparison/tobit.claude-vs-gemini.md
 ```
 
-**Tobit results** (two blind reviews, reconciled in [`reviews/comparison/tobit.claude-vs-gemini.md`](reviews/comparison/tobit.claude-vs-gemini.md)): Claude Opus 5.5 flagged 21 verses (1 `significant`), Gemini 4 Neon 42 (11 `significant`); adjudicated, 42/244 verses need a change, 5 of them `significant` (1:21, 1:22, 2:11, 2:14, 3:8). Agreement: 85.7% exact (κ = 0.38), 89.8% binary (κ = 0.55), lower than Ruth (κ = 0.68 / 0.69) because of threshold and severity calibration, not disagreement about the Greek.
+**Tobit results** (two blind reviews, reconciled in [`reviews/comparison/tobit.claude-vs-gemini.md`](reviews/comparison/tobit.claude-vs-gemini.md)): Claude Opus 5.5 flagged 21 verses (1 `significant`), Gemini 4 Neon 42 (11 `significant`). That reconciliation was written by Claude, who was also a reviewer: a reviewer-model judgment, not an independent adjudication. It counts 42/244 verses as needing a change, 5 of them `significant` (1:21, 1:22, 2:11, 2:14, 3:8). Agreement between those two reviews: 85.7% exact (κ = 0.38), 89.8% binary (κ = 0.55), lower than Ruth (κ = 0.68 / 0.69) because of threshold and severity calibration, not disagreement about the Greek.
+
+The three-model comparison is in [`reviews/comparison/ruth.three-way.md`](reviews/comparison/ruth.three-way.md) and [`reviews/comparison/tobit.three-way.md`](reviews/comparison/tobit.three-way.md). Every verse where the three final verdicts disagree is adjudicated in [`reviews/adjudication/`](reviews/adjudication/README.md) by Grok 4.7 (xAI), a model that did not take part in the reviews. The ruling is advisory. A human decides every change.
+
+Grok is a different model family and a different provider from the three reviewers. Large models still share overlapping public training data, likely including the NET notes and the standard commentaries, so the independence is partial and agreement is not accuracy. On the non-unanimous verses the independent rulings match GPT 6.2 Astra’s earlier post-hoc judgments on 55 of 71 verses (20 of 25 in Ruth, 35 of 46 in Tobit). Those older judgments were not an input, and no verdict was changed to match them.
 
 Python 3.9+, standard library only. Tests: `python3 -m unittest discover -s scripts/tests`.
 

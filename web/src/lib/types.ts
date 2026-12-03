@@ -87,6 +87,49 @@ export interface VerseSummary {
   majority: Verdict | null;
 }
 
+export interface SuggestionJudgment {
+  reviewer: string;
+  text: string | null;
+  valid: boolean;
+  adoptable: boolean;
+  reason: string;
+}
+
+/** One verse in the independent adjudication (Grok 4.7). Absent fields are null, not omitted. */
+export interface IndependentRuling {
+  ref: string;
+  pattern: 'two_vs_one' | 'three_distinct';
+  votes: Record<string, Verdict>;
+  verdict: Verdict;
+  track: 'accuracy' | 'policy' | null;
+  sidedWith: string[];
+  confidence: 'high' | 'medium' | 'low';
+  needsHumanDecision: boolean;
+  oneLine: string;
+  rationale: string;
+  policySections: string[];
+  suggestions: SuggestionJudgment[];
+  recommendedText: string | null;
+  note: string | null;
+}
+
+/** Book-level summary of reviews/adjudication/*.adjudication.json. The per-verse text lives on Verse.independent. */
+export interface IndependentAdjudication {
+  file: string;
+  modelId: string;
+  provider: string;
+  label: string;
+  date: string;
+  policyVersion: string;
+  judged: number;
+  counts: Record<Verdict, number>;
+  tracks: { accuracy: number; policy: number; null: number };
+  sidedWith: Record<string, number>;
+  ties: { ref: string; verdict: Verdict; reason: string }[];
+  invalidSuggestionCount: number;
+  needsHumanDecision: string[];
+}
+
 export interface Verse {
   key: string; // "4:5"
   ref: string; // "Ruth 4:5"
@@ -98,6 +141,8 @@ export interface Verse {
   reviews: Record<string, VerseReview>;
   notes: ComparisonNote[];
   summary: VerseSummary;
+  /** Independent adjudication of a non-unanimous verse, or null when the reviewers agreed or none was written. */
+  independent: IndependentRuling | null;
 }
 
 export interface GlobalIssue {
@@ -217,7 +262,10 @@ export interface BookData {
   fleissKappa: number | null;
   union: { flaggedAny: number; flaggedAll: number; flaggedMajority: number; significantAny: number; significantAll: number; allOk: number };
   comparisons: ComparisonInfo[];
+  /** Reviewer-model judgments. Not independent. */
   adjudications: Adjudication[];
+  /** Independent adjudication, primary over `adjudications`. Null when this book has none. */
+  independentAdjudication: IndependentAdjudication | null;
   highlights: Highlight[];
   recensionMixing: { key: string; by: string[] }[];
 }

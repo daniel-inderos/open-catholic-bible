@@ -189,12 +189,32 @@ export function initReader() {
     return h + '</section>';
   }
 
+  function independentHtml(v: Verse): string {
+    const r = v.independent;
+    if (!r) return '';
+    let h = `<section class="p-lead"><h3>Independent adjudicator: Grok 4.7 (xAI)</h3>`;
+    h += `<p class="p-field"><b>Verdict</b> ${verdict(r.verdict)}`;
+    if (r.track) h += ` <span class="muted">· ${esc(r.track)}</span>`;
+    h += ` <span class="muted">· confidence ${esc(r.confidence)}</span></p>`;
+    h += `<p class="p-field">${inlineMd(r.rationale)}</p>`;
+    if (r.policySections.length) h += `<p class="p-field"><b>Policy</b> ${esc(r.policySections.join(', '))}</p>`;
+    if (r.recommendedText) {
+      h += `<p class="p-field"><b>Recommended text</b></p><p class="p-text">${esc(r.recommendedText)}</p>`;
+    } else if (r.verdict !== 'ok') {
+      h += `<p class="p-note">No replacement text. The English stays as printed until a person decides.</p>`;
+    }
+    if (r.note) h += `<p class="p-note">${inlineMd(r.note)}</p>`;
+    if (r.needsHumanDecision) h += `<p class="p-note">Needs a human decision.</p>`;
+    h += `<p class="p-note">Advisory. A human decides every change. This ruling was not written by one of the reviewers.</p>`;
+    return h + '</section>';
+  }
+
   function adjudicationHtml(v: Verse): string {
     if (!v.summary.majority && !v.summary.adjudications.length && !v.notes.length) return '';
-    let h = `<section class="p-sec"><h3>Comparison</h3>`;
+    let h = `<section class="p-sec"><h3>Reviewer-model judgments (not independent)</h3>`;
     if (v.summary.majority) h += `<p class="p-field"><b>Majority verdict</b> ${verdict(v.summary.majority)}</p>`;
     for (const a of v.summary.adjudications) {
-      h += `<p class="p-field"><b>Adjudicated by ${esc(a.by)}</b> ${verdict(a.verdict)} <span class="muted">(${short(a.comparison)})</span></p>`;
+      h += `<p class="p-field"><b>${esc(a.by)}</b> ${verdict(a.verdict)} <span class="muted">(${short(a.comparison)})</span></p>`;
     }
     if (v.notes.length) {
       const multi = new Set(v.notes.map((n) => n.comparison)).size > 1;
@@ -203,7 +223,7 @@ export function initReader() {
         .join('');
     }
     if (v.summary.adjudications.length || v.notes.length) {
-      h += `<p class="p-note">Comparisons and adjudications were written by a model after all blind reviews were committed. That model is also one of the reviewers, so they are not independent, and they too await human review.</p>`;
+      h += `<p class="p-note">These notes were written by a model that is also one of the reviewers. They are not an independent adjudication, and they await human review.</p>`;
     }
     return h + '</section>';
   }
@@ -237,6 +257,7 @@ export function initReader() {
     h += `<section class="p-lead"><h3>WEB-C</h3><p class="p-text">${esc(v.web.text)}</p>`;
     if (v.web.footnotes.length) h += `<ul class="p-fn">${v.web.footnotes.map((f) => `<li>${esc(f.text)}</li>`).join('')}</ul>`;
     h += `</section>`;
+    h += independentHtml(v);
     if (lead) {
       h += `<section class="p-lead p-suggested"><h3>Suggested revision</h3>${revisionHtml(lead.review)}`;
       h += `<p class="p-note">An AI draft from ${esc(label(lead.id))}, not adopted.${

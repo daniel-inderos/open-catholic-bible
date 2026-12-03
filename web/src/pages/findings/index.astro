@@ -33,6 +33,8 @@ const SHOWN = 3;
       const multi = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size > 1);
       const single = b.globalClusters.length - multi.length;
       const adjs = b.adjudications.filter((a) => a.complete);
+      const ind = b.independentAdjudication;
+      const ruled = b.verses.filter((v) => v.independent);
       const sigSets = adjs.map((a) => new Set(a.significant));
       const sigDiff = adjs.length > 1 ? [...new Set(adjs.flatMap((a) => a.significant))].filter((k) => !sigSets.every((set) => set.has(k))) : [];
       const xrefKeys = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.crossCheck)))];
@@ -58,6 +60,32 @@ const SHOWN = 3;
                 ? <> (Fleiss’ κ {fix(s.fleissKappa)}, {kappaWord(s.fleissKappa)} agreement beyond chance)</>
                 : s.meanPairKappa != null && <> (Cohen’s κ {fix(s.meanPairKappa)}, {kappaWord(s.meanPairKappa)} agreement beyond chance)</>}.
             </p>
+          )}
+
+          {ind && (
+            <div class="flags">
+              <h3>Independent adjudicator: Grok 4.7 (xAI)</h3>
+              <p class="agree">Advisory rulings on the {ind.judged} verses where the three final verdicts disagree. A human decides every change. Grok is a different model family from the three reviewers. Shared public training data means the independence is partial, and agreement is not accuracy.</p>
+              <dl class="numbers">
+                <div><dt>no change</dt><dd>{ind.counts.ok}</dd></div>
+                <div><dt>minor</dt><dd>{ind.counts.minor}</dd></div>
+                <div><dt>significant</dt><dd>{ind.counts.significant}</dd></div>
+                <div><dt>accuracy</dt><dd>{ind.tracks.accuracy}</dd></div>
+                <div><dt>policy</dt><dd>{ind.tracks.policy}</dd></div>
+              </dl>
+              {ind.ties.length > 0 && (
+                <ul class="facts">
+                  {ind.ties.map((t) => <li>Three-way tie <a href={vlink(b.slug, t.ref)}>{t.ref}</a>, ruled {t.verdict}. {t.reason}</li>)}
+                </ul>
+              )}
+              <ul class="facts">
+                {ruled.map((v) => {
+                  const r = v.independent!;
+                  return <li><a href={vlink(b.slug, v.key)}>{v.key}</a> — <span class={`verdict v-${r.verdict}`}>{r.verdict}</span>{r.track && <> · {r.track}</>}{r.needsHumanDecision && <> · needs a human decision</>}. {r.oneLine}</li>;
+                })}
+              </ul>
+              <p class="agree">{ind.invalidSuggestionCount} reviewer suggestions were marked invalid (a cross-recension reading, an inline alternative, a truncated verse, or a wrong rendering). {ind.needsHumanDecision.length} rulings need a human decision{ind.needsHumanDecision.length > 0 && <> ({refs(ind.needsHumanDecision)})</>}.</p>
+            </div>
           )}
 
           {top.length > 0 && (
@@ -115,10 +143,10 @@ const SHOWN = 3;
                   <li>Wording taken from the long Greek text (GII) or another source without a note, where WEB-C otherwise follows GI: {refs(b.recensionMixing.map((x) => x.key))}.</li>
                 )}
                 {adjs.map((a) => (
-                  <li>Adjudication by {a.by} ({a.comparison.replace(/:.*$/, '')}): {a.counts.minor + a.counts.significant} verses need a change, {a.counts.significant} of them significant{a.significant.length > 0 && <> ({refs(a.significant)})</>}.</li>
+                  <li>Reviewer-model judgment (not independent) by {a.by} ({a.comparison.replace(/:.*$/, '')}): {a.counts.minor + a.counts.significant} verses need a change, {a.counts.significant} of them significant{a.significant.length > 0 && <> ({refs(a.significant)})</>}.</li>
                 ))}
                 {sigDiff.length > 0 && (
-                  <li><strong>The adjudications disagree</strong> on which verses are significant: {sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> ({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')} only)</>)}. Settling these is the job of human review.</li>
+                  <li><strong>The reviewer-model judgments disagree</strong> on which verses are significant: {sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> ({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')} only)</>)}. Settling these is the job of human review.</li>
                 )}
               </ul>
 
@@ -134,7 +162,7 @@ const SHOWN = 3;
 
               {b.comparisons.map((comp) => (
                 <>
-                  <h4>{comp.name.replace(/^\d+-way: /, '')}{comp.adjudicator ? `, adjudicated by ${comp.adjudicator}` : ''}</h4>
+                  <h4>{comp.name.replace(/^\d+-way: /, '')} — reviewer-model judgment (not independent){comp.adjudicator ? `, by ${comp.adjudicator}` : ''}</h4>
                   {comp.takeaways.length > 0 && <ul class="facts">{comp.takeaways.map((t) => <li set:html={inlineMd(t)} />)}</ul>}
                   <p class="small"><a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full comparison report</a></p>
                 </>
