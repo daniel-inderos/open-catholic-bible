@@ -20,6 +20,9 @@ The starting point is the **World English Bible, Catholic Edition** (WEB-C), whi
 | `reviews/ruth.review.json` | Generated: one complete record per verse (texts + review). |
 | `reviews/ruth.review.md` | Generated: readable report. **Start here.** |
 | `LICENSES.md` | Licenses of every input and of this project's own work. |
+| `docs/translation-policy.md` | **Draft** Catholic translation policy (v0.1): base texts, the divine name, gender language, register, doctrinally sensitive passages, textual decisions, flag tracks. Rendered on the site at `/policy/`. |
+| `docs/glossary.json` | The policy's key terms and the Ruth/Tobit proper names as data (preferred / disallowed / flagged renderings, scope, WEB-C's current form), for automated checks. |
+| `scripts/make_brief.py` | Generates the review brief for a book from the policy and glossary. |
 
 ### Tobit (Greek)
 
@@ -58,7 +61,26 @@ python3 scripts/compare_reviews.py \
 
 **Tobit results** (two blind reviews, reconciled in [`reviews/comparison/tobit.claude-vs-gemini.md`](reviews/comparison/tobit.claude-vs-gemini.md)): Claude Opus 5.5 flagged 21 verses (1 `significant`), Gemini 4 Neon 42 (11 `significant`); adjudicated, 42/244 verses need a change, 5 of them `significant` (1:21, 1:22, 2:11, 2:14, 3:8). Agreement: 85.7% exact (κ = 0.38), 89.8% binary (κ = 0.55), lower than Ruth (κ = 0.68 / 0.69) because of threshold and severity calibration, not disagreement about the Greek.
 
-Python 3.9+, standard library only.
+Python 3.9+, standard library only. Tests: `python3 -m unittest discover -s scripts/tests`.
+
+## Translation policy and review briefs
+
+[`docs/translation-policy.md`](docs/translation-policy.md) is a **draft** (v0.1, 2 December 2026), open to correction
+by priests and scholars through GitHub issues (label `policy`) or pull requests. It states, among other things, that
+Tobit's target text is **GI** (the short text WEB-C translates) and that suggestions may not cross recensions, how the
+Vulgate and Nova Vulgata are used (as witnesses, not as base texts), how YHWH is rendered ("the LORD"), and provisional
+renderings for doctrinally sensitive passages (Luke 1:28, the "brothers" of Jesus, Isaiah 7:14, Matthew 16:18, Genesis
+3:15, John 6, Romans 3-5 and others). AI review is advisory; a qualified person decides every change, and nothing
+here claims ecclesiastical approval. Section numbers (§) are stable and are cited by reviews.
+
+Future reviews start from a generated brief, which quotes the policy sections and glossary entries that apply to the book:
+
+```sh
+python3 scripts/make_brief.py --book TOB --reviewer-slug <model-slug> --out tobit.brief.md
+```
+
+Reviews written to this brief set `"schema_version": 2` in their annotations file, which makes `build_review.py`
+enforce the rules below. Existing reviews (written before the policy) are unchanged and still validate.
 
 ## Review scheme
 
@@ -74,6 +96,13 @@ Each verse gets:
 - **recension** (Greek books with two text forms, i.e. Tobit) — `follows`: which Greek form WEB-C's wording follows here (`GI` = Vaticanus short text; `GI-A` = a GI reading attested by Alexandrinus/other GI witnesses rather than Vaticanus; `GII` = the Sinaiticus long text; `mixed`; `other`, e.g. Vulgate or no Greek support), `gii_differs` (`same`/`minor`/`substantial`/`absent`) and a `note`. Accuracy is judged against GI; WEB-C silently importing a GII (or Vulgate) reading is itself a flag (issue type `silent recension mixing`). Tobit cross-checks use **NETS** (Di Lella's parallel GI/GII translation), cited and paraphrased only.
 
 Issues that recur across a book (e.g. how to render *go'el*, "Behold") are recorded once as **global issues** (`G1`, `G2`, …) and referenced from each verse, so they can be settled as translation policy rather than re-litigated verse by verse.
+
+Added for reviews written to the policy brief (`"schema_version": 2`; policy §11):
+
+- **track** (every flag) — `accuracy` (meaning, omission, addition, mistranslation, textual base; issue types `accuracy`, `omission`, `addition`, `ambiguity silently resolved`, `silent recension mixing`, `textual choice`) or `policy` (faithful but not following the policy's style and wording choices; issue types `archaism`, `register`, `gender language`, `consistency`, `key term`). Global issues carry a track too.
+- **policy** — the policy sections a flag relies on, e.g. `["§8.1"]`; required for `policy`-track flags. `build_review.py` checks that every cited section exists (for any review that cites one).
+- **suggested** must be one complete replacement text: no inline "(or: ...)" alternatives, ellipses or bracketed notes. Other renderings go in **alternatives** (a list), a proposed note in **footnote**.
+- **recension.suggestion_follows** (Greek books) — the text form the suggestion translates; it must be the target form (Tobit: `GI` or `GI-A`). Suggestions that cross recensions are invalid (policy §4.3.2; the known example is Tobit 3:16).
 
 ## Principles
 

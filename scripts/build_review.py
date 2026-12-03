@@ -20,24 +20,93 @@ The language is detected from the aligned file (records with "greek" vs
 
 The annotations file is the only hand-edited input. Source texts always come
 from data/*.aligned.json so a review can never silently drift from the sources.
+
+Translation policy (docs/translation-policy.md): a verse or global issue may cite
+policy sections in a `policy` list (e.g. ["§8.1"]); every citation must exist.
+Reviews written to the current brief (scripts/make_brief.py) declare
+"schema_version": 2, which also requires, for every flag, a `track`
+(accuracy | policy) consistent with its issue types, a single complete
+`suggested` text (alternatives in `alternatives`, footnotes in `footnote`) and,
+for Greek books, `recension.suggestion_follows` within the target text form.
+Older annotation files (no schema_version) are validated as before.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import policy as policy_mod  # noqa: E402
+
 VERDICTS = {"ok", "minor", "significant"}
-ISSUES = {"accuracy", "omission", "ambiguity silently resolved", "archaism", "consistency",
-          "silent recension mixing"}
+# Flag tracks (policy §11.2): accuracy = meaning and textual base; policy = style and wording choices.
+ACCURACY_ISSUES = {"accuracy", "omission", "addition", "ambiguity silently resolved", "silent recension mixing",
+                   "textual choice"}
+POLICY_ISSUES = {"archaism", "register", "gender language", "consistency", "key term"}
+ISSUES = ACCURACY_ISSUES | POLICY_ISSUES
+TRACKS = {"accuracy", "policy"}
+# A suggestion must be one complete replacement text (policy §11.4).
+BAD_SUGGESTION = [
+    (re.compile(r"\(\s*or\b|\bor:\s", re.I), "inline alternative \"(or ...)\""),
+    (re.compile(r"\b(alternate|alternative) reading\b|\balternatively\b", re.I), "inline alternative reading"),
+    (re.compile(r"\.\.\.|…"), "ellipsis / truncated text"),
+    (re.compile(r"\[\s*(foot)?note\b", re.I), "bracketed note"),
+]
 # Greek books with two text forms (Tobit): which form WEB-C's wording follows, and how far GII differs
 REC_FOLLOWS = {"GI", "GI-A", "GII", "mixed", "other"}
 REC_GII = {"same", "minor", "substantial", "absent"}
 XREF = {"supported", "partially_supported", "not_supported", "not_addressed"}
 CONF = {"high", "medium", "low"}
 NET_URL = "https://netbible.org/bible/{book}+{chapter}"
+
+
+def target_forms(aligned: dict) -> set[str]:
+    """Recension labels a suggestion may follow (policy §4.3.2): the target text form and its witnesses."""
+    form = (aligned.get("greek_form_followed") or {}).get("form", "")
+    if form.startswith("GII"):
+        return {"GII"}
+    if form.startswith("GI"):
+        return {"GI", "GI-A"}
+    return set()
+
+
+def validate_v2(key: str, a: dict, greek: bool, targets: set[str], pol) -> list[str]:
+    """Extra checks for annotations written to the schema_version 2 brief."""
+    errs = []
+    errs += policy_mod.check_citations(a.get("policy"), pol, key)
+    if a.get("alternatives") is not None and not (
+            isinstance(a["alternatives"], list) and all(isinstance(x, str) and x.strip() for x in a["alternatives"])):
+        errs.append(f"{key}: alternatives must be a list of complete texts")
+    if a.get("footnote") is not None and not isinstance(a["footnote"], str):
+        errs.append(f"{key}: footnote must be a string")
+    if a.get("verdict") == "ok":
+        return errs
+    track = a.get("track")
+    issues = set(a.get("issues", []))
+    if track not in TRACKS:
+        errs.append(f"{key}: flagged verse needs track 'accuracy' or 'policy' (policy §11.2), got {track!r}")
+    elif track == "policy":
+        if issues - POLICY_ISSUES:
+            errs.append(f"{key}: track 'policy' but accuracy issue types {sorted(issues - POLICY_ISSUES)}; use track 'accuracy'")
+        if not a.get("policy"):
+            errs.append(f"{key}: a policy-track flag must cite at least one policy section")
+    elif track == "accuracy" and not issues & ACCURACY_ISSUES:
+        errs.append(f"{key}: track 'accuracy' needs an accuracy issue type ({', '.join(sorted(ACCURACY_ISSUES))})")
+    sug = a.get("suggested") or ""
+    for rx, what in BAD_SUGGESTION:
+        if rx.search(sug):
+            errs.append(f"{key}: suggested text contains {what}; give one complete replacement and put alternatives "
+                        "in `alternatives`, notes in `footnote` (policy §11.4)")
+    if greek and sug and targets:
+        follows = (a.get("recension") or {}).get("suggestion_follows")
+        if follows not in targets:
+            errs.append(f"{key}: recension.suggestion_follows must be one of {sorted(targets)} (target text, policy "
+                        f"§4.3.2); got {follows!r}. Suggestions may not cross recensions.")
+    return errs
 
 
 def validate(key: str, a: dict, globals_: dict, greek: bool = False) -> list[str]:
@@ -88,11 +157,42 @@ def xref_source(ann: dict, book: str) -> dict:
     return {"name": "NET Bible translators' and text-critical notes", "short": "NET", "url": NET_URL}
 
 
+OPTIONAL_FIELDS = ("track", "policy", "alternatives", "footnote")
+
+
+def with_optional(rec: dict, a: dict) -> dict:
+    """Copy the optional schema-2 fields into a record only when the annotation has them,
+    so that older reviews rebuild byte-for-byte."""
+    for f in OPTIONAL_FIELDS:
+        if f in a:
+            rec[f] = a[f]
+    return rec
+
+
+def policy_checks(ann: dict, aligned: dict) -> tuple:
+    """Return (per-verse check function, errors for global issues)."""
+    pol = policy_mod.load_policy()
+    v2 = int(ann.get("schema_version", 1)) >= 2
+    greek = is_greek(aligned)
+    targets = target_forms(aligned)
+    errs = []
+    for gid, g in ann.get("global_issues", {}).items():
+        errs += policy_mod.check_citations(g.get("policy"), pol, f"global {gid}")
+        if v2 and g.get("track") not in TRACKS:
+            errs.append(f"global {gid}: needs track 'accuracy' or 'policy' (policy §11.2)")
+
+    def check(key: str, a: dict) -> list[str]:
+        if v2:
+            return validate_v2(key, a, greek, targets, pol)
+        return policy_mod.check_citations(a.get("policy"), pol, key)
+    return check, errs
+
+
 def build(aligned: dict, ann: dict) -> list[dict]:
     if is_greek(aligned):
         return build_greek(aligned, ann)
     globals_ = ann["global_issues"]
-    errs: list[str] = []
+    check, errs = policy_checks(ann, aligned)
     records = []
     for v in aligned["verses"]:
         key = f"{v['chapter']}:{v['verse']}"
@@ -101,6 +201,7 @@ def build(aligned: dict, ann: dict) -> list[dict]:
             errs.append(f"{key}: no annotation")
             continue
         errs += validate(key, a, globals_)
+        errs += check(key, a)
         heb = v["hebrew"]
         xref = a.get("xref")
         rec = {
@@ -126,7 +227,7 @@ def build(aligned: dict, ann: dict) -> list[dict]:
                 "note": xref["note"],
             },
         }
-        records.append(rec)
+        records.append(with_optional(rec, a))
     extra = set(ann["verses"]) - {f"{v['chapter']}:{v['verse']}" for v in aligned["verses"]}
     errs += [f"{k}: annotation has no matching verse" for k in sorted(extra)]
     if errs:
@@ -137,7 +238,7 @@ def build(aligned: dict, ann: dict) -> list[dict]:
 def build_greek(aligned: dict, ann: dict) -> list[dict]:
     globals_ = ann["global_issues"]
     src = xref_source(ann, aligned["book"])
-    errs: list[str] = []
+    check, errs = policy_checks(ann, aligned)
     records = []
     for v in aligned["verses"]:
         key = f"{v['chapter']}:{v['verse']}"
@@ -146,9 +247,10 @@ def build_greek(aligned: dict, ann: dict) -> list[dict]:
             errs.append(f"{key}: no annotation")
             continue
         errs += validate(key, a, globals_, greek=True)
+        errs += check(key, a)
         g, o = v["greek"], v["greek_other"]
         xref = a.get("xref")
-        records.append({
+        records.append(with_optional({
             "ref": v["ref"],
             "chapter": v["chapter"],
             "verse": v["verse"],
@@ -178,7 +280,7 @@ def build_greek(aligned: dict, ann: dict) -> list[dict]:
                 "result": xref["result"],
                 "note": xref["note"],
             },
-        })
+        }, a))
     extra = set(ann["verses"]) - {f"{v['chapter']}:{v['verse']}" for v in aligned["verses"]}
     errs += [f"{k}: annotation has no matching verse" for k in sorted(extra)]
     if errs:
@@ -234,7 +336,9 @@ def render_md(records: list[dict], ann: dict, aligned: dict | None = None) -> st
       "Verses affected only by these are marked *ok*.\n")
     for gid, g in ann["global_issues"].items():
         w(f"### {gid}. {g['title']}  ")
-        w(f"*{g['issue_type']}* · verses: {', '.join(g['verses'])}\n")
+        w(f"*{g['issue_type']}* · verses: {', '.join(g['verses'])}"
+          + (f" · track: {g['track']}" if g.get("track") else "")
+          + (f" · policy: {', '.join(g['policy'])}" if g.get("policy") else "") + "\n")
         w(g["note"] + "\n")
 
     w("## Flagged verses\n")
@@ -244,13 +348,19 @@ def render_md(records: list[dict], ann: dict, aligned: dict | None = None) -> st
             tag += f" → {r['final_verdict'].upper()} after cross-check"
         w(f"### {r['ref']} — {tag}\n")
         w(f"*Issue:* {', '.join(r['issue_types'])} · *confidence:* {r['confidence']}"
-          + (f" · *see also:* {', '.join(r['global_issues'])}" if r["global_issues"] else "") + "\n")
+          + (f" · *see also:* {', '.join(r['global_issues'])}" if r["global_issues"] else "")
+          + (f" · *track:* {r['track']}" if r.get("track") else "")
+          + (f" · *policy:* {', '.join(r['policy'])}" if r.get("policy") else "") + "\n")
         w(f"- **WEB:** {r['web_text']}")
         w(f"- **Hebrew:** <span dir=\"rtl\" lang=\"he\">{r['hebrew_text']}</span>")
         for kq in r["ketiv_qere"]:
             w(f"  - ketiv/qere: {kq['type']} — ketiv `{kq['ketiv'] or '—'}` / qere `{kq['qere'] or '—'}`")
         w(f"- **Hebrew, literally:** {r['hebrew_literal']}")
         w(f"- **Suggested:** {r['suggested_revision']}")
+        for alt in r.get("alternatives") or []:
+            w(f"  - *Alternative:* {alt}")
+        if r.get("footnote"):
+            w(f"  - *Proposed footnote:* {r['footnote']}")
         w(f"- **Why:** {r['rationale']}")
         cc = r["cross_check"]
         w(f"- **Cross-check ([NET]({cc['url']})): {cc['result'].replace('_', ' ')}.** {cc['note']}\n")
@@ -331,7 +441,9 @@ def render_md_greek(records: list[dict], ann: dict, aligned: dict) -> str:
       "Verses affected only by these are marked *ok*.\n")
     for gid, g in ann["global_issues"].items():
         w(f"### {gid}. {g['title']}  ")
-        w(f"*{g['issue_type']}* · verses: {', '.join(g['verses'])}\n")
+        w(f"*{g['issue_type']}* · verses: {', '.join(g['verses'])}"
+          + (f" · track: {g['track']}" if g.get("track") else "")
+          + (f" · policy: {', '.join(g['policy'])}" if g.get("policy") else "") + "\n")
         w(g["note"] + "\n")
 
     w("## Flagged verses\n")
@@ -341,7 +453,9 @@ def render_md_greek(records: list[dict], ann: dict, aligned: dict) -> str:
             tag += f" → {r['final_verdict'].upper()} after cross-check"
         w(f"### {r['ref']} — {tag}\n")
         w(f"*Issue:* {', '.join(r['issue_types'])} · *confidence:* {r['confidence']}"
-          + (f" · *see also:* {', '.join(r['global_issues'])}" if r["global_issues"] else "") + "\n")
+          + (f" · *see also:* {', '.join(r['global_issues'])}" if r["global_issues"] else "")
+          + (f" · *track:* {r['track']}" if r.get("track") else "")
+          + (f" · *policy:* {', '.join(r['policy'])}" if r.get("policy") else "") + "\n")
         w(f"- **WEB-C:** {r['web_text']}")
         if r["versification_note"]:
             w(f"  - *Versification:* {r['versification_note']}")
@@ -354,6 +468,10 @@ def render_md_greek(records: list[dict], ann: dict, aligned: dict) -> str:
             w("- **GII (Sinaiticus):** not extant")
         w(f"- **Greek, literally:** {r['greek_literal']}")
         w(f"- **Suggested:** {r['suggested_revision']}")
+        for alt in r.get("alternatives") or []:
+            w(f"  - *Alternative:* {alt}")
+        if r.get("footnote"):
+            w(f"  - *Proposed footnote:* {r['footnote']}")
         w(f"- **Why:** {r['rationale']}")
         rec = r["recension"]
         w(f"- **Recension:** WEB-C follows {rec['follows']}; GII differs: {rec['gii_differs']}." + (f" {rec['note']}" if rec.get("note") else ""))
