@@ -1,0 +1,119 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/gentium-book-plus/400.css';
+import '@fontsource/gentium-book-plus/700.css';
+import '@fontsource-variable/noto-serif-hebrew/index.css';
+import '../styles/global.css';
+import { SITE_NAME, REPO_URL, REPO_IS_PLACEHOLDER } from '../site.config.ts';
+import { summary } from '../lib/data.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** top-level nav section to mark as current */
+  section?: 'home' | 'read' | 'findings' | 'method' | 'roadmap' | 'sources' | 'contribute';
+  wide?: boolean;
+}
+const { title, description, section } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pageTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — an open, documented Catholic Bible (pilot)`;
+const desc = description ?? 'An experiment toward a modern-English, 73-book Catholic Bible in the public domain, where every verse is reviewed against the Hebrew and Greek by several AI models working blind, and every decision is recorded as data.';
+const nav = [
+  { id: 'read', href: `${base}read/`, label: 'Read' },
+  { id: 'findings', href: `${base}findings/`, label: 'Findings' },
+  { id: 'method', href: `${base}method/`, label: 'Method' },
+  { id: 'roadmap', href: `${base}roadmap/`, label: 'Roadmap' },
+  { id: 'sources', href: `${base}sources/`, label: 'Sources & licenses' },
+  { id: 'contribute', href: `${base}contribute/`, label: 'Contribute' },
+];
+const generated = new Date(summary.generatedAt).toISOString().slice(0, 10);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      // Apply the saved theme before first paint (falls back to the OS setting).
+      try {
+        var t = localStorage.getItem('ocb-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="masthead">
+        <div class="wrap">
+          <a class="brand" href={base} aria-label={`${SITE_NAME} — home`}>
+            <span class="brand-mark">Open Catholic <i>Bible</i></span>
+            <span class="brand-tag">Pilot</span>
+          </a>
+          <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <nav class="nav" id="site-nav" aria-label="Main">
+            {nav.map((n) => <a href={n.href} aria-current={section === n.id ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+          <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="footer">
+        <div class="wrap">
+          <div class="cols">
+            <div>
+              <p><strong style="color:var(--ink)">An experiment, not an approved Bible.</strong> Nothing on this site has ecclesiastical approval
+                (Canon 825). Verdicts and suggested revisions are AI-generated drafts awaiting human review; the reading text is the
+                public-domain World English Bible, Catholic Edition.</p>
+              <p>Project text, data and code: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Embedded
+                Hebrew morphology (CC BY 4.0) and Greek digitizations (GPL-3.0 / CC BY-SA 4.0) keep their licenses —
+                <a href={`${base}sources/`}>details</a>.</p>
+              <p class="muted">Built from the repository data on {generated}.</p>
+            </div>
+            <div>
+              <h4>Explore</h4>
+              <ul>
+                {nav.slice(0, 3).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+              </ul>
+            </div>
+            <div>
+              <h4>Project</h4>
+              <ul>
+                {nav.slice(3).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+                <li><a href={REPO_URL}>Source repository</a>{REPO_IS_PLACEHOLDER && <span class="todo">TODO</span>}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <div class="viz-tip" role="status" aria-hidden="true"></div>
+    <script>
+      import { initChrome } from '../scripts/chrome.ts';
+      initChrome();
+    </script>
+  </body>
+</html>

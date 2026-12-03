@@ -1,0 +1,44 @@
+---
+// Grouped horizontal bars: issue types on flagged verses, one bar per reviewer.
+import type { BookData } from '../lib/types.ts';
+import { reviewer } from '../lib/data.ts';
+interface Props { book: BookData }
+const { book } = Astro.props;
+const types = [...new Set(book.modelStats.flatMap((m) => Object.keys(m.issueTypes)))];
+const total = (t: string) => book.modelStats.reduce((s, m) => s + (m.issueTypes[t] ?? 0), 0);
+types.sort((a, b) => total(b) - total(a));
+const max = Math.max(1, ...book.modelStats.flatMap((m) => Object.values(m.issueTypes)));
+---
+<figure class="ibars" aria-label={`Issue types on flagged verses, ${book.name}`}>
+  <div class="legend">{book.modelStats.map((m) => { const r = reviewer(m.reviewer); return <span class={`chip slot-${r.slot}`}>{r.label}</span>; })}</div>
+  {types.map((t) => (
+    <div class="irow">
+      <span class="ilabel">{t}</span>
+      <div class="igroup">
+        {book.modelStats.map((m) => {
+          const r = reviewer(m.reviewer);
+          const n = m.issueTypes[t] ?? 0;
+          return (
+            <div class="iline">
+              <span class={`ibar slot-${r.slot}`} style={`width:${(n / max) * 100}%`} data-tip={`${r.label} · ${t}: ${n} verse${n === 1 ? '' : 's'}`} tabindex="0"></span>
+              <span class="inum">{n}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+  <p class="muted note">A verse can carry several issue types. Counts are over each reviewer's flagged verses (final verdicts).</p>
+</figure>
+<style>
+  .ibars { margin: 0; }
+  .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+  .irow { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0.9rem; align-items: center; padding: 0.35rem 0; border-top: 1px solid var(--rule); }
+  .ilabel { font-size: 0.85rem; color: var(--ink-2); }
+  .igroup { display: grid; gap: 3px; }
+  .iline { display: flex; align-items: center; gap: 0.45rem; height: 10px; }
+  .ibar { display: block; height: 8px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--chip); }
+  .inum { font-size: 0.72rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .note { font-size: 0.78rem; margin-top: 0.6rem; }
+  @media (max-width: 560px) { .irow { grid-template-columns: 1fr; gap: 0.3rem; } }
+</style>

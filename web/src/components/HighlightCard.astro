@@ -1,0 +1,60 @@
+---
+// A flagged verse, with every reviewer's verdict and the strongest suggestion.
+import type { BookData, Highlight } from '../lib/types.ts';
+import { reviewer, revisionParts } from '../lib/data.ts';
+import { inlineMd } from '../lib/format.ts';
+interface Props { book: BookData; h: Highlight; compact?: boolean }
+const { book, h, compact = false } = Astro.props;
+const v = book.verses.find((x) => x.key === h.key)!;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const rank = { ok: 0, minor: 1, significant: 2 } as const;
+const ids = book.reviewers.filter((id) => v.reviews[id]);
+const lead = [...ids].sort((a, b) => rank[v.reviews[b].final] - rank[v.reviews[a].final])
+  .find((id) => v.reviews[id].revision) ?? ids[0];
+const lr = lead ? v.reviews[lead] : null;
+const parts = lr ? revisionParts(lr) : null;
+const sev = v.summary.adjudicated ?? v.summary.maxFinal;
+---
+<article class={`hl sev-${sev}`}>
+  <header>
+    <a class="hl-ref" href={`${base}read/${book.slug}/${v.chapter}/#v${v.verse}`}>{v.ref}</a>
+    <div class="hl-reasons">{h.reasons.map((r) => <span class="tag">{r}</span>)}</div>
+  </header>
+  <p class="hl-web"><span class="lbl">WEB-C</span>{v.web.text}</p>
+  {parts && (
+    <p class="hl-rev"><span class="lbl">AI-suggested · {reviewer(lead!).label}</span>{parts.text}</p>
+  )}
+  <ul class="hl-verdicts">
+    {ids.map((id) => {
+      const r = v.reviews[id];
+      const rv = reviewer(id);
+      return (
+        <li>
+          <span class={`chip slot-${rv.slot}`}>{rv.label}</span>
+          <span class={`pill v-${r.final}`}>{r.final}</span>
+          {r.verdict !== r.final && <span class="muted small">(was {r.verdict})</span>}
+          {!compact && r.rationale && <p class="hl-why" set:html={inlineMd(r.rationale)} />}
+        </li>
+      );
+    })}
+  </ul>
+  {v.summary.adjudicated && <p class="hl-adj">Adjudicated: <span class={`pill v-${v.summary.adjudicated}`}>{v.summary.adjudicated}</span></p>}
+</article>
+<style>
+  .hl { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.2rem 1.3rem 1.1rem; position: relative; display: flex; flex-direction: column; gap: 0.65rem; }
+  .hl::before { content: ''; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 0 2px 2px 0; background: var(--v-minor); }
+  .hl.sev-significant::before { background: var(--v-sig); }
+  header { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: baseline; }
+  .hl-ref { font-family: var(--display); font-size: 1.6rem; text-decoration: none; line-height: 1; }
+  .hl-reasons { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  .hl-reasons .tag { margin: 0 0 0.25rem 0.25rem; font-size: 0.7rem; }
+  .lbl { display: block; font: 600 0.68rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
+  .hl-web, .hl-rev { font-family: var(--serif); font-size: 1.02rem; line-height: 1.55; margin: 0; }
+  .hl-rev { padding-left: 0.75rem; border-left: 2px solid var(--revised-line); color: var(--ink-2); }
+  .hl-rev .lbl { color: var(--focus); }
+  .hl-verdicts { list-style: none; margin: 0; padding: 0.6rem 0 0; border-top: 1px solid var(--rule); display: grid; gap: 0.55rem; }
+  .hl-verdicts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .hl-why { flex-basis: 100%; margin: 0; font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+  .small { font-size: 0.75rem; }
+  .hl-adj { margin: 0; font-size: 0.82rem; color: var(--ink-2); display: flex; gap: 0.5rem; align-items: center; }
+</style>

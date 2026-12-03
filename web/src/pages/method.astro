@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Pipeline from '../components/Pipeline.astro';
+import { getBooks, reviewer, reviewers } from '../lib/data.ts';
+import { inlineMd } from '../lib/format.ts';
+import { REPO_URL } from '../site.config.ts';
+
+const books = getBooks();
+const blindTakeaways = books.flatMap((b) => b.comparisons.flatMap((c) => c.takeaways.filter((t) => /blind/i.test(t)).map((t) => ({ book: b.name, t }))));
+const adjudicators = [...new Set(books.flatMap((b) => b.comparisons.map((c) => c.adjudicator).filter(Boolean)))] as string[];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const fmtDate = (iso: string) => new Date(iso).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+---
+<Base title="Method" section="method" description="How the Open Catholic Bible pilot reviews WEB-C against the Hebrew and Greek: sources, alignment, blind multi-model review, cross-checks, comparison, and human review.">
+  <div class="wrap">
+    <header class="page-intro">
+      <span class="eyebrow">Method</span>
+      <h1>How a verse gets reviewed</h1>
+      <p class="lede">Conservative by default: WEB-C is a good base, and a flag must point at something the Hebrew or Greek actually says.
+        Every step writes data that the next step — and anyone reading this — can check.</p>
+    </header>
+
+    <Pipeline />
+
+    <div class="cols">
+      <div class="prose">
+        <h2 id="sources">1. Sources</h2>
+        <p>Only public-domain or openly licensed texts go in. The English is the <strong>World English Bible, Catholic Edition</strong> (WEB-C),
+          which is public domain. For each pilot book:</p>
+        {books.map((b) => (
+          <div class="src">
+            <h3>{b.name}</h3>
+            <ul>{Object.entries(b.sources).map(([k, v]) => <li><span class="k">{k.replace(/_/g, ' ')}</span> {v}</li>)}</ul>
+          </div>
+        ))}
+        <p>Licensing details for every input are on the <a href={`${base}sources/`}>sources & licenses</a> page.</p>
+
+        <h2 id="alignment">2. Alignment</h2>
+        <p>A script turns the sources into one record per English verse: the WEB-C text and footnotes, the original-language text with its
+          variants (Hebrew ketiv/qere; Swete’s apparatus for Greek), and — for Tobit — the RV 1895 that WEB-C modernizes and the long Greek text (GII) for comparison.</p>
+        <p>Verse numbers do not always match. Ruth’s English and Hebrew coincide. Tobit uses an explicit, hand-maintained table because WEB-C
+          (following the RV and KJV) divides verses differently from the Greek editions in several places. Splits are made at anchor phrases,
+          and the script checks that every Greek word is assigned to exactly one English verse, so nothing can silently drop out.</p>
+        {books.filter((b) => b.greekFormFollowed).map((b) => (
+          <p class="aside"><strong>Which Greek does WEB-C translate in {b.name}?</strong> {b.greekFormFollowed!.form}. {b.greekFormFollowed!.evidence}</p>
+        ))}
+
+        <h2 id="review">3. Blind review by several models</h2>
+        <p>Each model reviews every verse of a book on its own and records, per verse:</p>
+        <ul>
+          <li><strong>verdict</strong> — <code>ok</code> (faithful), <code>minor</code> (defensible but improvable), or <code>significant</code> (the English conveys a different meaning);</li>
+          <li><strong>issue types</strong> — accuracy, omission, ambiguity silently resolved, archaism, consistency, and for Greek books silent recension mixing;</li>
+          <li>a <strong>literal rendering</strong> of the original, a <strong>suggested revision</strong>, a one-line <strong>rationale</strong>, and its <strong>confidence</strong>;</li>
+          <li>for Greek books with two text forms, which form WEB-C’s wording follows here (<em>recension</em>).</li>
+        </ul>
+        <p>Issues that recur across a book (how to render <em>go’el</em>, or “Behold”) are recorded once as <strong>book-wide issues</strong>, so they can be settled
+          as translation policy instead of re-argued verse by verse.</p>
+        <p>The models reviewing today: {reviewers.map((r, i) => <>{i > 0 && (i === reviewers.length - 1 ? ' and ' : ', ')}<span class={`chip slot-${r.slot}`}>{r.label}</span></>)}.
+          A new model joins by adding its own folder of review files; this site picks it up automatically.</p>
+      </div>
+
+      <aside class="blind card" id="blind">
+        <span class="eyebrow">What “blind” means</span>
+        <h3>No reviewer sees another’s work before its own is committed.</h3>
+        <p>A model reviewing a book may read the aligned source data and the instructions — never another model’s review of that book,
+          nor (for later books) its reviews of earlier ones. Its review is committed to the repository before any comparison happens.</p>
+        <p><strong>How we check it:</strong> the commit history shows when each review file was added, and each reviewer’s own method statement
+          records what it read. The comparison files then audit this explicitly.</p>
+      </aside>
+    </div>
+
+    <section class="prov">
+      <h2>When each review was committed</h2>
+      <p class="muted">From the repository’s git history at build time. A review committed earlier could not have seen one committed later; the
+        later reviewer’s statement says what it did and did not read.</p>
+      {books.map((b) => {
+        const rows = [...b.provenance].sort((x, y) => (x.addedIn?.date ?? '9').localeCompare(y.addedIn?.date ?? '9'));
+        return (
+          <div class="table-wrap">
+            <table class="data">
+              <caption>{b.name}</caption>
+              <thead><tr><th>Order</th><th>Reviewer</th><th>Added in commit</th><th>Blindness statement in the review file</th></tr></thead>
+              <tbody>
+                {rows.map((p, i) => (
+                  <tr>
+                    <td class="num">{i + 1}</td>
+                    <td><span class={`chip slot-${reviewer(p.reviewer).slot}`}>{reviewer(p.reviewer).label}</span><br /><code class="path">{p.path}</code></td>
+                    <td>{p.addedIn ? <><a href={`${REPO_URL}/commit/${p.addedIn.hash}`}><code>{p.addedIn.short}</code></a> <span class="muted">{fmtDate(p.addedIn.date)}</span><br /><span class="subj">{p.addedIn.subject}</span></> : <span class="muted">git history unavailable in this build</span>}</td>
+                    <td class="stmt">{p.blindStatement ? <q>{p.blindStatement}</q> : i === 0 ? <span class="muted">First review of this book; there was nothing to be blind to.</span> : <span class="muted">No explicit statement.</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+      {blindTakeaways.length > 0 && (
+        <div class="audits">
+          {blindTakeaways.map((x) => <blockquote><p set:html={inlineMd(x.t)} /><cite>— {x.book} comparison</cite></blockquote>)}
+        </div>
+      )}
+    </section>
+
+    <div class="prose more-steps">
+      <h2 id="cross-check">4. Cross-checks</h2>
+      <p>Each flag is checked against an independent scholarly source: for Hebrew, the NET Bible’s translators’ and text-critical notes; for Greek,
+        NETS (<em>A New English Translation of the Septuagint</em>), which translates both Greek forms of Tobit side by side. The result is recorded as{' '}
+        <em>supported</em>, <em>partly supported</em>, <em>not supported</em> or <em>not addressed</em>. A flag that does not hold up is downgraded — but kept on the record.
+        These sources are copyrighted, so they are cited and paraphrased, never copied into the repository.</p>
+
+      <h2 id="compare">5. Comparison and adjudication</h2>
+      <p>Once every review of a book is committed, the reviews are compared verse by verse. This site recomputes the statistics from the review files:</p>
+      <ul>
+        <li><strong>Identical verdicts</strong> — the share of verses where two reviewers gave exactly the same verdict.</li>
+        <li><strong>Cohen’s κ</strong> — the same, corrected for the agreement you would expect by chance; computed both for the three verdicts and for flagged vs. not flagged. With three or more reviewers, Fleiss’ κ summarizes all of them.</li>
+        <li><strong>Overlap of flagged sets</strong> (Jaccard) — of all verses anyone flagged, the share everyone flagged.</li>
+      </ul>
+      <p>Every disagreement is then adjudicated in writing: which reviewer was right, and why. The adjudication is stored per verse and shown in the reader.</p>
+      {adjudicators.length > 0 && (
+        <p class="aside"><strong>A known limitation.</strong> So far the adjudication has been drafted by {adjudicators.length === 1 ? 'a model that is also one of the reviewers' : 'models that are also reviewers'}{' '}
+          ({adjudicators.map((a) => a.split(' (')[0]).join('; ')}). It was done after all blind reviews were committed, and it often sides against its own review,
+          but it is not independent. That is one more reason the final step belongs to people.</p>
+      )}
+
+      <h2 id="human">6. Human review</h2>
+      <p>The plan is for qualified reviewers — ideally credentialed biblical scholars, including Catholic ones — to make the final call on each flagged verse and
+        each book-wide policy question, starting with the verses where the models agree something is significantly wrong. Their decisions will be recorded in the same
+        per-verse format, with names and reasons. <strong>This step has not started.</strong> Until it does, no suggested revision is part of any text.</p>
+
+      <h2 id="principles">Principles</h2>
+      <ol>
+        <li><strong>Public domain in, public domain out.</strong> Only open inputs; the project’s own output is CC0. Copyrighted scholarship is cited, never copied.</li>
+        <li><strong>Every decision is data.</strong> A verse’s text should never change without a record explaining why, citing the original.</li>
+        <li><strong>Conservative by default.</strong> Stylistic preference alone is not a flag.</li>
+        <li><strong>Show uncertainty.</strong> Confidence levels, unresolved cruxes, and flags that failed cross-checking stay visible.</li>
+        <li><strong>Catholic canon and tradition.</strong> 73 books; deuterocanonical books from the Greek; Vulgate readings noted where they matter for Catholic usage.</li>
+      </ol>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3rem; margin-top: 3rem; align-items: start; }
+  @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+  .src h3 { margin: 1rem 0 0.3rem; }
+  .src ul { font-size: 0.92rem; }
+  .src .k { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.3rem; }
+  .aside { font-size: 0.95rem; border-left: 2px solid var(--rubric); padding-left: 1rem; }
+  .blind { position: sticky; top: 84px; border-top: 3px solid var(--rubric); }
+  .blind h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; }
+  .blind p { font-size: 0.9rem; color: var(--ink-2); }
+  .prov { margin-top: 4rem; }
+  .prov .table-wrap { margin-top: 1.25rem; }
+  caption { text-align: left; font-family: var(--serif); font-weight: 600; padding: 0.6rem 0.8rem; }
+  .path { font-size: 0.72rem; }
+  .subj { font-size: 0.8rem; color: var(--ink-2); }
+  .stmt { max-width: 28rem; font-size: 0.84rem; color: var(--ink-2); }
+  .audits { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  blockquote { margin: 0; padding: 1rem 1.25rem; border-left: 3px solid var(--rule-strong); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; }
+  blockquote p { font-family: var(--serif); font-size: 1rem; margin: 0 0 0.4rem; }
+  cite { font-size: 0.8rem; color: var(--ink-3); font-style: normal; }
+  .more-steps { margin-top: 2rem; }
+</style>

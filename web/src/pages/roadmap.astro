@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { summary, getBooks } from '../lib/data.ts';
+import { CANON } from '../lib/canon.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const books = getBooks();
+const t = summary.totals;
+const remaining = summary.canon.filter((c) => c.status !== 'reviewed');
+const sections = [...new Set(summary.canon.map((c) => `${c.testament}|${c.section}`))];
+const challenges = CANON.filter((c) => c.challenge);
+const versesDone = t.versesReviewed;
+---
+<Base title="Roadmap" section="roadmap" description="What remains: the other books of the canon, the deuterocanonical source-text challenges, human scholarly review, and the separate question of Church approval.">
+  <div class="wrap">
+    <header class="page-intro">
+      <span class="eyebrow">Roadmap</span>
+      <h1>A long way to go</h1>
+      <p class="lede">{t.booksReviewed} of {t.canonBooks} books have been reviewed — {versesDone} verses out of about 35,000. The pilot exists to find out
+        whether the method is worth scaling before scaling it.</p>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>The canon</h2>
+        <p class="legend"><span><i class="c reviewed"></i> reviewed</span><span><i class="c"></i> not started</span><span><i class="c dc"></i> deuterocanonical</span></p>
+      </div>
+      <div class="canon">
+        {sections.map((s) => {
+          const [testament, section] = s.split('|');
+          const list = summary.canon.filter((c) => c.testament === testament && c.section === section);
+          return (
+            <div class="canon-sec">
+              <h4>{section}</h4>
+              <ul>
+                {list.map((c) => (
+                  <li class={`c ${c.status} ${c.deuterocanonical ? 'dc' : ''}`}>
+                    {c.status === 'reviewed'
+                      ? <a href={`${base}read/${c.slug}/`} title={`${c.name}: reviewed by ${c.reviewers} models`}>{c.name}</a>
+                      : <span title={`${c.name} (${c.language}): not started`}>{c.name}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="phases">
+      <h2>Phases</h2>
+      <ol class="timeline">
+        <li class="now">
+          <span class="when">Now</span>
+          <h3>Pilot: prove the method</h3>
+          <p>Two books chosen to stress different problems: Ruth (Hebrew, short, with famous cruxes) and Tobit (Greek, deuterocanonical, two text forms).
+            {summary.reviewers.length} independent model reviews per book, cross-checks, and written comparisons. More models can join; each appears on this site as soon as its review files exist.</p>
+        </li>
+        <li>
+          <span class="when">Next</span>
+          <h3>Calibrate the rubric</h3>
+          <p>The comparisons show most disagreements are about thresholds, not about what the original says: when an inherited archaism deserves a per-verse flag,
+            how severe a silent departure from the base text is, and when a verse covered by a book-wide issue also gets its own flag. Tightening those rules should
+            raise agreement before more books are reviewed.</p>
+        </li>
+        <li>
+          <h3>Scale to the remaining {remaining.length} books</h3>
+          <p>Open Hebrew sources (Westminster Leningrad Codex with OSHB morphology) cover the whole Hebrew Old Testament. The deuterocanon needs openly licensed
+            Greek (Swete digitizations, as for Tobit). The New Testament needs an openly licensed critical Greek text, still to be chosen and vetted.
+            Versification tables must be written wherever English and original numbering differ.</p>
+        </li>
+        <li>
+          <h3>Human scholarly review</h3>
+          <p>Qualified reviewers adjudicate the flags and settle book-wide policy (how to render <em>go’el</em>, <em>hesed</em>, “Behold”, kinship terms, proper names).
+            Their decisions become data in the same per-verse format, with names and reasons. This is the step that turns AI drafts into a translation.</p>
+        </li>
+        <li>
+          <h3>A revised text, under a new name</h3>
+          <p>Only adopted changes enter the text. Because “World English Bible” is a trademark of eBible.org, a modified text cannot be called the WEB; it will ship
+            under a different name, still dedicated to the public domain.</p>
+        </li>
+        <li class="approval">
+          <h3>Church approval — a separate track</h3>
+          <p>Under <strong>Canon 825</strong> of the Code of Canon Law, books of Sacred Scripture may be published only with the approval of the Apostolic See or a
+            conference of bishops, and vernacular translations need the same approval together with suitable explanatory notes. This project cannot approve itself,
+            and nothing on this site should be read as approved. Seeking approval would be a separate, future step, needing an ecclesiastical sponsor and a finished,
+            human-reviewed text with notes.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Why the deuterocanon is hard</h2>
+      <p class="lede">The books Catholics share with the Septuagint rather than the Hebrew Bible often survive in more than one form, and English Bibles do not
+        always say which one they translate. Tobit showed the pattern: WEB-C follows the short Greek text but silently imports readings from the long one in a few places.</p>
+      <div class="grid grid-2 ch">
+        {challenges.map((c) => {
+          const done = books.find((b) => b.code === c.usfm);
+          return (
+            <div class="card">
+              <h3>{c.name} {done && <span class="pill plain">reviewed</span>}</h3>
+              <p class="muted lang">{c.language}</p>
+              <p>{c.challenge}</p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  section { margin-bottom: 4rem; }
+  .legend { display: flex; gap: 1rem; font-size: 0.8rem; }
+  .legend .c { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--rule-strong); border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+  .legend .c.reviewed { background: var(--ink); border-color: var(--ink); }
+  .legend .c.dc { border-style: dashed; border-color: var(--rubric); }
+  .canon { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; }
+  .canon-sec h4 { margin-bottom: 0.5rem; }
+  .canon-sec ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .canon-sec li { font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--card); }
+  .canon-sec li > * { display: block; padding: 0.2rem 0.45rem; text-decoration: none; color: var(--ink-3); }
+  .canon-sec li.dc { border-style: dashed; border-color: color-mix(in srgb, var(--rubric) 50%, var(--rule)); }
+  .canon-sec li.reviewed { background: var(--ink); border-color: var(--ink); border-style: solid; }
+  .canon-sec li.reviewed > * { color: var(--paper); font-weight: 600; }
+  .timeline { list-style: none; margin: 1.5rem 0 0; padding: 0; position: relative; max-width: 46rem; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--rule-strong); }
+  .timeline li { position: relative; padding: 0 0 2rem 2.5rem; }
+  .timeline li::before { content: ''; position: absolute; left: 0; top: 0.4rem; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 1px solid var(--rule-strong); }
+  .timeline li.now::before { background: var(--rubric); border-color: var(--rubric); box-shadow: 0 0 0 4px var(--rubric-soft); }
+  .timeline li.approval::before { border-style: dashed; }
+  .when { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rubric); }
+  .timeline h3 { margin: 0.1rem 0 0.4rem; font-size: 1.15rem; }
+  .timeline p { color: var(--ink-2); font-family: var(--serif); font-size: 1.02rem; line-height: 1.65; margin: 0; }
+  .ch { margin-top: 1.5rem; }
+  .ch h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+  .ch .lang { font-size: 0.8rem; margin: 0.15rem 0 0.5rem; }
+  .ch p:last-child { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+</style>

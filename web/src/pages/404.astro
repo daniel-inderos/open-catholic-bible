@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Not found">
+  <div class="wrap-narrow" style="padding: 6rem 0;">
+    <span class="eyebrow">404</span>
+    <h1>This page is not here.</h1>
+    <p class="lede">Perhaps the book has not been reviewed yet. Try the <a href={`${base}read/`}>reader</a> or the <a href={`${base}roadmap/`}>roadmap</a>.</p>
+  </div>
+</Base>

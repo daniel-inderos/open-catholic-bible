@@ -1,0 +1,29 @@
+{
+  "name": "open-catholic-bible-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Static website for the Open Catholic Bible pilot, generated from data/ and reviews/ at build time.",
+  "scripts": {
+    "ingest": "tsx scripts/ingest.ts",
+    "predev": "npm run ingest",
+    "dev": "astro dev",
+    "prebuild": "npm run ingest",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/noto-serif-hebrew": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/gentium-book-plus": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.14",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  }
+}

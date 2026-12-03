@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookChapters from '../../../components/BookChapters.astro';
+import { getBooks, reviewer } from '../../../lib/data.ts';
+import type { BookData } from '../../../lib/types.ts';
+export function getStaticPaths() {
+  return getBooks().map((book) => ({ params: { book: book.slug }, props: { book } }));
+}
+const { book } = Astro.props as { book: BookData };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title={book.name} section="read">
+  <div class="wrap">
+    <header class="page-intro">
+      <span class="eyebrow"><a href={`${base}read/`}>Reader</a></span>
+      <h1>{book.name}</h1>
+      <p class="lede">{book.language}{book.deuterocanonical ? ' · deuterocanonical' : ''} · {book.chapters.length} chapters · {book.verseCount} verses ·
+        reviewed by {book.reviewers.map((id) => reviewer(id).label).join(', ')}.</p>
+      <p><a class="btn" href={`${base}read/${book.slug}/1/`}>Start at chapter 1</a> <a class="btn ghost" href={`${base}findings/#${book.slug}`}>Findings for {book.name}</a></p>
+    </header>
+    <BookChapters book={book} />
+  </div>
+</Base>

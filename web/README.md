@@ -1,0 +1,42 @@
+# Open Catholic Bible — website
+
+A static site generated at build time from the repository's `data/*.aligned.json` and `reviews/**`. No backend.
+
+```sh
+cd web
+npm ci
+npm run dev       # ingest + dev server on http://localhost:4321/
+npm run build     # ingest + astro check + static build into web/dist/
+npm run preview   # serve web/dist/
+```
+
+## How the data gets in
+
+`scripts/ingest.ts` (run automatically before `dev` and `build`, or alone with `npm run ingest`) reads:
+
+- `data/<book>.aligned.json` — WEB-C text, original-language text, variants, versification notes;
+- every `reviews/<model>/<book>.review.json` (falling back to `<book>.annotations.json`), plus legacy top-level
+  `reviews/<book>.review.json`, attributed from its `reviewer` field;
+- every `reviews/comparison/*.json` except `*.judgments.json` (pairwise `model_a`/`model_b` or N-way `models: [...]`).
+
+and writes `src/generated/` (git-ignored). **Reviewers are discovered, not configured**: adding a folder such as
+`reviews/gpt-6-2-astra/` makes that model appear everywhere (reader panel, charts, pairwise κ, Fleiss' κ for 3+ models,
+the pipeline diagram). Agreement statistics are recomputed from the review files, so they do not depend on the
+comparison files' format; the comparison files supply the written adjudications, spotlights and takeaways.
+Labels are derived from folder names (`gpt-6-2-astra` → "GPT 6.2 Astra").
+
+The site never modifies `data/` or `reviews/`.
+
+## Pages
+
+`/` home and live status · `/read/` and `/read/<book>/<chapter>/` reader with the verse review panel (deep link `#v5`) ·
+`/findings/` per-book stats, charts and highlighted flags · `/method/` pipeline and blindness provenance from git history ·
+`/roadmap/` · `/sources/` · `/contribute/`.
+
+## Deploying
+
+Static output in `web/dist/`. Vercel: root directory `web`, build `npm run build`, output `dist`. GitHub Pages under a
+sub-path: build with `BASE_PATH=/open-catholic-bible SITE_URL=https://<user>.github.io`. The git history is used to show
+when each review was committed; on shallow clones that table says "git history unavailable".
+
+**TODO:** set the real repository URL in `src/site.config.ts` (`REPO_URL`); all GitHub links are placeholders until then.
