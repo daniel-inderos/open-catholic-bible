@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { summary, getBooks, reviewers } from '../lib/data.ts';
+import Stat from '../components/Stat.astro';
 import { CANON } from '../lib/canon.ts';
 import { REPO_URL, REPO_IS_PLACEHOLDER } from '../site.config.ts';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const books = getBooks();
-const t = summary.totals;
-const remaining = summary.canon.filter((c) => c.status !== 'reviewed').length;
 const challenges = CANON.filter((c) => c.challenge);
 const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const generated = new Date(summary.generatedAt).toISOString().slice(0, 10);
@@ -31,26 +30,28 @@ const volunteer = issue('[Reviewer] ', 'human-review', '**Background** (degrees,
         on them. The Douay–Rheims is free and approved, but its English is from the 1750s. The World English Bible, Catholic Edition
         (WEB-C) is modern and free, but not approved.</p>
       <p>This project aims for a text that is modern, complete and free, with every change documented. Approval is a separate, later step.</p>
+      <p>It is maintained by one volunteer, with AI models doing the first-pass reviews.</p>
 
       <h2 id="how">How it works</h2>
       <p>WEB-C is a careful public-domain text, so rather than translate from scratch, the project reviews it verse by verse and changes only
-        what the original requires. {reviewers.length > 1 ? <>{reviewers.length} AI models ({list(reviewers.map((r) => r.label))}) each compare</> : <>An AI model compares</>} every
-        verse with the Hebrew or Greek{reviewers.length > 1 && ' without seeing one another’s work'}. Each flag is checked against independent scholarship, the reviews are compared,
+        what the original requires. {reviewers.length > 1 ? <><Stat k="totals.reviewers" /> AI models ({list(reviewers.map((r) => r.label))}) each compare</> : <>An AI model compares</>} every
+        verse with the Hebrew or Greek{reviewers.length > 1 && ' without seeing one another’s work'}. Each flag is checked against a published scholarly source, the reviews are compared,
         and every verdict, reason and disagreement is stored as data.</p>
       <p>People, ideally credentialed scholars, make the final calls. That step has not started.</p>
       <p>The choices that apply across books, such as which Greek text of Tobit is followed, how the divine name is rendered,
         and how passages like Luke 1:28 or Matthew 16:18 are translated, are set out in a <a href={`${base}policy/`}>translation policy</a>.
         It is a draft, open to correction by priests and scholars.</p>
-      <p><a href={`${base}method/`}>Read the full method</a> · <a href={`${base}policy/`}>Read the draft translation policy</a></p>
+      <p><a href={`${base}method/`}>Read the full method</a> · <a href={`${base}policy/`}>Read the draft translation policy</a> ·
+        <a href={`${base}glossary/`}>Glossary of terms</a> · <a href={`${base}prompts/`}>The prompts each model received</a></p>
 
       <h2 id="roadmap">Where it stands</h2>
-      <p>{t.booksReviewed} of {t.canonBooks} books have been reviewed: {books.map((b, i) => <>{i > 0 && (i === books.length - 1 ? ' and ' : ', ')}<a href={`${base}read/${b.slug}/`}>{b.name}</a></>)}.
-        That is {t.versesReviewed} verses out of about 35,000. The pilot exists to find out whether the method is worth scaling before scaling it.</p>
+      <p><Stat k="totals.books_reviewed" /> of <Stat k="totals.canon_books" /> books have been reviewed: {books.map((b, i) => <>{i > 0 && (i === books.length - 1 ? ' and ' : ', ')}<a href={`${base}read/${b.slug}/`}>{b.name}</a></>)}.
+        That is <Stat k="totals.verses_reviewed" /> verses out of about 35,000 in the whole Bible. The pilot exists to find out whether the method is worth scaling before scaling it.</p>
       <p>What comes next:</p>
       <ol>
         <li><strong>Calibrate the rubric.</strong> Most disagreements between the models are about thresholds, not about what the original says.
           Tightening those rules should raise agreement before more books are reviewed.</li>
-        <li><strong>Scale to the remaining {remaining} books.</strong> The Hebrew Old Testament has open sources. The deuterocanonical books and the
+        <li><strong>Scale to the remaining <Stat k="totals.books_remaining" /> books.</strong> The Hebrew Old Testament has open sources. The deuterocanonical books and the
           New Testament still need openly licensed Greek texts to be chosen and vetted.</li>
         <li><strong>Human scholarly review.</strong> Qualified reviewers settle each flag and each book-wide question, with names and reasons recorded.
           This is the step that turns AI drafts into a translation.</li>

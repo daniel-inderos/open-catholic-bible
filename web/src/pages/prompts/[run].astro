@@ -1,0 +1,37 @@
+---
+// Renders one exported prompt (reviews/prompts/<run>.md) verbatim: its fenced prompt text becomes a <pre> block.
+import Base from '../../layouts/Base.astro';
+import { promptRuns, modelLabel, runPurpose } from '../../lib/provenance.ts';
+import { REPO_URL } from '../../site.config.ts';
+
+const files = import.meta.glob<{ compiledContent: () => Promise<string> }>('../../../../reviews/prompts/*.md', { eager: true });
+export function getStaticPaths() {
+  return promptRuns.map((p) => ({ params: { run: p.slug }, props: { run: p } }));
+}
+const { run } = Astro.props as { run: (typeof promptRuns)[number] };
+const mod = Object.entries(files).find(([k]) => k.endsWith(`/${run.file}`))?.[1];
+if (!mod) throw new Error(`reviews/prompts/${run.file} not found`);
+let html = await mod.compiledContent();
+html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title={`Prompt: ${runPurpose(run)}, ${modelLabel(run.model)}`} section="about" description={`The verbatim prompt for the ${runPurpose(run)} run by ${modelLabel(run.model)}.`}>
+  <div class="page wide">
+    <header class="page-head">
+      <p class="note"><a href={`${base}prompts/`}>All prompts</a></p>
+      <h1>{runPurpose(run)}: {modelLabel(run.model)}</h1>
+      <p class="note">Effort / reasoning setting: {run.effort}. Source:
+        <a href={`${REPO_URL}/blob/main/reviews/prompts/${run.file}`}><code>reviews/prompts/{run.file}</code></a>.</p>
+    </header>
+    <article class="prompt" set:html={html} />
+  </div>
+</Base>
+<style>
+  .prompt { font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+  .prompt :global(h2) { font-size: var(--fs-lg); font-family: var(--sans); font-weight: 600; margin-top: var(--s6); color: var(--ink); }
+  .prompt :global(ul) { padding-left: 1.2em; }
+  .prompt :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.6;
+    background: var(--bg-2) !important; color: var(--ink) !important; padding: var(--s4); border-radius: 4px; }
+  .prompt :global(pre code) { font-size: inherit; color: inherit !important; }
+  .prompt :global(pre span) { color: inherit !important; }
+</style>

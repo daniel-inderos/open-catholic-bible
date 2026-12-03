@@ -1,7 +1,7 @@
 // Per-verse summaries shared by the build-time pages and the client-side reader.
 import type { Verdict, Verse, VerseReview } from './types.ts';
 
-export type RevisionParts = { text: string; notes: string[]; partial: boolean; full: string | null };
+export type RevisionParts = { text: string | null; notes: string[]; partial: boolean; full: string | null };
 export type ReviewWithParts = VerseReview & { revisionParts?: RevisionParts };
 
 const RANK: Record<Verdict, number> = { ok: 0, minor: 1, significant: 2 };

@@ -62,9 +62,11 @@ import { REPO_URL } from '../site.config.ts';
         </table>
       </div>
       <p class="fine">The 1907 printed edition is in the public domain, and a faithful transcription of a public-domain text probably attracts no new copyright in the US;
-        but the project honours the digitizers’ licenses. So <code>data/tobit.aligned.json</code> and the Tobit review JSON redistribute their embedded Greek under GPL-3.0 /
-        CC BY-SA 4.0 (one-way compatible), and <code>data/ruth.aligned.json</code> embeds OSHB morphology under CC BY 4.0. The source files are therefore <strong>not CC0</strong>,
-        even though the project’s English review text, annotations and scripts are.</p>
+        but the project honours the digitizers’ licenses. Each file has one license: a file that mixes the First1KGreek apparatus (CC BY-SA 4.0) with the
+        eliranwong Greek text (GPL-3.0), such as <code>data/tobit.aligned.json</code> and the Tobit review files, is distributed under <strong>GPL-3.0</strong> as a whole,
+        since CC BY-SA 4.0 is one-way compatible with GPLv3. <code>data/ruth.aligned.json</code> is CC BY 4.0 because of the OSHB morphology. These files are
+        therefore <strong>not CC0</strong>, even though the project’s English review text, annotations and scripts are. The planned CC0 English text will contain no
+        Greek or Hebrew. The per-file list is in <a href={`${REPO_URL}/blob/main/LICENSES.md`}><code>LICENSES.md</code></a>. This is not legal advice.</p>
     </section>
 
     <section>

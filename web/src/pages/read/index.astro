@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BookChapters from '../../components/BookChapters.astro';
-import { getBooks, summary } from '../../lib/data.ts';
+import { getBooks } from '../../lib/data.ts';
+import Stat from '../../components/Stat.astro';
 const books = getBooks();
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const pending = summary.canon.filter((c) => c.status !== 'reviewed').length;
 ---
 <Base title="Read" section="read" description="Read the reviewed books of the pilot in the World English Bible, Catholic Edition, with verse-by-verse AI review notes.">
   <div class="page">
@@ -18,7 +18,7 @@ const pending = summary.canon.filter((c) => c.status !== 'reviewed').length;
         <BookChapters book={b} />
       </section>
     ))}
-    <p class="note">The other {pending} books have not been reviewed yet. <a href={`${base}about/#roadmap`}>See the roadmap</a>.</p>
+    <p class="note">The other <Stat k="totals.books_remaining" /> books have not been reviewed yet. <a href={`${base}about/#roadmap`}>See the roadmap</a>.</p>
   </div>
 </Base>
 <style>

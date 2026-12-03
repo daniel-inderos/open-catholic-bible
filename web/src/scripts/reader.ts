@@ -77,7 +77,7 @@ export function initReader() {
         shown++;
       } else {
         el.classList.add('partial-rev');
-        vt.title = `Partial suggestion (could not be placed in the verse): ${parts.text}`;
+        vt.title = `Incomplete suggestion (could not be placed in the verse): ${parts.text ?? parts.notes.join('; ')}`;
         partial++;
       }
     });
@@ -114,11 +114,22 @@ export function initReader() {
   const verdict = (v: string) => `<span class="verdict v-${esc(v)}">${esc(VERDICT_WORD[v as keyof typeof VERDICT_WORD] ?? v)}</span>`;
   const short = (comparison: string) => esc(comparison.replace(/:.*$/, ''));
 
+  /** The normalized suggestion (scripts/check_suggestions.py): one text, its notes listed apart, and labels. */
   function revisionHtml(r: Review): string {
+    const n = r.suggestion;
     const p = r.revisionParts;
-    let h = `<p class="p-text">${inlineMd(p?.text ?? r.revision)}</p>`;
-    if (p?.notes.length) h += `<ul class="p-fn">${p.notes.map((n) => `<li>${inlineMd(n)}</li>`).join('')}</ul>`;
-    if (p?.partial) h += `<p class="p-note">${p.full ? 'A partial suggestion: it replaces only part of the verse.' : 'A partial suggestion that could not be placed automatically, so the reading text leaves this verse unchanged.'}</p>`;
+    const labels: string[] = [];
+    if (n?.incomplete) labels.push(`<span class="p-label">Incomplete suggestion</span>`);
+    if (n?.cross_recension) labels.push(`<span class="p-label">Crosses recensions: uses the long Greek text (GII)</span>`);
+    let h = labels.length ? `<p class="p-labels">${labels.join(' ')}</p>` : '';
+    const text = n ? n.text : p?.text ?? r.revision;
+    h += text ? `<p class="p-text">${inlineMd(text)}</p>` : `<p class="p-note">No replacement text, only an instruction (below).</p>`;
+    const notes = n?.notes ?? p?.notes ?? [];
+    if (notes.length) h += `<p class="p-note">Alternatives and notes the reviewer put inside the suggestion, kept apart here:</p><ul class="p-fn">${notes.map((x) => `<li>${inlineMd(x)}</li>`).join('')}</ul>`;
+    if (n?.incomplete && n.incomplete_reasons.length) {
+      h += `<p class="p-note">Not a complete verse (${esc(n.incomplete_reasons.join('; '))}). ${p?.full ? 'The reading text places it in the verse where it fits.' : 'The reading text leaves this verse unchanged.'}</p>`;
+    }
+    if (n?.adjudicator && !n.adjudicator.valid) h += `<p class="p-note">The independent adjudicator marked this suggestion invalid: ${inlineMd(n.adjudicator.reason)}</p>`;
     return h;
   }
 
@@ -159,6 +170,7 @@ export function initReader() {
   function modelHtml(id: string, r: Review): string {
     const flagged = r.final !== 'ok';
     const meta: string[] = [];
+    if (r.track && flagged) meta.push(`${esc(r.track)} track`);
     if (r.issues.length) meta.push(r.issues.map(esc).join(', '));
     if (r.confidence) meta.push(`${esc(r.confidence)} confidence`);
     if (r.verdict !== r.final) meta.push(`initially ${esc(r.verdict)}, changed after cross-check`);
@@ -194,7 +206,7 @@ export function initReader() {
     if (!r) return '';
     let h = `<section class="p-lead"><h3>Independent adjudicator: Grok 4.7 (xAI)</h3>`;
     h += `<p class="p-field"><b>Verdict</b> ${verdict(r.verdict)}`;
-    if (r.track) h += ` <span class="muted">· ${esc(r.track)}</span>`;
+    if (r.track) h += ` <span class="muted">· ${esc(r.track)} track</span>`;
     h += ` <span class="muted">· confidence ${esc(r.confidence)}</span></p>`;
     h += `<p class="p-field">${inlineMd(r.rationale)}</p>`;
     if (r.policySections.length) h += `<p class="p-field"><b>Policy</b> ${esc(r.policySections.join(', '))}</p>`;

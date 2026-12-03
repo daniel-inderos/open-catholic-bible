@@ -8,13 +8,17 @@ const { book, h } = Astro.props;
 const v = book.verses.find((x) => x.key === h.key)!;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const lead = leadRevision(v, book.reviewers);
-const suggested = lead ? (lead.review.revisionParts?.text ?? lead.review.revision) : null;
+const n = lead?.review.suggestion ?? null;
+const suggested = n ? n.text : null;
 ---
 <article class="flag">
   <h4><a href={`${base}read/${book.slug}/${v.chapter}/#v${v.verse}`}>{v.ref}</a></h4>
   <p class="consensus">{consensusLine(v, book.reviewers)}</p>
   <p class="t">{v.web.text}</p>
-  {suggested && <p class="t sug"><span class="lbl">Suggested by {reviewer(lead!.id).label} (AI draft)</span>{suggested}</p>}
+  {suggested && (
+    <p class="t sug"><span class="lbl">Suggested by {reviewer(lead!.id).label} (AI draft){n!.incomplete && ' · incomplete suggestion'}{n!.cross_recension && ' · crosses recensions'}</span>{suggested}</p>
+  )}
+  {n && n.notes.length > 0 && <ul class="notes">{n.notes.map((x) => <li>{x}</li>)}</ul>}
 </article>
 <style>
   .flag { padding: var(--s5) 0; border-top: 1px solid var(--rule); }
@@ -23,5 +27,6 @@ const suggested = lead ? (lead.review.revisionParts?.text ?? lead.review.revisio
   .consensus { font-size: var(--fs-sm); color: var(--ink-2); margin: 0 0 var(--s3); }
   .t { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; margin: 0; max-width: var(--measure); }
   .sug { margin-top: var(--s3); padding-left: var(--s3); border-left: 2px solid var(--accent); }
+  .notes { margin: var(--s2) 0 0; padding-left: calc(var(--s3) + 1.1em); font-size: var(--fs-sm); color: var(--ink-2); }
   .lbl { display: block; font: 400 var(--fs-sm) / 1.5 var(--sans); color: var(--ink-3); }
 </style>

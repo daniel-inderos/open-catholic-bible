@@ -1,35 +1,41 @@
 ---
 // One stacked bar per model: how many verses it left alone, flagged as minor, or flagged as significant.
+// Counts come from reviews/derived/stats.json. Colour is never the only signal: each bar has a text
+// equivalent, the counts are printed beside it, and the minor segment is hatched as well as shaded.
 import type { BookData, Verdict } from '../lib/types.ts';
 import { reviewer } from '../lib/data.ts';
+import { bookStats } from '../lib/stats.ts';
+import Stat from './Stat.astro';
 interface Props { book: BookData }
 const { book } = Astro.props;
 const order: Verdict[] = ['ok', 'minor', 'significant'];
 const name: Record<Verdict, string> = { ok: 'no change', minor: 'minor', significant: 'significant' };
-const rows = book.modelStats.map((m) => ({ r: reviewer(m.reviewer), c: m.final, total: order.reduce((s, v) => s + m.final[v], 0) }));
+const shape: Record<Verdict, string> = { ok: 'light, plain', minor: 'grey, hatched', significant: 'red, solid' };
+const bs = bookStats(book.slug);
+const rows = book.reviewers.map((id) => ({ id, r: reviewer(id), c: bs.models[id].final, total: order.reduce((s, v) => s + bs.models[id].final[v], 0) }));
 ---
 <figure class="vbars" aria-label={`Final verdicts per model, ${book.name}`}>
-  <div class="legend" aria-hidden="true">
-    {order.map((v) => <span class={`lg lg-${v}`}>{name[v]}</span>)}
-  </div>
-  {rows.map(({ r, c, total }) => (
+  <ul class="legend" aria-label="Legend">
+    {order.map((v) => <li class={`lg lg-${v}`}>{name[v]}<span class="sr-only"> ({shape[v]} segment)</span></li>)}
+  </ul>
+  {rows.map(({ id, r, c, total }) => (
     <div class="vrow">
       <span class="vname">{r.label}</span>
       <div class="vbar" role="img" aria-label={`${r.label}: ${c.ok} no change, ${c.minor} minor, ${c.significant} significant, of ${total} verses`}>
         {order.filter((v) => c[v] > 0).map((v) => (
-          <span class={`seg seg-${v}`} style={`flex-grow:${c[v]}`} data-tip={`${r.label}: ${c[v]} of ${total} verses ${name[v]} (${((c[v] / total) * 100).toFixed(1)}%)`} tabindex="0"></span>
+          <span class={`seg seg-${v}`} style={`flex-grow:${c[v]}`} data-tip={`${r.label}: ${c[v]} of ${total} verses ${name[v]} (${((c[v] / total) * 100).toFixed(1)}%)`} aria-hidden="true"></span>
         ))}
       </div>
-      <span class="vnums">{c.minor} minor · {c.significant} significant</span>
+      <span class="vnums"><Stat k={`books.${book.slug}.models.${id}.final.minor`} /> minor · <Stat k={`books.${book.slug}.models.${id}.final.significant`} /> significant</span>
     </div>
   ))}
 </figure>
 <style>
   .vbars { margin: 0; }
-  .legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--fs-sm); color: var(--ink-2); margin-bottom: var(--s3); }
-  .lg::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: var(--s2); }
+  .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--fs-sm); color: var(--ink-2); margin: 0 0 var(--s3); }
+  .lg::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: var(--s2); vertical-align: -1px; }
   .lg-ok::before { background: var(--v-ok); }
-  .lg-minor::before { background: var(--v-minor); }
+  .lg-minor::before { background: var(--v-minor) repeating-linear-gradient(135deg, transparent 0 2px, var(--bg) 2px 3px); }
   .lg-significant::before { background: var(--v-sig); }
   .vrow { display: grid; grid-template-columns: 9.5rem 1fr 11.5rem; align-items: center; gap: var(--s4); padding: var(--s2) 0; }
   .vname { font-size: var(--fs-sm); }
@@ -39,7 +45,7 @@ const rows = book.modelStats.map((m) => ({ r: reviewer(m.reviewer), c: m.final, 
   .seg:last-child { border-radius: 0 4px 4px 0; }
   .seg:only-child { border-radius: 4px; }
   .seg-ok { background: var(--v-ok); }
-  .seg-minor { background: var(--v-minor); }
+  .seg-minor { background: var(--v-minor) repeating-linear-gradient(135deg, transparent 0 2px, var(--bg) 2px 3px); }
   .seg-significant { background: var(--v-sig); }
   .vnums { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
   @media (max-width: 640px) {

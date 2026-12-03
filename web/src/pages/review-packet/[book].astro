@@ -1,0 +1,104 @@
+---
+// Printable reviewer packet: the verses every AI reviewer flagged, with blank decision fields.
+// The same packet is written as Markdown and CSV by scripts/make_review_packet.py (docs/review-packets/).
+import '@fontsource-variable/noto-serif-hebrew/index.css';
+import '@fontsource/gentium-book-plus/400.css';
+import Base from '../../layouts/Base.astro';
+import Stat from '../../components/Stat.astro';
+import { getBooks, reviewer } from '../../lib/data.ts';
+import { bookStats, stats } from '../../lib/stats.ts';
+import type { BookData } from '../../lib/types.ts';
+import { divineNameHtml } from '../../lib/format.ts';
+import { REPO_URL } from '../../site.config.ts';
+
+export function getStaticPaths() {
+  // Only Ruth has a packet so far (the owner's first human accuracy check).
+  return getBooks().filter((b) => b.slug === 'ruth' && stats.books[b.slug]).map((book) => ({ params: { book: book.slug }, props: { book } }));
+}
+const { book } = Astro.props as { book: BookData };
+const bs = bookStats(book.slug);
+const P = `books.${book.slug}`;
+const verses = bs.unanimous_flag_refs.map((k) => book.verses.find((v) => v.key === k)!);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title={`Reviewer packet: ${book.name}`} section="findings" description={`A printable packet for a human check of the ${book.name} verses that every AI reviewer flagged.`}>
+  <div class="page wide packet">
+    <header class="page-head">
+      <h1>Reviewer packet: {book.name}</h1>
+      <p class="lede">The <Stat k={`${P}.human.unanimous_flags`} /> verses of {book.name} that all <Stat k="totals.reviewers" /> AI reviewers flagged. For each one, please
+        decide whether the flag holds up.</p>
+      <ul class="how">
+        <li><strong>Uphold:</strong> the flag is right, and one of the suggestions (or WEB-C with a footnote) can stand.</li>
+        <li><strong>Modify:</strong> the flag is right, but the wording should be different. Write the complete verse.</li>
+        <li><strong>Reject:</strong> WEB-C is fine here.</li>
+      </ul>
+      <p class="note">Suggestions are AI drafts in the normalized form the site uses: alternatives and notes the reviewer wrote inside the
+        text are listed under it, and a suggestion that is not a complete verse is labelled <em>incomplete</em>. Decisions are recorded in
+        <a href={`${REPO_URL}/blob/main/reviews/human/${book.slug}.json`}><code>reviews/human/{book.slug}.json</code></a>. Also available as
+        <a href={`${REPO_URL}/blob/main/docs/review-packets/${book.slug}-unanimous.md`}>Markdown</a> and
+        <a href={`${REPO_URL}/blob/main/docs/review-packets/${book.slug}-unanimous.csv`}>CSV</a>. Use your browser’s Print command for paper.</p>
+      <p class="note screen-only"><a href={`${base}findings/#${book.slug}`}>Back to the findings</a></p>
+    </header>
+
+    {verses.map((v) => (
+      <section class="item" aria-labelledby={`p-${v.verse}-${v.chapter}`}>
+        <h2 id={`p-${v.verse}-${v.chapter}`}><a href={`${base}read/${book.slug}/${v.chapter}/#v${v.verse}`}>{v.ref}</a></h2>
+        <p class="lbl">{v.original.language}</p>
+        <p class={v.original.language === 'Hebrew' ? 'he' : 'gr'} lang={v.original.language === 'Hebrew' ? 'he' : 'grc'} dir={v.original.dir}>{v.original.text}</p>
+        <p class="lbl">WEB-C</p>
+        <p class="t" set:html={divineNameHtml(v.web.text)} />
+        <ol class="sugs">
+          {book.reviewers.map((id) => {
+            const r = v.reviews[id];
+            const n = r?.suggestion;
+            return (
+              <li>
+                <p class="who"><strong>{reviewer(id).label}</strong> · <span class={`verdict v-${r.final}`}>{r.final}</span> · {r.track} track{r.issues.length > 0 && <> · {r.issues.join(', ')}</>}</p>
+                {n ? (
+                  <>
+                    {n.incomplete && <p class="flagtag">Incomplete suggestion</p>}
+                    {n.text ? <p class="t">{n.text}</p> : <p class="muted small">No replacement text.</p>}
+                    {n.notes.length > 0 && <ul class="notes">{n.notes.map((x) => <li>{x}</li>)}</ul>}
+                  </>
+                ) : <p class="muted small">No suggested text.</p>}
+              </li>
+            );
+          })}
+        </ol>
+        <div class="decide" role="group" aria-label={`Decision for ${v.ref}`}>
+          <p class="boxes"><span>☐ Uphold</span> <span>☐ Reject</span> <span>☐ Modify</span></p>
+          <p class="line">Modified verse (if Modify):</p>
+          <p class="line">Comment:</p>
+          <p class="line">Reviewer and date:</p>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .how { font-size: var(--fs-sm); color: var(--ink-2); padding-left: 1.1em; margin: 0 0 var(--s4); }
+  .item { padding: var(--s6) 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+  .item h2 { font-size: 1.5rem; }
+  .item h2 a { text-decoration: none; }
+  .lbl { font-size: var(--fs-sm); color: var(--ink-3); margin: var(--s4) 0 var(--s1); }
+  .t { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; margin: 0; max-width: var(--measure); }
+  .he { font-family: 'Noto Serif Hebrew Variable', 'Noto Serif Hebrew', serif; font-size: 1.35rem; line-height: 1.9; text-align: right; margin: 0; }
+  .gr { font-family: 'Gentium Book Plus', var(--serif); font-size: 1.0625rem; margin: 0; }
+  .sugs { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; gap: var(--s4); }
+  .sugs li { padding-left: var(--s3); border-left: 2px solid var(--rule); }
+  .who { font-size: var(--fs-sm); color: var(--ink-2); margin: 0 0 var(--s1); }
+  .flagtag { font-size: var(--fs-sm); color: var(--accent); font-weight: 600; margin: 0 0 var(--s1); }
+  .notes { margin: var(--s2) 0 0; padding-left: 1.1em; font-size: var(--fs-sm); color: var(--ink-2); }
+  .decide { margin-top: var(--s5); font-size: var(--fs-sm); }
+  .boxes { display: flex; gap: var(--s6); font-size: var(--fs-md); margin: 0 0 var(--s3); }
+  .line { margin: 0 0 var(--s4); padding-bottom: var(--s5); border-bottom: 1px solid var(--ink-3); color: var(--ink-2); }
+  @media print {
+    .packet { max-width: none; padding-top: 0; }
+    .screen-only { display: none; }
+    .item { padding: var(--s4) 0; }
+    .item h2 a { color: inherit; }
+    .line { padding-bottom: var(--s6); }
+    a { text-decoration: none; }
+    :global(body) { background: #fff; color: #000; }
+  }
+</style>

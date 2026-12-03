@@ -1,0 +1,7 @@
+---
+// A number from reviews/derived/stats.json. data-stat lets scripts/check_counts.py check the built page against the file.
+import { formatStat, statValue, type StatFormat } from '../lib/stats.ts';
+interface Props { k: string; fmt?: StatFormat }
+const { k, fmt = 'int' } = Astro.props;
+---
+<span data-stat={k} data-fmt={fmt}>{formatStat(statValue(k), fmt)}</span>

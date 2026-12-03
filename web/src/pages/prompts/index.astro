@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { promptRuns, modelLabel, runPurpose, fmtDate } from '../../lib/provenance.ts';
+import { REPO_URL } from '../../site.config.ts';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Prompts and settings" section="about" description="The verbatim prompts given to each AI model that reviewed or adjudicated the pilot books, with the model, provider, effort setting and date of each run.">
+  <div class="page wide">
+    <header class="page-head">
+      <h1>Prompts and settings</h1>
+      <p class="lede">The exact instructions each model received, so that anyone can see what it was asked to do and repeat the run.</p>
+      <p class="note">Exported verbatim from the T3 Code threads in which the runs took place, with the settings recorded in each thread’s
+        metadata. Source: <a href={`${REPO_URL}/tree/main/reviews/prompts`}><code>reviews/prompts/</code></a>. See the
+        <a href={`${base}method/#prompts`}>method</a> for how the runs fit together.</p>
+    </header>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Run</th><th>Model</th><th>Provider</th><th>Effort / reasoning setting</th><th>Thread created</th></tr></thead>
+        <tbody>
+          {promptRuns.map((p) => (
+            <tr>
+              <td><a href={`${base}prompts/${p.slug}/`}>{runPurpose(p)}</a></td>
+              <td>{modelLabel(p.model)}</td>
+              <td><code>{p.provider}</code></td>
+              <td>{p.effort}</td>
+              <td>{fmtDate(p.created_at_utc)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note fine">Claude Opus 5.5’s effort setting was not recorded in the thread metadata for either of its runs, so it is unknown
+      (the provider default, unless it was set by hand). The other settings are as recorded. All runs used T3 Code’s full-access runtime mode.</p>
+  </div>
+</Base>
+<style>
+  .fine { margin-top: var(--s5); max-width: var(--measure); }
+</style>

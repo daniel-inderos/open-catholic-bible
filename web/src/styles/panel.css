@@ -37,3 +37,6 @@
 .panel .gr { font-family: 'Gentium Book Plus', var(--serif); font-size: 1.0625rem; line-height: 1.65; margin: var(--s2) 0; }
 .panel .p-app .gr { font-size: var(--fs-md); }
 .panel .he-inline { font-family: 'Noto Serif Hebrew Variable', 'Noto Serif Hebrew', serif; font-size: 1.15em; }
+.panel .p-labels { margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
+.panel .p-label { font-size: var(--fs-sm); color: var(--accent); font-weight: 600; }
+.panel .p-label + .p-label::before { content: '· '; color: var(--ink-3); font-weight: 400; }

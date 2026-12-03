@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import VerdictBars from '../../components/VerdictBars.astro';
 import FlagItem from '../../components/FlagItem.astro';
-import { getBooks, reviewer, summary } from '../../lib/data.ts';
-import { fix, inlineMd, pct, kappaWord } from '../../lib/format.ts';
+import Stat from '../../components/Stat.astro';
+import { getBooks, reviewer } from '../../lib/data.ts';
+import { bookStats } from '../../lib/stats.ts';
+import { inlineMd, kappaWord } from '../../lib/format.ts';
 import { REPO_URL } from '../../site.config.ts';
 
 const books = getBooks();
@@ -16,62 +18,133 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
 /** How many flagged verses to show in full per book; the rest are linked by reference. */
 const SHOWN = 3;
 ---
-<Base title="Findings" section="findings" description="What the blind AI reviews found in each pilot book: how many verses were flagged, how far the models agree, and the flags worth reading first.">
+<Base title="Findings" section="findings" description="What the blind AI reviews found in each pilot book: how many verses were flagged, on the accuracy and policy tracks, how far the models agree, and the flags worth reading first.">
   <div class="page wide">
     <header class="page-head">
       <h1>Findings</h1>
       <p class="lede">What the models found in each reviewed book. A flag means a model thinks the English departs from the original here;
         it does not mean the verse has been changed. All of it awaits human review.</p>
+      <p class="note">Every number on this page comes from one generated file,
+        <a href={`${REPO_URL}/blob/main/reviews/derived/stats.json`}><code>reviews/derived/stats.json</code></a>. A model’s flags are the
+        verses it still flagged after its cross-check; flags it withdrew are counted separately. Terms are explained in the
+        <a href={`${base}glossary/`}>glossary</a>.</p>
     </header>
 
     {books.map((b) => {
-      const s = summary.books.find((x) => x.slug === b.slug)!;
+      const bs = bookStats(b.slug);
+      const P = `books.${b.slug}`;
       const ids = b.reviewers;
       const n = ids.length;
       const top = b.highlights.slice(0, SHOWN);
       const rest = b.highlights.slice(SHOWN);
       const multi = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size > 1);
       const single = b.globalClusters.length - multi.length;
-      const adjs = b.adjudications.filter((a) => a.complete);
+      const judgments = bs.reviewer_judgments.filter((a) => a.complete);
       const ind = b.independentAdjudication;
+      const ist = bs.independent;
       const ruled = b.verses.filter((v) => v.independent);
-      const sigSets = adjs.map((a) => new Set(a.significant));
-      const sigDiff = adjs.length > 1 ? [...new Set(adjs.flatMap((a) => a.significant))].filter((k) => !sigSets.every((set) => set.has(k))) : [];
-      const xrefKeys = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.crossCheck)))];
-      const issueTypes = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.issueTypes)))];
-      const issueTotal = (t: string) => b.modelStats.reduce((sum, m) => sum + (m.issueTypes[t] ?? 0), 0);
+      const sigSets = judgments.map((a) => new Set(a.significant));
+      const sigDiff = judgments.length > 1 ? [...new Set(judgments.flatMap((a) => a.significant))].filter((k) => !sigSets.every((set) => set.has(k))) : [];
+      const xrefKeys = [...new Set(ids.flatMap((id) => Object.keys(bs.models[id].cross_check)))];
+      const issueTypes = [...new Set(ids.flatMap((id) => Object.keys(bs.models[id].issue_types)))];
+      const issueTotal = (t: string) => ids.reduce((sum, id) => sum + (bs.models[id].issue_types[t] ?? 0), 0);
       issueTypes.sort((x, y) => issueTotal(y) - issueTotal(x));
-      const downgraded = b.modelStats.filter((m) => m.downgraded.length);
+      const changed = ids.filter((id) => bs.models[id].changed_after_cross_check.length);
       const refs = (keys: string[]) => keys.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a></>);
+      const all = bs.agreement.all;
+      const acc = bs.agreement.accuracy;
+      const h = bs.human;
       return (
         <section class="book" id={b.slug} aria-labelledby={`${b.slug}-h`}>
           <h2 id={`${b.slug}-h`}>{b.name}</h2>
           <dl class="numbers">
-            <div><dt>verses reviewed</dt><dd>{b.verseCount}</dd></div>
-            <div><dt>flagged by at least one model</dt><dd>{b.union.flaggedAny}</dd></div>
-            {n > 1 && <div><dt>flagged by all {n} models</dt><dd>{b.union.flaggedAll}</dd></div>}
-            <div><dt>significant for at least one</dt><dd>{b.union.significantAny}</dd></div>
+            <div><dt>verses reviewed</dt><dd><Stat k={`${P}.verse_count`} /></dd></div>
+            <div><dt>flagged by at least one model</dt><dd><Stat k={`${P}.union.flagged_any`} /></dd></div>
+            {n > 1 && <div><dt>flagged by all {n} models</dt><dd><Stat k={`${P}.union.flagged_all`} /></dd></div>}
+            <div><dt>significant for at least one</dt><dd><Stat k={`${P}.union.significant_any`} /></dd></div>
           </dl>
 
           <VerdictBars book={b} />
           {n > 1 && (
             <p class="agree">
-              {n === 2 ? 'The two models' : 'On average, any two models'} gave the same verdict on {pct(s.meanPairExact)} of verses{s.fleissKappa != null
-                ? <> (Fleiss’ κ {fix(s.fleissKappa)}, {kappaWord(s.fleissKappa)} agreement beyond chance)</>
-                : s.meanPairKappa != null && <> (Cohen’s κ {fix(s.meanPairKappa)}, {kappaWord(s.meanPairKappa)} agreement beyond chance)</>}.
+              On average, any two models gave the same verdict on <Stat k={`${P}.agreement.all.mean_pair_exact`} fmt="pct" /> of verses{all.fleiss3 != null
+                ? <> (Fleiss’ κ <Stat k={`${P}.agreement.all.fleiss3`} fmt="k" />, {kappaWord(all.fleiss3)} agreement beyond chance)</>
+                : <> (Cohen’s κ <Stat k={`${P}.agreement.all.mean_pair_kappa3`} fmt="k" />)</>}.
+              Counting accuracy flags only, Fleiss’ κ is <Stat k={`${P}.agreement.accuracy.fleiss3`} fmt="k" /> ({kappaWord(acc.fleiss3)}).
+              Agreement is not accuracy: models can agree on the same mistake.
             </p>
           )}
+          <p class="agree human">
+            <strong>Human check:</strong> {h.reviewed === 0
+              ? <>fraction of the <Stat k={`${P}.human.unanimous_flags`} /> unanimous flags upheld by a person: <em>not yet reviewed</em>.</>
+              : <>fraction of the <Stat k={`${P}.human.unanimous_flags`} /> unanimous flags upheld by a person: <Stat k={`${P}.human.upheld`} /> of <Stat k={`${P}.human.reviewed`} /> reviewed (<Stat k={`${P}.human.fraction_upheld`} fmt="pct" />).</>}
+            {b.slug === 'ruth' && <> <a href={`${base}review-packet/ruth/`}>Reviewer packet</a></>}
+          </p>
 
-          {ind && (
+          <div class="flags">
+            <h3>Two tracks: accuracy and policy</h3>
+            <p class="agree">An <em>accuracy</em> flag says the English does not say what the {b.language} says. A <em>policy</em> flag says the
+              English is faithful but does not follow the <a href={`${base}policy/#11-how-reviews-use-this-policy`}>translation policy</a> on style or wording,
+              such as “Behold” for <em>hinneh</em>. These reviews predate the policy, so each flag was assigned a track afterwards from its
+              issue types (policy §11.2; a flag with both kinds counts as accuracy). The review files were not changed.</p>
+            <dl class="numbers">
+              <div><dt>verses with an accuracy flag</dt><dd><Stat k={`${P}.tracks.accuracy.flagged_any`} /></dd></div>
+              {n > 1 && <div><dt>accuracy flag from all {n} models</dt><dd><Stat k={`${P}.tracks.accuracy.flagged_all`} /></dd></div>}
+              <div><dt>verses with policy flags only</dt><dd><Stat k={`${P}.tracks.policy_only_verses`} /></dd></div>
+            </dl>
+            <div class="table-wrap">
+              <table class="data">
+                <caption>Flags per model, by track</caption>
+                <thead><tr><th>Model</th><th class="num">Initial flags</th><th class="num">Withdrawn after cross-check</th><th class="num">Flags</th><th class="num">Accuracy</th><th class="num">Policy</th></tr></thead>
+                <tbody>{ids.map((id) => (
+                  <tr><td>{reviewer(id).label}</td>
+                    <td class="num"><Stat k={`${P}.models.${id}.flagged_initial`} /></td>
+                    <td class="num"><Stat k={`${P}.models.${id}.withdrawn.length`} /></td>
+                    <td class="num"><Stat k={`${P}.models.${id}.flagged_final`} /></td>
+                    <td class="num"><Stat k={`${P}.models.${id}.tracks.accuracy`} /></td>
+                    <td class="num"><Stat k={`${P}.models.${id}.tracks.policy`} /></td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+            {n > 1 && (
+              <div class="table-wrap">
+                <table class="data">
+                  <caption>Agreement beyond chance (κ): all flags, and accuracy flags only (policy-only flags counted as no change)</caption>
+                  <thead>
+                    <tr><th rowspan="2">Pair</th><th class="num" colspan="2">All flags</th><th class="num" colspan="2">Accuracy flags only</th></tr>
+                    <tr><th class="num">3 verdicts</th><th class="num">flagged or not</th><th class="num">3 verdicts</th><th class="num">flagged or not</th></tr>
+                  </thead>
+                  <tbody>
+                    {all.pairs.map((p, i) => (
+                      <tr><td>{reviewer(p.a).label} and {reviewer(p.b).label} <span class="muted">(Cohen)</span></td>
+                        <td class="num"><Stat k={`${P}.agreement.all.pairs.${i}.kappa3`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.all.pairs.${i}.kappa_binary`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.accuracy.pairs.${i}.kappa3`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.accuracy.pairs.${i}.kappa_binary`} fmt="k" /></td></tr>
+                    ))}
+                    {all.fleiss3 != null && (
+                      <tr><th scope="row">All {n} models (Fleiss)</th>
+                        <td class="num"><Stat k={`${P}.agreement.all.fleiss3`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.all.fleiss_binary`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.accuracy.fleiss3`} fmt="k" /></td>
+                        <td class="num"><Stat k={`${P}.agreement.accuracy.fleiss_binary`} fmt="k" /></td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          {ind && ist && (
             <div class="flags">
-              <h3>Independent adjudicator: Grok 4.7 (xAI)</h3>
-              <p class="agree">Advisory rulings on the {ind.judged} verses where the three final verdicts disagree. A human decides every change. Grok is a different model family from the three reviewers. Shared public training data means the independence is partial, and agreement is not accuracy.</p>
+              <h3>Independent adjudicator: {ist.by}</h3>
+              <p class="agree">Advisory rulings on the <Stat k={`${P}.independent.judged`} /> verses where the three final verdicts disagree. A human decides every change. Grok is a different model family from the three reviewers. Shared public training data means the independence is partial, and agreement is not accuracy.</p>
               <dl class="numbers">
-                <div><dt>no change</dt><dd>{ind.counts.ok}</dd></div>
-                <div><dt>minor</dt><dd>{ind.counts.minor}</dd></div>
-                <div><dt>significant</dt><dd>{ind.counts.significant}</dd></div>
-                <div><dt>accuracy</dt><dd>{ind.tracks.accuracy}</dd></div>
-                <div><dt>policy</dt><dd>{ind.tracks.policy}</dd></div>
+                <div><dt>no change</dt><dd><Stat k={`${P}.independent.by_verdict.ok`} /></dd></div>
+                <div><dt>minor</dt><dd><Stat k={`${P}.independent.by_verdict.minor`} /></dd></div>
+                <div><dt>significant</dt><dd><Stat k={`${P}.independent.by_verdict.significant`} /></dd></div>
+                <div><dt>accuracy track</dt><dd><Stat k={`${P}.independent.by_track.accuracy`} /></dd></div>
+                <div><dt>policy track</dt><dd><Stat k={`${P}.independent.by_track.policy`} /></dd></div>
               </dl>
               {ind.ties.length > 0 && (
                 <ul class="facts">
@@ -81,10 +154,10 @@ const SHOWN = 3;
               <ul class="facts">
                 {ruled.map((v) => {
                   const r = v.independent!;
-                  return <li><a href={vlink(b.slug, v.key)}>{v.key}</a> — <span class={`verdict v-${r.verdict}`}>{r.verdict}</span>{r.track && <> · {r.track}</>}{r.needsHumanDecision && <> · needs a human decision</>}. {r.oneLine}</li>;
+                  return <li><a href={vlink(b.slug, v.key)}>{v.key}</a> — <span class={`verdict v-${r.verdict}`}>{r.verdict}</span>{r.track && <> · {r.track} track</>}{r.needsHumanDecision && <> · needs a human decision</>}. {r.oneLine}</li>;
                 })}
               </ul>
-              <p class="agree">{ind.invalidSuggestionCount} reviewer suggestions were marked invalid (a cross-recension reading, an inline alternative, a truncated verse, or a wrong rendering). {ind.needsHumanDecision.length} rulings need a human decision{ind.needsHumanDecision.length > 0 && <> ({refs(ind.needsHumanDecision)})</>}.</p>
+              <p class="agree"><Stat k={`${P}.independent.invalid_suggestions`} /> reviewer suggestions were marked invalid (a cross-recension reading, an inline alternative, a truncated verse, or a wrong rendering). <Stat k={`${P}.independent.needs_human_decision.length`} /> rulings need a human decision{ist.needs_human_decision.length > 0 && <> ({refs(ist.needs_human_decision)})</>}.</p>
             </div>
           )}
 
@@ -99,13 +172,15 @@ const SHOWN = 3;
           <details class="more">
             <summary>More detail for {b.name}</summary>
             <div class="detail">
-              {b.pairs.length > 0 && (
+              {all.pairs.length > 0 && (
                 <div class="table-wrap">
                   <table class="data">
-                    <caption>Agreement between models</caption>
-                    <thead><tr><th>Pair</th><th class="num">Same verdict</th><th class="num">κ, three verdicts</th><th class="num">κ, flagged or not</th></tr></thead>
-                    <tbody>{b.pairs.map((p) => (
-                      <tr><td>{reviewer(p.a).label} and {reviewer(p.b).label}</td><td class="num">{p.exact}/{p.n} ({pct(p.exactRate)})</td><td class="num">{fix(p.kappa3)}</td><td class="num">{fix(p.kappaBinary)}</td></tr>
+                    <caption>Same verdict, per pair of models (all flags)</caption>
+                    <thead><tr><th>Pair</th><th class="num">Same verdict</th><th class="num">Same flagged or not</th></tr></thead>
+                    <tbody>{all.pairs.map((p, i) => (
+                      <tr><td>{reviewer(p.a).label} and {reviewer(p.b).label}</td>
+                        <td class="num"><Stat k={`${P}.agreement.all.pairs.${i}.exact`} />/<Stat k={`${P}.agreement.all.pairs.${i}.n`} /> (<Stat k={`${P}.agreement.all.pairs.${i}.exact_rate`} fmt="pct" />)</td>
+                        <td class="num"><Stat k={`${P}.agreement.all.pairs.${i}.binary`} />/<Stat k={`${P}.agreement.all.pairs.${i}.n`} /> (<Stat k={`${P}.agreement.all.pairs.${i}.binary_rate`} fmt="pct" />)</td></tr>
                     ))}</tbody>
                   </table>
                 </div>
@@ -114,10 +189,10 @@ const SHOWN = 3;
               {issueTypes.length > 0 && (
                 <div class="table-wrap">
                   <table class="data">
-                    <caption>Kinds of problem, by number of flagged verses</caption>
-                    <thead><tr><th>Issue</th>{b.modelStats.map((m) => <th class="num">{reviewer(m.reviewer).label}</th>)}</tr></thead>
+                    <caption>Kinds of problem, by number of flags (a flag can have several)</caption>
+                    <thead><tr><th>Issue</th>{ids.map((id) => <th class="num">{reviewer(id).label}</th>)}</tr></thead>
                     <tbody>{issueTypes.map((t) => (
-                      <tr><td>{t}</td>{b.modelStats.map((m) => <td class="num">{m.issueTypes[t] ?? 0}</td>)}</tr>
+                      <tr><td>{t}</td>{ids.map((id) => <td class="num">{bs.models[id].issue_types[t] != null ? <Stat k={`${P}.models.${id}.issue_types.${t}`} /> : 0}</td>)}</tr>
                     ))}</tbody>
                   </table>
                 </div>
@@ -126,27 +201,30 @@ const SHOWN = 3;
               {xrefKeys.length > 0 && (
                 <div class="table-wrap">
                   <table class="data">
-                    <caption>Cross-check of each flag against {b.language === 'Greek' ? 'NETS' : 'the NET Bible notes'}</caption>
-                    <thead><tr><th>Model</th>{xrefKeys.map((k) => <th class="num">{XREF[k] ?? k}</th>)}</tr></thead>
-                    <tbody>{b.modelStats.map((m) => (
-                      <tr><td>{reviewer(m.reviewer).label}</td>{xrefKeys.map((k) => <td class="num">{m.crossCheck[k] ?? 0}</td>)}</tr>
+                    <caption>Cross-check of each initial flag against {b.language === 'Greek' ? 'NETS' : 'the NET Bible notes'} (including flags later withdrawn)</caption>
+                    <thead><tr><th>Model</th>{xrefKeys.map((k) => <th class="num">{XREF[k] ?? k}</th>)}<th class="num">Initial flags</th></tr></thead>
+                    <tbody>{ids.map((id) => (
+                      <tr><td>{reviewer(id).label}</td>{xrefKeys.map((k) => <td class="num">{bs.models[id].cross_check[k] != null ? <Stat k={`${P}.models.${id}.cross_check.${k}`} /> : 0}</td>)}<td class="num"><Stat k={`${P}.models.${id}.cross_checked`} /></td></tr>
                     ))}</tbody>
                   </table>
                 </div>
               )}
 
               <ul class="facts">
-                {downgraded.length > 0 && (
-                  <li>Downgraded after cross-check, but kept on record: {downgraded.map((m, i) => <>{i > 0 && '; '}{reviewer(m.reviewer).label} {refs(m.downgraded)}</>)}.</li>
+                {changed.length > 0 && (
+                  <li>Changed after the cross-check, kept on record: {changed.map((id, i) => <>{i > 0 && '; '}{reviewer(id).label} {refs(bs.models[id].changed_after_cross_check)}</>)}.</li>
                 )}
                 {b.recensionMixing.length > 0 && (
                   <li>Wording taken from the long Greek text (GII) or another source without a note, where WEB-C otherwise follows GI: {refs(b.recensionMixing.map((x) => x.key))}.</li>
                 )}
-                {adjs.map((a) => (
-                  <li>Reviewer-model judgment (not independent) by {a.by} ({a.comparison.replace(/:.*$/, '')}): {a.counts.minor + a.counts.significant} verses need a change, {a.counts.significant} of them significant{a.significant.length > 0 && <> ({refs(a.significant)})</>}.</li>
+                <li>Suggested texts: <Stat k={`${P}.suggestions.legacy_violations`} /> of <Stat k={`${P}.suggestions.suggestions`} /> break the one-complete-text rule of the policy (§11.4), because the reviews predate it.
+                  The site shows them normalized: alternatives and notes are listed separately, and <Stat k={`${P}.suggestions.incomplete`} /> are labelled as incomplete.
+                  {bs.suggestions.cross_recension > 0 && <> <Stat k={`${P}.suggestions.cross_recension`} /> cross into the long Greek text (GII), which §11.5 forbids.</>}</li>
+                {judgments.map((a) => (
+                  <li>Reviewer-model judgment (not independent) by {a.by} ({a.comparison.replace('three-way', '3-way').replace(/-/g, ' ')}): <Stat k={`${P}.reviewer_judgments.${bs.reviewer_judgments.indexOf(a)}.needs_change`} /> verses need a change, <Stat k={`${P}.reviewer_judgments.${bs.reviewer_judgments.indexOf(a)}.counts.significant`} /> of them significant{a.significant.length > 0 && <> ({refs(a.significant)})</>}.</li>
                 ))}
                 {sigDiff.length > 0 && (
-                  <li><strong>The reviewer-model judgments disagree</strong> on which verses are significant: {sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> ({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')} only)</>)}. Settling these is the job of human review.</li>
+                  <li><strong>The reviewer-model judgments disagree</strong> on which verses are significant: {sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> ({judgments.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')} only)</>)}. Settling these is the job of human review.</li>
                 )}
               </ul>
 
@@ -160,13 +238,16 @@ const SHOWN = 3;
                 </>
               )}
 
-              {b.comparisons.map((comp) => (
+              {b.comparisons.length > 0 && (
                 <>
-                  <h4>{comp.name.replace(/^\d+-way: /, '')} — reviewer-model judgment (not independent){comp.adjudicator ? `, by ${comp.adjudicator}` : ''}</h4>
-                  {comp.takeaways.length > 0 && <ul class="facts">{comp.takeaways.map((t) => <li set:html={inlineMd(t)} />)}</ul>}
-                  <p class="small"><a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full comparison report</a></p>
+                  <h4>Written comparisons (reviewer-model judgments, not independent)</h4>
+                  <p class="small">Written by a model that was also a reviewer. Their prose quotes counts at different stages (some before the
+                    cross-check), so it is linked rather than repeated here; where it differs from this page, this page is right.</p>
+                  <ul class="facts">
+                    {b.comparisons.map((comp) => <li><a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>{comp.name.replace(/^\d+-way: /, '')}</a>{comp.adjudicator ? `, by ${comp.adjudicator}` : ''}</li>)}
+                  </ul>
                 </>
-              ))}
+              )}
             </div>
           </details>
         </section>
@@ -187,6 +268,7 @@ const SHOWN = 3;
   .agree { font-size: var(--fs-sm); color: var(--ink-2); margin: var(--s4) 0 0; max-width: var(--measure); }
   .flags { margin-top: var(--s7); }
   .flags h3 { margin-bottom: var(--s4); }
+  .flags .table-wrap { margin-top: var(--s5); }
   .also { font-size: var(--fs-sm); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: var(--s4); margin: 0; }
   details.more { margin-top: var(--s5); }
   .detail { display: grid; gap: var(--s6); }

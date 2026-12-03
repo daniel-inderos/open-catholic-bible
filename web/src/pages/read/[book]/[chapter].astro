@@ -44,8 +44,9 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
           {book.chapters.map((c) => <a href={`${base}read/${book.slug}/${c.n}/`} aria-current={c.n === chapter ? 'page' : undefined}>{c.n}</a>)}
           <a class="all" href={`${base}read/`}>All books</a>
         </nav>
-        <p class="hint">Select any verse to see its review. A mark means a model flagged the verse:
-          <span class="mk minor" aria-hidden="true"></span>&nbsp;minor, <span class="mk significant" aria-hidden="true"></span>&nbsp;significant.</p>
+        <p class="hint">Select any verse to see its review. A mark after the verse number means a model flagged the verse:
+          <span class="mk minor" aria-hidden="true"></span>&nbsp;an open ring for minor, <span class="mk significant" aria-hidden="true"></span>&nbsp;a filled red dot for significant.
+          Each verse number also states its status to screen readers.</p>
       </header>
 
       <div class="text" lang="en">

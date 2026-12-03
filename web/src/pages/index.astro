@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { summary, getBooks } from '../lib/data.ts';
+import { getBooks } from '../lib/data.ts';
+import { stats } from '../lib/stats.ts';
+import Stat from '../components/Stat.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const t = summary.totals;
+const t = stats.totals;
 const books = getBooks();
 const first = books[0];
 const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
@@ -13,12 +15,12 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
     <h1>An open Catholic Bible, checked verse by verse.</h1>
     <p class="lede">
       This is an experiment toward a modern-English, 73-book Catholic Bible in the public domain. It starts from the World English
-      Bible, Catholic Edition, and has several AI models independently check every verse against the Hebrew and Greek. Everything
+      Bible, Catholic Edition, and has several AI models check every verse, each without seeing the others’ work, against the Hebrew and Greek. Everything
       they find is published, so that people can make the final calls.
     </p>
     {first && <p class="cta"><a class="btn" href={`${base}read/${first.slug}/1/`}>Start reading</a></p>}
     <p class="status">
-      A pilot: {t.booksReviewed} of {t.canonBooks} books reviewed so far ({list(books.map((b) => b.name))}). It is not approved by the
+      A pilot: <Stat k="totals.books_reviewed" /> of <Stat k="totals.canon_books" /> books reviewed so far ({list(books.map((b) => b.name))}). It is not approved by the
       Church, and every suggested change is an AI draft awaiting human review.
     </p>
 
@@ -26,7 +28,7 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
       <h2 id="how">How it works</h2>
       <ol class="steps">
         <li><strong>Start from a free text.</strong> The World English Bible, Catholic Edition is already in the public domain.</li>
-        <li><strong>Review it blind.</strong> {t.reviewers === 1 ? 'An AI model compares' : `${t.reviewers} AI models each compare`} every verse with the original language{t.reviewers === 1 ? '' : ', without seeing one another’s work'}.</li>
+        <li><strong>Review it blind.</strong> {t.reviewers === 1 ? 'An AI model compares' : <><Stat k="totals.reviewers" /> AI models each compare</>} every verse with the original language{t.reviewers === 1 ? '' : ', without seeing one another’s work'}.</li>
         <li><strong>Let people decide.</strong> Every flag, reason and disagreement is recorded. Nothing is adopted until human reviewers say so.</li>
       </ol>
       <p class="onward">

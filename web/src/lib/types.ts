@@ -39,6 +39,28 @@ export interface VerseReview {
   globals: string[];
   crossCheck: CrossCheck | null;
   recension: Recension | null;
+  /** Flag track retro-classified from the issue types (scripts/tracks.py, policy §11.2); null when not flagged. */
+  track: 'accuracy' | 'policy' | null;
+  /** The suggestion as the site shows it (scripts/check_suggestions.py); null when there is none. */
+  suggestion: NormalizedSuggestion | null;
+}
+
+/** A reviewer suggestion normalized under policy §11.4 (reviews/derived/suggestions.json). */
+export interface NormalizedSuggestion {
+  /** The original, as the reviewer wrote it. */
+  original: string;
+  /** One replacement text with alternatives and notes moved out; null when the suggestion was only an instruction. */
+  text: string | null;
+  /** Alternatives and bracketed notes taken out of the text. */
+  notes: string[];
+  /** Not a complete verse (ellipsis, a fragment, or an instruction). */
+  incomplete: boolean;
+  incomplete_reasons: string[];
+  /** The policy rules the original breaks. */
+  violations: string[];
+  /** Tobit: the independent adjudication found that it crosses recensions (§4.3.2, §11.5). */
+  cross_recension: boolean;
+  adjudicator: { valid: boolean; adoptable: boolean; reason: string } | null;
 }
 
 export interface ComparisonNote {
@@ -160,36 +182,6 @@ export interface GlobalIssueCluster {
   verses: string[];
 }
 
-export interface ModelStats {
-  reviewer: string;
-  initial: Record<Verdict, number>;
-  final: Record<Verdict, number>;
-  flaggedFinal: number;
-  downgraded: string[];
-  issueTypes: Record<string, number>;
-  crossCheck: Record<string, number>;
-  recensionFollows: Record<string, number> | null;
-  globalIssueCount: number;
-  withRevision: number;
-}
-
-export interface PairStats {
-  a: string;
-  b: string;
-  n: number;
-  exact: number;
-  exactRate: number;
-  kappa3: number;
-  binary: number;
-  binaryRate: number;
-  kappaBinary: number;
-  jaccard: number;
-  bothFlagged: number;
-  onlyA: number;
-  onlyB: number;
-  confusion: Record<Verdict, Record<Verdict, number>>;
-}
-
 export interface Spotlight {
   title: string;
   analysis: string;
@@ -210,19 +202,6 @@ export interface ComparisonInfo {
   winnerTally: Record<string, number> | null;
   /** Named lists of verses found at the top level of the file (e.g. unanimous, two_vs_one). */
   verseGroups: { name: string; keys: string[] }[];
-}
-
-export interface Adjudication {
-  /** Short adjudicator label, e.g. "Claude Opus 5.5". */
-  by: string;
-  comparison: string;
-  file: string;
-  counts: Record<Verdict, number>;
-  significant: string[];
-  /** true when the adjudication resolves every verse of the book */
-  complete: boolean;
-  /** number of disputed verses that received a written judgment */
-  judged: number;
 }
 
 export interface ReviewProvenance {
@@ -248,6 +227,7 @@ export interface BookData {
   language: 'Hebrew' | 'Greek';
   deuterocanonical: boolean;
   verseCount: number;
+  /** Per-chapter counts, copied from stats.json. */
   chapters: { n: number; verses: number; flagged: number }[];
   sources: Record<string, string>;
   greekFormFollowed: { form: string; evidence: string } | null;
@@ -257,14 +237,8 @@ export interface BookData {
   verses: Verse[];
   globalIssues: GlobalIssue[];
   globalClusters: GlobalIssueCluster[];
-  modelStats: ModelStats[];
-  pairs: PairStats[];
-  fleissKappa: number | null;
-  union: { flaggedAny: number; flaggedAll: number; flaggedMajority: number; significantAny: number; significantAll: number; allOk: number };
   comparisons: ComparisonInfo[];
-  /** Reviewer-model judgments. Not independent. */
-  adjudications: Adjudication[];
-  /** Independent adjudication, primary over `adjudications`. Null when this book has none. */
+  /** Independent adjudication. Null when this book has none. Its counts are in stats.json. */
   independentAdjudication: IndependentAdjudication | null;
   highlights: Highlight[];
   recensionMixing: { key: string; by: string[] }[];
@@ -291,31 +265,8 @@ export interface SiteSummary {
     code: string;
     language: string;
     deuterocanonical: boolean;
-    verseCount: number;
-    chapterCount: number;
     reviewers: string[];
-    flaggedAny: number;
-    flaggedAll: number;
-    significantAny: number;
-    flaggedMajority: number;
-    /** headline adjudication (the complete one covering the most reviewers) */
-    adjudication: Adjudication | null;
-    meanPairKappa: number | null;
-    meanPairExact: number | null;
-    fleissKappa: number | null;
   }[];
-  totals: {
-    canonBooks: number;
-    booksReviewed: number;
-    versesReviewed: number;
-    verseReviews: number;
-    reviewers: number;
-    flaggedAny: number;
-    flaggedAll: number;
-    significantAny: number;
-    crossChecked: number;
-    crossCheckSupported: number;
-  };
   canon: CanonBook[];
   warnings: string[];
 }

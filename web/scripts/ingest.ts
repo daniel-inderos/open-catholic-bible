@@ -12,14 +12,13 @@
  *
  * Run: npm run ingest   (also runs automatically before dev and build)
  */
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANON, USFM_ALIASES, slugifyBook } from '../src/lib/canon.ts';
 import type {
-  Adjudication, BookData, CanonBook, ComparisonInfo, ComparisonNote, GlobalIssue, GlobalIssueCluster, Highlight,
-  IndependentAdjudication, IndependentRuling, ModelStats, OriginalText, PairStats, Reviewer, ReviewProvenance,
+  BookData, CanonBook, ComparisonInfo, ComparisonNote, GlobalIssue, GlobalIssueCluster, Highlight,
+  IndependentAdjudication, IndependentRuling, NormalizedSuggestion, OriginalText, Reviewer, ReviewProvenance,
   SiteSummary, SuggestionJudgment, Verdict, Verse, VerseReview,
 } from '../src/lib/types.ts';
 import { VERDICTS } from '../src/lib/types.ts';
@@ -30,6 +29,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const REVIEWS_DIR = path.join(ROOT, 'reviews');
 const COMPARISON_DIR = path.join(REVIEWS_DIR, 'comparison');
 const ADJUDICATION_DIR = path.join(REVIEWS_DIR, 'adjudication');
+const DERIVED_DIR = path.join(REVIEWS_DIR, 'derived');
 const OUT_DIR = path.join(HERE, '..', 'src', 'generated');
 
 const warnings: string[] = [];
@@ -67,22 +67,18 @@ const isVerdict = (v: unknown): v is Verdict => typeof v === 'string' && (VERDIC
 const asArray = <T>(v: T | T[] | null | undefined): T[] => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v : null);
 const vkey = (c: number, v: number) => `${c}:${v}`;
-const round = (x: number, d = 4) => Math.round(x * 10 ** d) / 10 ** d;
 
-function gitAddedIn(file: string): ReviewProvenance['addedIn'] {
-  try {
-    const run = (extra: string[]) => execFileSync('git', ['log', ...extra, '--diff-filter=A', '--format=%H|%h|%aI|%s', '--', rel(file)], {
-      cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    // Plain lookup first; --follow only as a fallback for renamed files (it can mistake similar files for copies).
-    const out = run([]) || run(['--follow']);
-    if (!out) return null;
-    const last = out.split('\n').pop()!;
-    const [hash, short, date, ...subject] = last.split('|');
-    return { hash, short, date, subject: subject.join('|') };
-  } catch {
-    return null;
-  }
+/**
+ * When a file was first committed, from the committed manifest (reviews/manifest.json, written by
+ * scripts/build_manifest.py), so it works on shallow clones without git history (Vercel).
+ */
+function manifestAddedIn(file: string): ReviewProvenance['addedIn'] {
+  const p = path.join(REVIEWS_DIR, 'manifest.json');
+  if (!fs.existsSync(p)) return null;
+  const m = readJson(p);
+  const f = (m.files ?? []).find((x: any) => x.path === rel(file));
+  if (!f?.first_commit) return null;
+  return { hash: f.first_commit.hash, short: f.first_commit.hash.slice(0, 7), date: f.first_commit.date, subject: f.first_commit.subject ?? '' };
 }
 
 function firstSentenceMatching(text: string | null, re: RegExp): string | null {
@@ -199,6 +195,8 @@ function normalizeReview(raw: any): VerseReview | null {
     globals: asArray(raw.global_issues ?? raw.global).filter((x: unknown) => typeof x === 'string'),
     crossCheck: raw.cross_check && typeof raw.cross_check === 'object' ? raw.cross_check : null,
     recension: raw.recension && typeof raw.recension === 'object' ? raw.recension : null,
+    track: null,
+    suggestion: null,
   };
 }
 
@@ -216,67 +214,22 @@ function reviewVerseMap(r: ReviewFile): Map<string, VerseReview> {
   return map;
 }
 
-// ---------------------------------------------------------------- statistics
+// ---------------------------------------------------------------- derived data (scripts/*.py)
 
-function kappa(pairs: [string, string][], labels: string[]): number {
-  const n = pairs.length;
-  if (!n) return 0;
-  const po = pairs.filter(([a, b]) => a === b).length / n;
-  const pe = labels.reduce((s, l) => s + (pairs.filter(([a]) => a === l).length / n) * (pairs.filter(([, b]) => b === l).length / n), 0);
-  return pe >= 1 ? 1 : (po - pe) / (1 - pe);
-}
-
-function fleiss(ratings: Verdict[][]): number | null {
-  // ratings: one array of verdicts per verse (all same length >= 2)
-  const N = ratings.length;
-  if (!N) return null;
-  const m = ratings[0].length;
-  if (m < 3) return null;
-  const pj: Record<string, number> = { ok: 0, minor: 0, significant: 0 };
-  let Pbar = 0;
-  for (const r of ratings) {
-    const c: Record<string, number> = { ok: 0, minor: 0, significant: 0 };
-    r.forEach((v) => { c[v]++; pj[v]++; });
-    Pbar += (Object.values(c).reduce((s, x) => s + x * x, 0) - m) / (m * (m - 1));
-  }
-  Pbar /= N;
-  const Pe = Object.values(pj).reduce((s, x) => s + (x / (N * m)) ** 2, 0);
-  return Pe >= 1 ? 1 : round((Pbar - Pe) / (1 - Pe));
-}
-
-function pairStats(a: string, b: string, verses: Verse[]): PairStats {
-  const both = verses.filter((v) => v.reviews[a] && v.reviews[b]);
-  const pairs: [Verdict, Verdict][] = both.map((v) => [v.reviews[a].final, v.reviews[b].final]);
-  const bin = pairs.map(([x, y]) => [x === 'ok' ? 'ok' : 'f', y === 'ok' ? 'ok' : 'f'] as [string, string]);
-  const confusion = Object.fromEntries(VERDICTS.map((x) => [x, Object.fromEntries(VERDICTS.map((y) => [y, 0]))])) as PairStats['confusion'];
-  pairs.forEach(([x, y]) => confusion[x][y]++);
-  const bothFlagged = pairs.filter(([x, y]) => x !== 'ok' && y !== 'ok').length;
-  const onlyA = pairs.filter(([x, y]) => x !== 'ok' && y === 'ok').length;
-  const onlyB = pairs.filter(([x, y]) => x === 'ok' && y !== 'ok').length;
-  const n = pairs.length;
-  const exact = pairs.filter(([x, y]) => x === y).length;
-  const binary = bin.filter(([x, y]) => x === y).length;
-  return {
-    a, b, n, exact, exactRate: round(exact / n), kappa3: round(kappa(pairs, VERDICTS)),
-    binary, binaryRate: round(binary / n), kappaBinary: round(kappa(bin, ['ok', 'f'])),
-    jaccard: round(bothFlagged / Math.max(1, bothFlagged + onlyA + onlyB)), bothFlagged, onlyA, onlyB, confusion,
-  };
+/**
+ * The derived files are written by the Python scripts and committed: stats.json is the one source of
+ * every count on the site (scripts/build_stats.py), tracks.json the retro-classified flag tracks
+ * (scripts/tracks.py), suggestions.json the normalized suggestions (scripts/check_suggestions.py).
+ */
+function loadDerived(name: string): any {
+  const p = path.join(DERIVED_DIR, name);
+  if (!fs.existsSync(p)) throw new Error(`${rel(p)} is missing: run the scripts listed in README.md (python3 scripts/build_stats.py)`);
+  return readJson(p);
 }
 
 // ---------------------------------------------------------------- comparisons
 
 const VERSE_KEY = /^\d+:\d+[a-z]?$/;
-
-function revisionParts(s: string | null) {
-  if (!s) return null;
-  const notes: string[] = [];
-  let text = s.replace(/\s*\[(fn|footnote|note|or)\s*[:,]?\s*([^\]]*)\]/gi, (_m, kind: string, body: string) => {
-    notes.push(kind.toLowerCase() === 'or' ? `Or: ${body.trim()}` : body.trim());
-    return '';
-  }).trim();
-  const partial = /^(\.\.\.|…)/.test(text) || /(\.\.\.|…)$/.test(text);
-  return { text, notes, partial };
-}
 
 const ELLIPSIS_START = /^(\.\.\.|…)\s*/;
 const ELLIPSIS_END = /\s*(\.\.\.|…)$/;
@@ -579,6 +532,9 @@ function main() {
     reviewers.set(id, { id, label: anyFile.reviewerLabel, slot: i + 1, books: [] });
   });
 
+  const stats = loadDerived('stats.json');
+  const tracks = loadDerived('tracks.json');
+  const suggestions = loadDerived('suggestions.json');
   const comparisons = loadComparisons(reviewers);
   const independent = loadIndependent();
   const books: BookData[] = [];
@@ -684,62 +640,23 @@ function main() {
       })),
     );
 
-    // Per-model stats
-    const modelStats: ModelStats[] = ids.map((id) => {
-      const rs = verses.map((v) => v.reviews[id]).filter(Boolean);
-      const count = (field: 'verdict' | 'final') => Object.fromEntries(VERDICTS.map((x) => [x, rs.filter((r) => r[field] === x).length])) as Record<Verdict, number>;
-      const tally = (xs: string[]) => xs.reduce<Record<string, number>>((acc, x) => ((acc[x] = (acc[x] ?? 0) + 1), acc), {});
-      const flagged = rs.filter((r) => r.final !== 'ok');
-      return {
-        reviewer: id,
-        initial: count('verdict'),
-        final: count('final'),
-        flaggedFinal: flagged.length,
-        downgraded: verses.filter((v) => v.reviews[id] && v.reviews[id].verdict !== v.reviews[id].final).map((v) => v.key),
-        issueTypes: tally(flagged.flatMap((r) => r.issues)),
-        crossCheck: tally(rs.filter((r) => r.crossCheck?.result).map((r) => r.crossCheck!.result!)),
-        recensionFollows: isGreek ? tally(rs.map((r) => r.recension?.follows).filter((x): x is string => Boolean(x))) : null,
-        globalIssueCount: globalIssues.filter((g) => g.reviewer === id).length,
-        withRevision: rs.filter((r) => r.revision).length,
-      };
-    });
-
-    const pairs: PairStats[] = [];
-    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push(pairStats(ids[i], ids[j], verses));
-    const allReviewed = verses.filter((v) => ids.every((id) => v.reviews[id]));
-    const fk = ids.length >= 3 ? fleiss(allReviewed.map((v) => ids.map((id) => v.reviews[id].final))) : null;
-
-    const union = {
-      flaggedAny: verses.filter((v) => v.summary.flaggedBy > 0).length,
-      flaggedAll: verses.filter((v) => v.summary.reviewedBy > 1 && v.summary.flaggedBy === v.summary.reviewedBy).length,
-      flaggedMajority: verses.filter((v) => v.summary.reviewedBy > 0 && v.summary.flaggedBy > v.summary.reviewedBy / 2).length,
-      significantAny: verses.filter((v) => v.summary.significantBy > 0).length,
-      significantAll: verses.filter((v) => v.summary.reviewedBy > 1 && v.summary.significantBy === v.summary.reviewedBy).length,
-      allOk: verses.filter((v) => v.summary.reviewedBy > 0 && v.summary.flaggedBy === 0).length,
-    };
-
-    // Book-level adjudications, one per comparison that resolves verdicts.
-    const adjudications: Adjudication[] = [];
-    for (const c of comps) {
-      const by = shortAdjudicator(c.info.adjudicator);
-      const ac = c.info.adjudicatedCounts as any;
-      if (ac && VERDICTS.every((x) => typeof ac[x] === 'number')) {
-        const counts = Object.fromEntries(VERDICTS.map((x) => [x, ac[x]])) as Record<Verdict, number>;
-        adjudications.push({
-          by, comparison: c.info.name, file: c.info.file, counts, significant: ac.significant_verses ?? [],
-          complete: VERDICTS.reduce((t, x) => t + counts[x], 0) === verses.length, judged: 0,
-        });
-      } else if (c.resolved.size) {
-        const counts = Object.fromEntries(VERDICTS.map((x) => [x, 0])) as Record<Verdict, number>;
-        for (const r of c.resolved.values()) counts[r.verdict]++;
-        adjudications.push({
-          by, comparison: c.info.name, file: c.info.file, counts,
-          significant: [...c.resolved].filter(([, r]) => r.verdict === 'significant').map(([k]) => k).sort(cmpKey),
-          complete: verses.every((v) => c.resolved.has(v.key)),
-          judged: [...c.resolved.values()].filter((r) => r.judged).length,
-        });
-      }
+    // Book-level counts come from reviews/derived/stats.json (scripts/build_stats.py), the one source of every
+    // number on the site. Reconcile it with what this script read, so a stale stats file fails the build.
+    const bs = stats.books?.[slug];
+    if (!bs) throw new Error(`reviews/derived/stats.json has no entry for ${slug}: run python3 scripts/build_stats.py`);
+    const mismatch: string[] = [];
+    const expect = (what: string, ours: unknown, theirs: unknown) => { if (JSON.stringify(ours) !== JSON.stringify(theirs)) mismatch.push(`${what}: ingest ${JSON.stringify(ours)}, stats.json ${JSON.stringify(theirs)}`); };
+    expect('verse count', verses.length, bs.verse_count);
+    expect('reviewers', ids, bs.reviewers);
+    expect('flagged by any', verses.filter((v) => v.summary.flaggedBy > 0).length, bs.union.flagged_any);
+    expect('flagged by all', verses.filter((v) => v.summary.reviewedBy > 1 && v.summary.flaggedBy === v.summary.reviewedBy).length, bs.union.flagged_all);
+    expect('significant for any', verses.filter((v) => v.summary.significantBy > 0).length, bs.union.significant_any);
+    for (const id of ids) {
+      for (const x of VERDICTS) expect(`${id} final ${x}`, verses.filter((v) => v.reviews[id]?.final === x).length, bs.models[id].final[x]);
+      expect(`${id} tracks`, verses.filter((v) => v.reviews[id] && v.reviews[id].final !== 'ok').length, bs.models[id].tracks.accuracy + bs.models[id].tracks.policy);
     }
+    if (ind) expect('adjudicated verses', ind.byRef.size, bs.independent?.judged);
+    if (mismatch.length) throw new Error(`reviews/derived/stats.json is stale for ${canon.name}:\n  ${mismatch.join('\n  ')}\nRun python3 scripts/build_stats.py`);
 
     // Recension mixing flagged by reviewers
     const recensionMixing = verses
@@ -767,11 +684,7 @@ function main() {
       return { key: v.key, ref: v.ref, reasons, score };
     }).filter((h) => h.score >= 5).sort((a, b) => b.score - a.score || cmpKey(a.key, b.key)).slice(0, 8);
 
-    const chapters = [...new Set(verses.map((v) => v.chapter))].sort((a, b) => a - b).map((n) => ({
-      n,
-      verses: verses.filter((v) => v.chapter === n).length,
-      flagged: verses.filter((v) => v.chapter === n && v.summary.flaggedBy > 0).length,
-    }));
+    const chapters: BookData['chapters'] = bs.chapters;
 
     const provenance: ReviewProvenance[] = files.map((f) => ({
       reviewer: f.reviewerId,
@@ -779,7 +692,7 @@ function main() {
       reviewerText: f.json.reviewer ?? '',
       method: str(f.json.method),
       blindStatement: (/blind/i.test(f.json.reviewer ?? '') ? f.json.reviewer : null) ?? firstSentenceMatching(f.json.method, /\bblind\b|without (viewing|reading)/i),
-      addedIn: gitAddedIn(f.path),
+      addedIn: manifestAddedIn(f.path),
     }));
 
     const crossSrc = files.map((f) => f.json.cross_check_source).find(Boolean);
@@ -790,10 +703,10 @@ function main() {
       greekFormFollowed: al.json.greek_form_followed ?? null,
       crossCheckSource: crossSrc ? (crossSrc.name ?? crossSrc.short ?? null) : (files.map((f) => f.json.verses?.find?.((v: any) => v.cross_check?.source)?.cross_check?.source).find(Boolean) ?? null),
       reviewers: ids, provenance, verses, globalIssues, globalClusters: clusterGlobals(globalIssues),
-      modelStats, pairs, fleissKappa: fk, union, comparisons: comps.map((c) => c.info), adjudications,
+      comparisons: comps.map((c) => c.info),
       independentAdjudication: ind?.meta ?? null, highlights, recensionMixing,
     });
-    console.log(`  ${canon.name}: ${verses.length} verses, reviewers [${ids.join(', ')}], ${comps.length} comparison file(s), ${union.flaggedAny} flagged by ≥1`);
+    console.log(`  ${canon.name}: ${verses.length} verses, reviewers [${ids.join(', ')}], ${comps.length} comparison file(s), ${bs.union.flagged_any} flagged by ≥1`);
   }
 
   // Canon order
@@ -809,41 +722,29 @@ function main() {
     };
   });
 
-  const allCross = books.flatMap((b) => b.verses.flatMap((v) => Object.values(v.reviews).filter((r) => r.crossCheck?.result)));
-  const mean = (xs: number[]) => (xs.length ? round(xs.reduce((s, x) => s + x, 0) / xs.length) : null);
   const summary: SiteSummary = {
     generatedAt: new Date().toISOString(),
     reviewers: [...reviewers.values()],
     books: books.map((b) => ({
-      slug: b.slug, name: b.name, code: b.code, language: b.language, deuterocanonical: b.deuterocanonical,
-      verseCount: b.verseCount, chapterCount: b.chapters.length, reviewers: b.reviewers,
-      flaggedAny: b.union.flaggedAny, flaggedAll: b.union.flaggedAll, significantAny: b.union.significantAny,
-      flaggedMajority: b.union.flaggedMajority,
-      adjudication: b.adjudications.find((a) => a.complete) ?? null,
-      meanPairKappa: mean(b.pairs.map((p) => p.kappa3)),
-      meanPairExact: mean(b.pairs.map((p) => p.exactRate)),
-      fleissKappa: b.fleissKappa,
+      slug: b.slug, name: b.name, code: b.code, language: b.language, deuterocanonical: b.deuterocanonical, reviewers: b.reviewers,
     })),
-    totals: {
-      canonBooks: CANON.length,
-      booksReviewed: books.length,
-      versesReviewed: books.reduce((s, b) => s + b.verseCount, 0),
-      verseReviews: books.reduce((s, b) => s + b.verses.reduce((t, v) => t + v.summary.reviewedBy, 0), 0),
-      reviewers: reviewers.size,
-      flaggedAny: books.reduce((s, b) => s + b.union.flaggedAny, 0),
-      flaggedAll: books.reduce((s, b) => s + b.union.flaggedAll, 0),
-      significantAny: books.reduce((s, b) => s + b.union.significantAny, 0),
-      crossChecked: allCross.length,
-      crossCheckSupported: allCross.filter((r) => r.crossCheck!.result === 'supported').length,
-    },
     canon,
     warnings,
   };
+  if (stats.totals.books_reviewed !== books.length) throw new Error('reviews/derived/stats.json is stale (books reviewed): run python3 scripts/build_stats.py');
+  if (stats.totals.canon_books !== CANON.length) throw new Error(`stats.json canon_books ${stats.totals.canon_books} != ${CANON.length} books in src/lib/canon.ts`);
 
-  // Precompute revision parts for the reader (kept out of VerseReview type for brevity).
-  for (const b of books) for (const v of b.verses) for (const r of Object.values(v.reviews)) {
-    const parts = revisionParts(r.revision);
-    if (parts) (r as any).revisionParts = { ...parts, full: parts.partial ? spliceRevision(v.web.text, parts.text) : parts.text };
+  // Suggestions: the site shows the normalized version (scripts/check_suggestions.py), never the raw text.
+  for (const b of books) for (const v of b.verses) for (const [id, r] of Object.entries(v.reviews)) {
+    const n: NormalizedSuggestion | undefined = suggestions.books?.[b.slug]?.[id]?.[v.key];
+    r.track = tracks.books?.[b.slug]?.[id]?.flags?.[v.key]?.track ?? null;
+    if (!r.revision) continue;
+    if (!n) throw new Error(`reviews/derived/suggestions.json has no entry for ${b.slug} ${v.key} ${id}: run python3 scripts/check_suggestions.py`);
+    r.suggestion = n;
+    (r as any).revisionParts = {
+      text: n.text, notes: n.notes, partial: n.incomplete,
+      full: n.text == null ? null : n.incomplete ? spliceRevision(v.web.text, n.text) : n.text,
+    };
   }
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });

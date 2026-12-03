@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const terms: { id: string; term: string; body: string }[] = [
+  { id: 'mt', term: 'MT (Masoretic Text)', body: 'The standard Hebrew text of the Old Testament, copied and vocalized by the Masoretes. This project uses the Westminster Leningrad Codex, a digital edition of the oldest complete manuscript of it.' },
+  { id: 'lxx', term: 'LXX (Septuagint)', body: 'The ancient Greek translation of the Old Testament, made by Jews before the time of Christ. It is the source of the deuterocanonical books, which survive complete only in Greek.' },
+  { id: 'gi', term: 'GI (short text of Tobit)', body: 'One of the two Greek forms of Tobit, found in Codex Vaticanus and Codex Alexandrinus. WEB-C translates it (through the Revised Version of 1895), so the reviews judge WEB-C against GI.' },
+  { id: 'gii', term: 'GII (long text of Tobit)', body: 'The longer Greek form of Tobit, found in Codex Sinaiticus and supported by the Qumran fragments. Most modern Catholic translations follow it. A suggestion for Tobit may not bring GII wording into a GI text.' },
+  { id: 'recension', term: 'Recension', body: 'A distinct edited form of a text, such as GI and GII of Tobit. “Silent recension mixing” means WEB-C uses a reading from the other form without saying so.' },
+  { id: 'web-c', term: 'WEB-C', body: 'The World English Bible, Catholic Edition: a modern-English, public-domain Bible from eBible.org, with all 73 books. It is the starting text that the project reviews. “World English Bible” is a trademark, so a revised text will need another name.' },
+  { id: 'vulgate', term: 'Vulgate', body: 'The Latin Bible associated with St Jerome (about 400 AD), for centuries the Bible of the Latin Church. Its Tobit is a different text with its own verse numbers.' },
+  { id: 'nova-vulgata', term: 'Nova Vulgata', body: 'The revised Latin Bible promulgated in 1979, the typical edition for the Latin liturgy today. The policy uses it and the Vulgate as witnesses to how the Church has read a passage, not as base texts.' },
+  { id: 'deuterocanon', term: 'Deuterocanon', body: 'The seven Old Testament books (Tobit, Judith, Wisdom, Sirach, Baruch, 1 and 2 Maccabees) and the Greek parts of Esther and Daniel that are in the Catholic canon but not in the Hebrew Bible.' },
+  { id: 'versification', term: 'Versification', body: 'How a text is divided into numbered verses. Editions do not always agree, so a table maps WEB-C verse numbers to the Hebrew or Greek ones, and the site always uses WEB-C’s numbers.' },
+  { id: 'verdicts', term: 'Verdict levels', body: '“No change” (ok): the English is faithful. “Minor”: defensible, but could be better. “Significant”: the English says something different from the original. A model’s final verdict is the one after its cross-check.' },
+  { id: 'tracks', term: 'Accuracy track and policy track', body: 'An accuracy flag says the English does not say what the original says (meaning, an omission or addition, a silently resolved ambiguity, the wrong textual base). A policy flag says the English is faithful but does not follow the translation policy on style or wording, such as “Behold” for hinneh. A flag with both kinds of issue counts as accuracy.' },
+  { id: 'kappa', term: 'Kappa (κ), Cohen and Fleiss', body: 'A measure of how much reviewers agree beyond what chance alone would produce: 1 is perfect agreement, 0 is no better than chance. Cohen’s κ compares two reviewers; Fleiss’ κ compares three or more at once. Roughly, 0.4 to 0.6 is moderate and 0.6 to 0.8 substantial. High agreement does not mean the reviewers are right.' },
+  { id: 'unanimous', term: 'Unanimous flag', body: 'A verse that every AI reviewer flagged (minor or significant). These are the first verses a person is asked to check.' },
+  { id: 'adjudicator', term: 'Adjudicator', body: 'A model that did not write any of the reviews and gives an advisory ruling on each verse where the reviewers disagree. For the pilot it is Grok 4.7 (xAI). Earlier “reviewer-model judgments” were written by a model that was also a reviewer, so they are not independent.' },
+  { id: 'cross-check', term: 'Cross-check', body: 'After its review, each model checked its flags against a published scholarly source (the NET Bible notes for Hebrew, NETS for Greek) and withdrew the ones that did not hold up. The flags stay on record as withdrawn.' },
+  { id: 'blind', term: 'Blind review', body: 'A review written without seeing the other models’ reviews of the same book. Blind is not independent: the models learned from overlapping public texts.' },
+];
+---
+<Base title="Glossary" section="about" description="Short explanations of the terms used on this site: MT, LXX, GI and GII, recension, WEB-C, kappa, verdict levels, accuracy and policy tracks, adjudicator, Vulgate, deuterocanon, versification.">
+  <div class="page">
+    <header class="page-head">
+      <h1>Glossary</h1>
+      <p class="lede">The terms this site uses, in plain words. The <a href={`${base}policy/`}>translation policy</a> defines the rules; this page only explains the words.</p>
+    </header>
+    <dl class="gloss">
+      {terms.map((t) => (
+        <div id={t.id}>
+          <dt>{t.term}</dt>
+          <dd>{t.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="note">See also the <a href={`${base}method/`}>method</a> and the <a href={`${base}findings/`}>findings</a>.</p>
+  </div>
+</Base>
+<style>
+  .gloss { margin: 0; display: grid; gap: var(--s5); }
+  .gloss div { scroll-margin-top: var(--s5); }
+  .gloss dt { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; }
+  .gloss dd { margin: var(--s1) 0 0; font-family: var(--serif); font-size: var(--fs-lg); line-height: 1.65; color: var(--ink-2); }
+  .note { margin-top: var(--s7); }
+</style>
