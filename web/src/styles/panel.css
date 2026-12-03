@@ -42,7 +42,10 @@
 .panel .p-agree thead th { font-weight: 500; }
 .panel .p-agree thead .chip { font-size: 0.74rem; white-space: normal; }
 .panel .p-agree tbody th { color: var(--ink-3); font-weight: 500; width: 5.5rem; }
-.panel .p-adj { font-size: 0.85rem; margin: 0.7rem 0; display: flex; align-items: center; gap: 0.5rem; }
+.panel .p-adj { font-size: 0.85rem; margin: 0.55rem 0; line-height: 1.8; }
+.panel .p-adj .pill { vertical-align: 0.05em; margin-left: 0.2rem; }
+.panel .p-agree .pill { font-size: 0.6rem; padding: 0.22rem 0.36rem; letter-spacing: 0.01em; gap: 0.25rem; }
+.panel .p-agree .pill::before { width: 5px; height: 5px; }
 .panel .p-cnote { margin: 0.75rem 0 0; font-size: 0.85rem; line-height: 1.5; }
 .panel .p-cnote p { margin: 0; color: var(--ink-2); }
 .panel .p-foot { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 0.9rem; font-size: 0.85rem; }

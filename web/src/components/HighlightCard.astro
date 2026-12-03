@@ -38,7 +38,11 @@ const sev = v.summary.adjudicated ?? v.summary.maxFinal;
       );
     })}
   </ul>
-  {v.summary.adjudicated && <p class="hl-adj">Adjudicated: <span class={`pill v-${v.summary.adjudicated}`}>{v.summary.adjudicated}</span></p>}
+  {v.summary.adjudications.length > 0 && (
+    <ul class="hl-adj">
+      {v.summary.adjudications.map((a) => <li>Adjudicated by {a.by} <span class="muted">({a.comparison.replace(/:.*$/, '')})</span> <span class={`pill v-${a.verdict}`}>{a.verdict}</span></li>)}
+    </ul>
+  )}
 </article>
 <style>
   .hl { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.2rem 1.3rem 1.1rem; position: relative; display: flex; flex-direction: column; gap: 0.65rem; }
@@ -56,5 +60,6 @@ const sev = v.summary.adjudicated ?? v.summary.maxFinal;
   .hl-verdicts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
   .hl-why { flex-basis: 100%; margin: 0; font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
   .small { font-size: 0.75rem; }
-  .hl-adj { margin: 0; font-size: 0.82rem; color: var(--ink-2); display: flex; gap: 0.5rem; align-items: center; }
+  .hl-adj { list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--ink-2); display: grid; gap: 0.35rem; }
+  .hl-adj li { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 </style>

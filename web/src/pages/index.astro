@@ -105,9 +105,11 @@ const specRevText = specRev ? (revisionParts(specRev)?.text ?? specRev.revision)
               </header>
               <VerdictBars book={b} />
               <dl class="kv">
-                <div><dt>Agreement between reviewers</dt><dd>{pct(s.meanPairExact)} identical verdicts · κ {fix(s.meanPairKappa)} <span class="muted">({kappaWord(s.meanPairKappa)})</span></dd></div>
-                <div><dt>Flagged by every reviewer</dt><dd>{b.union.flaggedAll} verses ({b.union.significantAll} significant for all)</dd></div>
-                {b.adjudicated && <div><dt>After adjudication</dt><dd>{(b.adjudicated.counts.minor ?? 0) + (b.adjudicated.counts.significant ?? 0)} verses need a change, {b.adjudicated.significant.length} significant</dd></div>}
+                {s.fleissKappa != null
+                  ? <div><dt>Agreement between reviewers</dt><dd>Fleiss’ κ {fix(s.fleissKappa)} <span class="muted">({kappaWord(s.fleissKappa)})</span> · pairwise {pct(s.meanPairExact)} identical verdicts on average</dd></div>
+                  : <div><dt>Agreement between reviewers</dt><dd>{pct(s.meanPairExact)} identical verdicts · κ {fix(s.meanPairKappa)} <span class="muted">({kappaWord(s.meanPairKappa)})</span></dd></div>}
+                <div><dt>Flagged</dt><dd>{b.union.flaggedAll} by every reviewer{b.reviewers.length > 2 && <>, {b.union.flaggedMajority} by a majority</>} · {b.union.significantAll} significant for all</dd></div>
+                {s.adjudication && <div><dt>After adjudication</dt><dd>{s.adjudication.counts.minor + s.adjudication.counts.significant} verses need a change, {s.adjudication.counts.significant} significant <span class="muted">({s.adjudication.by})</span></dd></div>}
               </dl>
               <div class="book-links">
                 <a href={`${base}read/${b.slug}/1/`}>Read {b.name} →</a>

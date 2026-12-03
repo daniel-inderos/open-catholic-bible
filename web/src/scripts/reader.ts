@@ -235,12 +235,16 @@ export function initReader() {
       h += `<tr><th>Follows</th>${ids.map((id) => `<td>${esc(v.reviews[id].recension?.follows ?? '—')}</td>`).join('')}</tr>`;
     }
     h += `</tbody></table>`;
-    if (v.summary.adjudicated) h += `<p class="p-adj">Adjudicated verdict: ${pill(v.summary.adjudicated)}</p>`;
+    if (v.summary.majority) h += `<p class="p-adj">Majority verdict: ${pill(v.summary.majority)}</p>`;
+    for (const a of v.summary.adjudications) {
+      h += `<p class="p-adj">Adjudicated by ${esc(a.by)} <span class="muted">(${esc(a.comparison.replace(/:.*$/, ''))})</span>: ${pill(a.verdict)}</p>`;
+    }
     if (v.notes.length) {
+      const multi = new Set(v.notes.map((n) => n.comparison)).size > 1;
       h += v.notes
-        .map((n) => `<div class="p-cnote"><span class="p-k">${esc(n.section)}${n.winner ? ` · ${esc(n.winner)}` : ''}</span><p>${inlineMd(n.text)}</p></div>`)
+        .map((n) => `<div class="p-cnote"><span class="p-k">${multi ? `${esc(n.comparison.replace(/:.*$/, ''))} · ` : ''}${esc(n.section)}${n.winner ? ` · ${esc(n.winner)}` : ''}</span><p>${inlineMd(n.text)}</p></div>`)
         .join('');
-      h += `<p class="p-note">Comparison notes are written by the adjudicating model after both blind reviews were committed; they also await human review.</p>`;
+      h += `<p class="p-note">Comparison notes and adjudications are written by a model after all blind reviews were committed. That model is also one of the reviewers, so they are not independent, and they too await human review.</p>`;
     }
     return h + '</section>';
   }

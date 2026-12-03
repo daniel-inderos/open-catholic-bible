@@ -17,7 +17,10 @@ npm run preview   # serve web/dist/
 - `data/<book>.aligned.json` — WEB-C text, original-language text, variants, versification notes;
 - every `reviews/<model>/<book>.review.json` (falling back to `<book>.annotations.json`), plus legacy top-level
   `reviews/<book>.review.json`, attributed from its `reviewer` field;
-- every `reviews/comparison/*.json` except `*.judgments.json` (pairwise `model_a`/`model_b` or N-way `models: [...]`).
+- every `reviews/comparison/*.json` except `*.judgments.json`: pairwise files (`model_a`/`model_b`, `adjudications`)
+  and N-way files (`reviewers: [...]`, per-verse `votes`, `majority_verdict` and an optional `<model>_post_hoc_judgment`).
+  Each comparison that resolves every verse becomes an "adjudication" on the site; where two adjudications disagree,
+  the findings page says so.
 
 and writes `src/generated/` (git-ignored). **Reviewers are discovered, not configured**: adding a folder such as
 `reviews/gpt-6-2-astra/` makes that model appear everywhere (reader panel, charts, pairwise κ, Fleiss' κ for 3+ models,

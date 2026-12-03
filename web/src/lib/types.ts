@@ -79,8 +79,12 @@ export interface VerseSummary {
   /** all reviewers gave the same final verdict */
   unanimous: boolean;
   hasRevision: boolean;
-  /** Adjudicated verdict from a comparison file, when one exists. */
+  /** Most severe adjudicated verdict across comparison files (null when none adjudicated this verse). */
   adjudicated: Verdict | null;
+  /** Each adjudicator's verdict for this verse (only where an adjudication was recorded). */
+  adjudications: { by: string; comparison: string; verdict: Verdict }[];
+  /** Strict-majority final verdict among reviewers (null on a tie or with fewer than 3 reviewers). */
+  majority: Verdict | null;
 }
 
 export interface Verse {
@@ -159,6 +163,21 @@ export interface ComparisonInfo {
   baselineNotes: string[];
   adjudicatedCounts: (Partial<Record<Verdict, number>> & { significant_verses?: string[] }) | null;
   winnerTally: Record<string, number> | null;
+  /** Named lists of verses found at the top level of the file (e.g. unanimous, two_vs_one). */
+  verseGroups: { name: string; keys: string[] }[];
+}
+
+export interface Adjudication {
+  /** Short adjudicator label, e.g. "Claude Opus 5.5". */
+  by: string;
+  comparison: string;
+  file: string;
+  counts: Record<Verdict, number>;
+  significant: string[];
+  /** true when the adjudication resolves every verse of the book */
+  complete: boolean;
+  /** number of disputed verses that received a written judgment */
+  judged: number;
 }
 
 export interface ReviewProvenance {
@@ -196,9 +215,9 @@ export interface BookData {
   modelStats: ModelStats[];
   pairs: PairStats[];
   fleissKappa: number | null;
-  union: { flaggedAny: number; flaggedAll: number; significantAny: number; significantAll: number; allOk: number };
+  union: { flaggedAny: number; flaggedAll: number; flaggedMajority: number; significantAny: number; significantAll: number; allOk: number };
   comparisons: ComparisonInfo[];
-  adjudicated: { counts: Partial<Record<Verdict, number>>; significant: string[]; source: string } | null;
+  adjudications: Adjudication[];
   highlights: Highlight[];
   recensionMixing: { key: string; by: string[] }[];
 }
@@ -230,8 +249,9 @@ export interface SiteSummary {
     flaggedAny: number;
     flaggedAll: number;
     significantAny: number;
-    adjudicatedSignificant: number | null;
-    adjudicatedFlagged: number | null;
+    flaggedMajority: number;
+    /** headline adjudication (the complete one covering the most reviewers) */
+    adjudication: Adjudication | null;
     meanPairKappa: number | null;
     meanPairExact: number | null;
     fleissKappa: number | null;

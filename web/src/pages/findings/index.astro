@@ -60,7 +60,10 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
       const ids = b.reviewers;
       const multi = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size > 1);
       const single = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size === 1);
-      const comp = b.comparisons[0];
+      const comps = b.comparisons;
+      const adjs = b.adjudications.filter((a) => a.complete);
+      const sigSets = adjs.map((a) => new Set(a.significant));
+      const sigDiff = adjs.length > 1 ? [...new Set(adjs.flatMap((a) => a.significant))].filter((k) => !sigSets.every((s) => s.has(k))) : [];
       const xrefKeys = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.crossCheck)))];
       return (
         <section class="book" id={b.slug} aria-labelledby={`${b.slug}-h`}>
@@ -72,9 +75,10 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
               <div class="stat"><div class="stat-value">{b.union.flaggedAny}</div><div class="stat-label">flagged by at least one reviewer</div></div>
               <div class="stat"><div class="stat-value">{b.union.flaggedAll}</div><div class="stat-label">flagged by all {ids.length}</div></div>
               <div class="stat"><div class="stat-value">{b.union.significantAny}</div><div class="stat-label">significant for at least one</div><div class="stat-note">{b.union.significantAll} for all</div></div>
-              {b.adjudicated && (
-                <div class="stat"><div class="stat-value">{(b.adjudicated.counts.minor ?? 0) + (b.adjudicated.counts.significant ?? 0)}</div><div class="stat-label">need a change after adjudication</div><div class="stat-note">{b.adjudicated.significant.length} significant: {b.adjudicated.significant.join(', ')}</div></div>
-              )}
+              {ids.length > 2 && <div class="stat"><div class="stat-value">{b.union.flaggedMajority}</div><div class="stat-label">flagged by a majority</div></div>}
+              {b.adjudications.filter((a) => a.complete).map((a) => (
+                <div class="stat"><div class="stat-value">{a.counts.minor + a.counts.significant}</div><div class="stat-label">need a change, per {a.by}’s adjudication</div><div class="stat-note">{a.comparison.replace(/:.*$/, '')} · {a.counts.significant} significant: {a.significant.join(', ') || 'none'}</div></div>
+              ))}
             </div>
           </header>
 
@@ -178,12 +182,28 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
             </div>
           )}
 
-          {comp && (
+          {sigDiff.length > 0 && (
+            <p class="notice adj-diff">
+              <strong>The adjudications disagree.</strong> {adjs.map((a) => `${a.by} (${a.comparison.replace(/:.*$/, '')})`).join(' and ')} each rated {adjs[0].counts.significant}{adjs.every((a) => a.counts.significant === adjs[0].counts.significant) ? '' : '…'} verses significant, but not the same ones:
+              {' '}{sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> <span class="muted">({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')})</span></>)}.
+              Settling these is exactly the job of human review.
+            </p>
+          )}
+
+          {comps.map((comp) => (
             <div class="sub">
               <div class="section-head">
-                <h3 class="h3big">From the comparison</h3>
-                <p>{comp.name}{comp.adjudicator ? ` · adjudicated by ${comp.adjudicator}` : ''}. <a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full report</a></p>
+                <h3 class="h3big">From the {comp.models.length > 2 ? `${comp.models.length}-way` : 'pairwise'} comparison</h3>
+                <p>{comp.name.replace(/^\d+-way: /, '')}{comp.adjudicator ? ` · adjudicated by ${comp.adjudicator}` : ''}. <a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full report</a></p>
               </div>
+              {comp.verseGroups.length > 0 && (
+                <ul class="groups">
+                  {comp.verseGroups.map((g) => (
+                    <li><span class="g-n">{g.keys.length}</span><span class="g-name">{g.name}</span>
+                      {g.keys.length > 0 && g.keys.length <= 60 && <span class="g-keys">{g.keys.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a></>)}</span>}</li>
+                  ))}
+                </ul>
+              )}
               {comp.spotlights.length > 0 && (
                 <div class="grid grid-2">
                   {comp.spotlights.map((s) => (
@@ -206,9 +226,8 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
                   <ul class="takeaways prose">{[...comp.recensionNotes, ...comp.baselineNotes].map((t) => <li set:html={inlineMd(t)} />)}</ul>
                 </details>
               )}
-              {b.comparisons.length > 1 && <p class="fine">Other comparisons for this book: {b.comparisons.slice(1).map((c) => c.name).join('; ')}.</p>}
             </div>
-          )}
+          ))}
         </section>
       );
     })}
@@ -252,4 +271,11 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
   .spot h4 { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 600; line-height: 1.35; }
   .spot p { font-size: 0.9rem; color: var(--ink-2); margin: 0; line-height: 1.6; }
   .takeaways { font-size: 1rem; max-width: 52rem; }
+  .adj-diff { margin-top: 2.5rem; }
+  .groups { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.5rem; }
+  .groups li { display: grid; grid-template-columns: 3.5rem 9rem 1fr; gap: 0.75rem; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 0.5rem; font-size: 0.88rem; }
+  .g-n { font-family: var(--display); font-size: 1.6rem; line-height: 1; text-align: right; }
+  .g-name { color: var(--ink-2); }
+  .g-keys { font-size: 0.8rem; color: var(--ink-3); line-height: 1.7; }
+  @media (max-width: 640px) { .groups li { grid-template-columns: 3rem 1fr; } .g-keys { grid-column: 1 / -1; } }
 </style>

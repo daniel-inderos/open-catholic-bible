@@ -18,7 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANON, USFM_ALIASES, slugifyBook } from '../src/lib/canon.ts';
 import type {
-  BookData, CanonBook, ComparisonInfo, ComparisonNote, GlobalIssue, GlobalIssueCluster, Highlight,
+  Adjudication, BookData, CanonBook, ComparisonInfo, ComparisonNote, GlobalIssue, GlobalIssueCluster, Highlight,
   ModelStats, OriginalText, PairStats, Reviewer, ReviewProvenance, SiteSummary, Verdict, Verse, VerseReview,
 } from '../src/lib/types.ts';
 import { VERDICTS } from '../src/lib/types.ts';
@@ -313,9 +313,19 @@ function spliceRevision(web: string, frag: string): string | null {
   return joined.replace(/\s+/g, ' ').trim();
 }
 
-function loadComparisons(reviewers: Map<string, Reviewer>): { book: string; info: ComparisonInfo; notes: ComparisonNote[]; noteKeys: Map<string, ComparisonNote[]> }[] {
+interface LoadedComparison {
+  book: string;
+  info: ComparisonInfo;
+  notes: ComparisonNote[];
+  noteKeys: Map<string, ComparisonNote[]>;
+  /** per-verse resolved verdicts (written judgment, else unanimous vote, else majority) */
+  resolved: Map<string, { verdict: Verdict; judged: boolean }>;
+  judge: string | null;
+}
+
+function loadComparisons(reviewers: Map<string, Reviewer>): LoadedComparison[] {
   if (!fs.existsSync(COMPARISON_DIR)) return [];
-  const results: { book: string; info: ComparisonInfo; notes: ComparisonNote[]; noteKeys: Map<string, ComparisonNote[]> }[] = [];
+  const results: LoadedComparison[] = [];
   const byLabel = (label: string): string | null => {
     const l = label.toLowerCase().trim();
     for (const r of reviewers.values()) if (r.label.toLowerCase() === l || r.id === slugify(label)) return r.id;
@@ -332,7 +342,9 @@ function loadComparisons(reviewers: Map<string, Reviewer>): { book: string; info
 
     // Models: model_a/model_b/model_c..., or a models array (strings or {label}).
     const modelLabels: string[] = [];
-    if (Array.isArray(json.models)) {
+    if (Array.isArray(json.reviewers) && json.reviewers.every((m: unknown) => typeof m === 'string' || (m && typeof m === 'object'))) {
+      for (const m of json.reviewers) modelLabels.push(typeof m === 'string' ? m : m.label ?? m.name ?? m.id ?? '?');
+    } else if (Array.isArray(json.models)) {
       for (const m of json.models) modelLabels.push(typeof m === 'string' ? m : m.label ?? m.name ?? m.id ?? '?');
     } else if (json.models && typeof json.models === 'object') {
       for (const m of Object.values<any>(json.models)) modelLabels.push(typeof m === 'string' ? m : m.label ?? m.name ?? '?');
@@ -375,13 +387,50 @@ function loadComparisons(reviewers: Map<string, Reviewer>): { book: string; info
         noteKeys.set(k, list);
       }
     }
+    // N-way files: per-verse votes and an optional written judgment (e.g. "gpt_post_hoc_judgment").
+    const resolved = new Map<string, { verdict: Verdict; judged: boolean }>();
+    let judge: string | null = null;
+    const perVerse = json.verses && typeof json.verses === 'object' && !Array.isArray(json.verses) ? json.verses : {};
+    for (const [k, v] of Object.entries<any>(perVerse)) {
+      if (!VERSE_KEY.test(k) || !v || typeof v !== 'object') continue;
+      const jk = Object.keys(v).find((x) => /judge?ment$/i.test(x) && v[x] && typeof v[x] === 'object');
+      if (jk) {
+        const j = v[jk];
+        const prefix = jk.replace(/_?(post_hoc_)?judge?ment$/i, '');
+        const who = prefix
+          ? [...reviewers.values()].find((r) => r.id.startsWith(slugify(prefix)))?.label ?? labelFromSlug(prefix)
+          : null;
+        judge = judge ?? who;
+        const agree = asArray(j.agreeing_reviewers).filter((x: unknown) => typeof x === 'string');
+        const note: ComparisonNote = {
+          comparison: name,
+          section: `Post-hoc judgment${who ? ` · ${who}` : ''}`,
+          winner: isVerdict(j.verdict) ? `judged ${j.verdict}${agree.length ? `, siding with ${agree.join(' and ')}` : ''}` : null,
+          text: str(j.reason) ?? '',
+        };
+        notes.push(note);
+        noteKeys.set(k, [...(noteKeys.get(k) ?? []), note]);
+        if (isVerdict(j.verdict)) { resolved.set(k, { verdict: j.verdict, judged: true }); continue; }
+      }
+      const votes = v.votes && typeof v.votes === 'object' ? Object.values<any>(v.votes) : [];
+      if (votes.length && votes.every((x) => x === votes[0]) && isVerdict(votes[0])) resolved.set(k, { verdict: votes[0], judged: false });
+      else if (isVerdict(v.majority_verdict)) resolved.set(k, { verdict: v.majority_verdict, judged: false });
+    }
+    const verseGroups = Object.entries<any>(json)
+      .filter(([k, v]) => k !== 'verses' && Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string' && VERSE_KEY.test(x)))
+      .map(([k, v]) => ({ name: letterLabel(k), keys: v as string[] }));
+    // keep empty groups too, so "three distinct: 0" is visible
+    for (const [k, v] of Object.entries<any>(json)) {
+      if (Array.isArray(v) && v.length === 0 && /unanimous|vs|distinct|solo|only/i.test(k)) verseGroups.push({ name: letterLabel(k), keys: [] });
+    }
+
     const strings = (x: unknown) => asArray(x as any).filter((s: unknown) => typeof s === 'string') as string[];
     const info: ComparisonInfo = {
       file: rel(full),
       name,
       models,
       modelLabels,
-      adjudicator: str(adj.adjudicator),
+      adjudicator: str(adj.adjudicator) ?? (judge ? `${judge} (post-hoc judgment of disputed verses, after all blind reviews were committed)` : null),
       spotlightsHeading: str(adj.spotlights_heading),
       spotlights: asArray(adj.spotlights).filter((s: any) => s && s.title).map((s: any) => ({ title: s.title, analysis: s.analysis ?? '' })),
       takeaways: strings(adj.takeaways ?? json.takeaways),
@@ -389,10 +438,16 @@ function loadComparisons(reviewers: Map<string, Reviewer>): { book: string; info
       baselineNotes: strings(adj.baseline_notes),
       adjudicatedCounts: adj.adjudicated_counts ?? null,
       winnerTally: adj.winner_tally ?? null,
+      verseGroups,
     };
-    results.push({ book, info, notes, noteKeys });
+    results.push({ book, info, notes, noteKeys, resolved, judge });
   }
   return results;
+}
+
+/** "Claude Opus 5.5 (after both blind reviews...)" -> "Claude Opus 5.5" */
+function shortAdjudicator(s: string | null): string {
+  return s ? s.split(/\s*\(/)[0].trim() || s : 'unattributed';
 }
 
 // ---------------------------------------------------------------- global issue clustering
@@ -510,7 +565,18 @@ function main() {
       const significantBy = finals.filter((f) => f === 'significant').length;
       const maxFinal: Verdict = significantBy ? 'significant' : flaggedBy ? 'minor' : 'ok';
       const notes = comps.flatMap((c) => c.noteKeys.get(key) ?? []);
-      const adjSig = comps.find((c) => c.info.adjudicatedCounts?.significant_verses)?.info.adjudicatedCounts?.significant_verses;
+      const adjudications: { by: string; comparison: string; verdict: Verdict }[] = [];
+      for (const c of comps) {
+        const by = shortAdjudicator(c.info.adjudicator);
+        const sig = c.info.adjudicatedCounts?.significant_verses;
+        if (sig?.includes(key)) adjudications.push({ by, comparison: c.info.name, verdict: 'significant' });
+        const r = c.resolved.get(key);
+        if (r?.judged) adjudications.push({ by, comparison: c.info.name, verdict: r.verdict });
+      }
+      const rank = { ok: 0, minor: 1, significant: 2 } as const;
+      const adjMax = adjudications.length ? adjudications.reduce<Verdict>((m, a) => (rank[a.verdict] > rank[m] ? a.verdict : m), 'ok') : null;
+      const tally = VERDICTS.map((x) => [x, finals.filter((f) => f === x).length] as const).sort((a, b) => b[1] - a[1]);
+      const majority = finals.length >= 3 && tally[0][1] > finals.length / 2 ? tally[0][0] : null;
       return {
         key,
         ref: v.ref,
@@ -525,7 +591,9 @@ function main() {
           flaggedBy, significantBy, reviewedBy: finals.length, maxFinal,
           unanimous: finals.length > 0 && finals.every((f) => f === finals[0]),
           hasRevision: Object.values(reviews).some((r) => r.revision),
-          adjudicated: adjSig ? (adjSig.includes(key) ? 'significant' : null) : null,
+          adjudicated: adjMax,
+          adjudications,
+          majority,
         },
       };
     });
@@ -570,19 +638,34 @@ function main() {
     const union = {
       flaggedAny: verses.filter((v) => v.summary.flaggedBy > 0).length,
       flaggedAll: verses.filter((v) => v.summary.reviewedBy > 1 && v.summary.flaggedBy === v.summary.reviewedBy).length,
+      flaggedMajority: verses.filter((v) => v.summary.reviewedBy > 0 && v.summary.flaggedBy > v.summary.reviewedBy / 2).length,
       significantAny: verses.filter((v) => v.summary.significantBy > 0).length,
       significantAll: verses.filter((v) => v.summary.reviewedBy > 1 && v.summary.significantBy === v.summary.reviewedBy).length,
       allOk: verses.filter((v) => v.summary.reviewedBy > 0 && v.summary.flaggedBy === 0).length,
     };
 
-    const adjComp = comps.find((c) => c.info.adjudicatedCounts);
-    const adjudicated = adjComp
-      ? {
-          counts: Object.fromEntries(VERDICTS.filter((x) => typeof (adjComp.info.adjudicatedCounts as any)[x] === 'number').map((x) => [x, (adjComp.info.adjudicatedCounts as any)[x]])),
-          significant: adjComp.info.adjudicatedCounts!.significant_verses ?? [],
-          source: adjComp.info.file,
-        }
-      : null;
+    // Book-level adjudications, one per comparison that resolves verdicts.
+    const adjudications: Adjudication[] = [];
+    for (const c of comps) {
+      const by = shortAdjudicator(c.info.adjudicator);
+      const ac = c.info.adjudicatedCounts as any;
+      if (ac && VERDICTS.every((x) => typeof ac[x] === 'number')) {
+        const counts = Object.fromEntries(VERDICTS.map((x) => [x, ac[x]])) as Record<Verdict, number>;
+        adjudications.push({
+          by, comparison: c.info.name, file: c.info.file, counts, significant: ac.significant_verses ?? [],
+          complete: VERDICTS.reduce((t, x) => t + counts[x], 0) === verses.length, judged: 0,
+        });
+      } else if (c.resolved.size) {
+        const counts = Object.fromEntries(VERDICTS.map((x) => [x, 0])) as Record<Verdict, number>;
+        for (const r of c.resolved.values()) counts[r.verdict]++;
+        adjudications.push({
+          by, comparison: c.info.name, file: c.info.file, counts,
+          significant: [...c.resolved].filter(([, r]) => r.verdict === 'significant').map(([k]) => k).sort(cmpKey),
+          complete: verses.every((v) => c.resolved.has(v.key)),
+          judged: [...c.resolved.values()].filter((r) => r.judged).length,
+        });
+      }
+    }
 
     // Recension mixing flagged by reviewers
     const recensionMixing = verses
@@ -596,7 +679,8 @@ function main() {
       const reasons: string[] = [];
       let score = 0;
       const n = v.summary.reviewedBy;
-      if (v.summary.adjudicated === 'significant') { score += 6; reasons.push('Adjudicated significant'); }
+      const sigBy = v.summary.adjudications.filter((a) => a.verdict === 'significant').map((a) => a.by);
+      if (sigBy.length) { score += 4 + 2 * sigBy.length; reasons.push(`Adjudicated significant (${[...new Set(sigBy)].join(', ')})`); }
       const all = n === 2 ? 'both' : `all ${n}`;
       if (v.summary.significantBy) {
         score += 3 * v.summary.significantBy;
@@ -632,7 +716,7 @@ function main() {
       greekFormFollowed: al.json.greek_form_followed ?? null,
       crossCheckSource: crossSrc ? (crossSrc.name ?? crossSrc.short ?? null) : (files.map((f) => f.json.verses?.find?.((v: any) => v.cross_check?.source)?.cross_check?.source).find(Boolean) ?? null),
       reviewers: ids, provenance, verses, globalIssues, globalClusters: clusterGlobals(globalIssues),
-      modelStats, pairs, fleissKappa: fk, union, comparisons: comps.map((c) => c.info), adjudicated, highlights, recensionMixing,
+      modelStats, pairs, fleissKappa: fk, union, comparisons: comps.map((c) => c.info), adjudications, highlights, recensionMixing,
     });
     console.log(`  ${canon.name}: ${verses.length} verses, reviewers [${ids.join(', ')}], ${comps.length} comparison file(s), ${union.flaggedAny} flagged by ≥1`);
   }
@@ -659,8 +743,8 @@ function main() {
       slug: b.slug, name: b.name, code: b.code, language: b.language, deuterocanonical: b.deuterocanonical,
       verseCount: b.verseCount, chapterCount: b.chapters.length, reviewers: b.reviewers,
       flaggedAny: b.union.flaggedAny, flaggedAll: b.union.flaggedAll, significantAny: b.union.significantAny,
-      adjudicatedSignificant: b.adjudicated ? b.adjudicated.significant.length : null,
-      adjudicatedFlagged: b.adjudicated && b.adjudicated.counts.minor != null ? (b.adjudicated.counts.minor ?? 0) + (b.adjudicated.counts.significant ?? 0) : null,
+      flaggedMajority: b.union.flaggedMajority,
+      adjudication: b.adjudications.find((a) => a.complete) ?? null,
       meanPairKappa: mean(b.pairs.map((p) => p.kappa3)),
       meanPairExact: mean(b.pairs.map((p) => p.exactRate)),
       fleissKappa: b.fleissKappa,

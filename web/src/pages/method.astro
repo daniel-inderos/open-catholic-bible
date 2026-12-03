@@ -7,7 +7,7 @@ import { REPO_URL } from '../site.config.ts';
 
 const books = getBooks();
 const blindTakeaways = books.flatMap((b) => b.comparisons.flatMap((c) => c.takeaways.filter((t) => /blind/i.test(t)).map((t) => ({ book: b.name, t }))));
-const adjudicators = [...new Set(books.flatMap((b) => b.comparisons.map((c) => c.adjudicator).filter(Boolean)))] as string[];
+const adjudicators = [...new Set(books.flatMap((b) => b.comparisons.map((c) => c.adjudicator?.split(' (')[0]).filter(Boolean)))] as string[];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const fmtDate = (iso: string) => new Date(iso).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 ---
@@ -118,8 +118,8 @@ const fmtDate = (iso: string) => new Date(iso).toISOString().replace('T', ' ').s
       <p>Every disagreement is then adjudicated in writing: which reviewer was right, and why. The adjudication is stored per verse and shown in the reader.</p>
       {adjudicators.length > 0 && (
         <p class="aside"><strong>A known limitation.</strong> So far the adjudication has been drafted by {adjudicators.length === 1 ? 'a model that is also one of the reviewers' : 'models that are also reviewers'}{' '}
-          ({adjudicators.map((a) => a.split(' (')[0]).join('; ')}). It was done after all blind reviews were committed, and it often sides against its own review,
-          but it is not independent. That is one more reason the final step belongs to people.</p>
+          ({adjudicators.join('; ')}). It was done after all blind reviews were committed, and it often sides against its own review,
+          but it is not independent — and where two adjudications exist, they do not always agree (see the findings). That is one more reason the final step belongs to people.</p>
       )}
 
       <h2 id="human">6. Human review</h2>
