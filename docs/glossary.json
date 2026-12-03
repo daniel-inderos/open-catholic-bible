@@ -1,0 +1,2249 @@
+{
+ "$comment": "Machine-readable key-term and proper-name glossary for the Open Catholic Bible. DRAFT v0.1; every entry is provisional. Human-readable policy: docs/translation-policy.md (§10).",
+ "version": "0.1",
+ "date": "2026-12-02",
+ "status": "draft",
+ "policy": "docs/translation-policy.md",
+ "fields": {
+  "id": "stable identifier",
+  "kind": "key-term | proper-name",
+  "term": "key-term: the Hebrew/Greek term; proper-name: the English spelling (WEB-C's)",
+  "transliteration": "key-term only",
+  "original": "proper-name only: the Hebrew (WLC via OSHB) or Greek (Swete GI) form",
+  "language": "hebrew | greek",
+  "preferred": "renderings the revised text should use (for names: the one spelling)",
+  "disallowed": "renderings that must not appear in the main text while this entry stands (footnotes may mention them)",
+  "flagged": "renderings that need a reason or a reviewer's look; for names, other spellings found in other Bibles",
+  "scope": "USFM book codes, or groups: all, OT-hebrew (protocanonical OT), OT-greek (deuterocanonical books and Greek parts), NT",
+  "policy": "translation-policy sections this entry implements",
+  "web_c": "WEB-C's current rendering, checked against the data or the eBible.org files where given",
+  "refs": "proper-name only: where WEB-C has the name (first occurrence or the verses that matter)",
+  "status": "adopted-provisionally | provisional | provisional (WEB-C baseline)",
+  "note": "free text"
+ },
+ "entries": [
+  {
+   "id": "yhwh",
+   "kind": "key-term",
+   "term": "יהוה",
+   "transliteration": "YHWH",
+   "language": "hebrew",
+   "preferred": [
+    "the LORD",
+    "LORD"
+   ],
+   "disallowed": [
+    "Yahweh",
+    "Jehovah",
+    "Yahveh",
+    "Jahweh"
+   ],
+   "flagged": [],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§5.1",
+    "§5.2"
+   ],
+   "web_c": "LORD (capitals; footnote at first occurrence, e.g. Ruth 1:6)",
+   "note": "Small capitals in typeset output. After 'Adonai' render GOD. Notes may say that LORD stands for the four-letter name, without vocalizing it.",
+   "status": "adopted-provisionally"
+  },
+  {
+   "id": "adonai-yhwh",
+   "kind": "key-term",
+   "term": "אֲדֹנָי יהוה",
+   "transliteration": "Adonai YHWH",
+   "language": "hebrew",
+   "preferred": [
+    "the Lord GOD"
+   ],
+   "disallowed": [
+    "Lord Yahweh",
+    "Lord Jehovah"
+   ],
+   "flagged": [],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§5.1"
+   ],
+   "web_c": "Lord GOD",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "yhwh-tseva-ot",
+   "kind": "key-term",
+   "term": "יהוה צְבָאוֹת",
+   "transliteration": "YHWH tseva'ot",
+   "language": "hebrew",
+   "preferred": [
+    "the LORD of hosts"
+   ],
+   "disallowed": [
+    "Yahweh of Armies",
+    "LORD of Armies"
+   ],
+   "flagged": [],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§5.1"
+   ],
+   "web_c": null,
+   "note": "WEB editions use 'of Armies'; check WEB-C per book.",
+   "status": "provisional"
+  },
+  {
+   "id": "shaddai",
+   "kind": "key-term",
+   "term": "שַׁדַּי",
+   "transliteration": "Shaddai",
+   "language": "hebrew",
+   "preferred": [
+    "the Almighty",
+    "God Almighty"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§5.5"
+   ],
+   "web_c": "the Almighty (Ruth 1:20-21)",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "kyrios",
+   "kind": "key-term",
+   "term": "κύριος",
+   "transliteration": "kyrios",
+   "language": "greek",
+   "preferred": [
+    "Lord"
+   ],
+   "disallowed": [
+    "LORD"
+   ],
+   "flagged": [],
+   "scope": [
+    "OT-greek",
+    "NT"
+   ],
+   "policy": [
+    "§5.5"
+   ],
+   "web_c": null,
+   "note": "Greek does not distinguish YHWH from other uses; ordinary case, also in OT quotations.",
+   "status": "provisional"
+  },
+  {
+   "id": "hesed",
+   "kind": "key-term",
+   "term": "חֶסֶד",
+   "transliteration": "hesed",
+   "language": "hebrew",
+   "preferred": [
+    "kindness",
+    "loyal kindness",
+    "steadfast love",
+    "mercy"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "lovingkindness",
+    "loving kindness",
+    "kindly"
+   ],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§7.4"
+   ],
+   "web_c": "kindly / kindness (Ruth); loving kindness (Psalms)",
+   "note": "Choose one rendering per context type within a book and note the first occurrence. Ruth: covenant loyalty between kin (Ruth reviews' global issue on hesed). Psalms: liturgical familiarity of 'mercy' / 'steadfast love'.",
+   "status": "provisional"
+  },
+  {
+   "id": "go-el",
+   "kind": "key-term",
+   "term": "גֹּאֵל",
+   "transliteration": "go'el",
+   "language": "hebrew",
+   "preferred": [
+    "kinsman-redeemer"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "near kinsman",
+    "kinsman"
+   ],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.4"
+   ],
+   "web_c": "near kinsman; the part/duty of a kinsman",
+   "note": "Related: ga'al 'redeem', ge'ullah 'right of redemption'. Keep the redeem- family visible so the theme of redemption carries through the book. A checker must work on the Hebrew lemma: WEB-C's 'kinsman' in 3:2 renders moda'at (relative), not go'el.",
+   "status": "provisional"
+  },
+  {
+   "id": "ga-al",
+   "kind": "key-term",
+   "term": "גָּאַל",
+   "transliteration": "ga'al",
+   "language": "hebrew",
+   "preferred": [
+    "redeem"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "do the kinsman's duty",
+    "perform the part of a kinsman"
+   ],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.4"
+   ],
+   "web_c": "redeem; do the duty of a kinsman (3:13)",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "ge-ullah",
+   "kind": "key-term",
+   "term": "גְּאֻלָּה",
+   "transliteration": "ge'ullah",
+   "language": "hebrew",
+   "preferred": [
+    "right of redemption",
+    "redemption"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.4"
+   ],
+   "web_c": "right of redemption; redeeming",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "mo-aviyyah",
+   "kind": "key-term",
+   "term": "מוֹאֲבִיָּה",
+   "transliteration": "mo'aviyyah",
+   "language": "hebrew",
+   "preferred": [
+    "the Moabite",
+    "Moabite woman"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "Moabitess",
+    "Moabite lady"
+   ],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.2"
+   ],
+   "web_c": "Moabitess; Moabite lady (2:6)",
+   "note": "Archaic feminine suffix; provisional (Ruth reviews' global issue).",
+   "status": "provisional"
+  },
+  {
+   "id": "hinneh",
+   "kind": "key-term",
+   "term": "הִנֵּה",
+   "transliteration": "hinneh",
+   "language": "hebrew",
+   "preferred": [
+    "look",
+    "see",
+    "here is",
+    "now",
+    "(untranslated)"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "behold"
+   ],
+   "scope": [
+    "OT-hebrew"
+   ],
+   "policy": [
+    "§7.2"
+   ],
+   "web_c": null,
+   "note": "'Behold' is kept only in fixed liturgical or devotional phrases.",
+   "status": "provisional"
+  },
+  {
+   "id": "idou",
+   "kind": "key-term",
+   "term": "ἰδού",
+   "transliteration": "idou",
+   "language": "greek",
+   "preferred": [
+    "look",
+    "see",
+    "here is",
+    "now",
+    "(untranslated)"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "behold"
+   ],
+   "scope": [
+    "OT-greek",
+    "NT"
+   ],
+   "policy": [
+    "§7.2"
+   ],
+   "web_c": null,
+   "note": "Exceptions kept: John 1:29; Luke 1:38; John 19:26-27.",
+   "status": "provisional"
+  },
+  {
+   "id": "kecharitomene",
+   "kind": "key-term",
+   "term": "κεχαριτωμένη",
+   "transliteration": "kecharitōmenē",
+   "language": "greek",
+   "preferred": [
+    "full of grace"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "favored one",
+    "highly favored one"
+   ],
+   "scope": [
+    "LUK"
+   ],
+   "policy": [
+    "§8.1"
+   ],
+   "web_c": "you highly favored one (Luke 1:28)",
+   "note": "Footnote the perfect passive participle and the alternative 'favored one'.",
+   "status": "provisional"
+  },
+  {
+   "id": "adelphos",
+   "kind": "key-term",
+   "term": "ἀδελφός",
+   "transliteration": "adelphos",
+   "language": "greek",
+   "preferred": [
+    "brother",
+    "brothers"
+   ],
+   "disallowed": [
+    "cousin",
+    "cousins"
+   ],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§6.5",
+    "§6.6",
+    "§8.2"
+   ],
+   "web_c": null,
+   "note": "Never 'cousins' in the text for the brothers of Jesus; footnote the wider kin sense (§8.2). 'Brothers and sisters' for vocative adelphoi only where §6.6 allows, with a footnote.",
+   "status": "provisional"
+  },
+  {
+   "id": "adelphe",
+   "kind": "key-term",
+   "term": "ἀδελφή",
+   "transliteration": "adelphē",
+   "language": "greek",
+   "preferred": [
+    "sister",
+    "sisters"
+   ],
+   "disallowed": [
+    "cousin",
+    "cousins"
+   ],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§6.5",
+    "§8.2"
+   ],
+   "web_c": null,
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "adelphos-tobit",
+   "kind": "key-term",
+   "term": "ἀδελφός / ἀδελφή",
+   "transliteration": "adelphos / adelphē",
+   "language": "greek",
+   "preferred": [
+    "brother",
+    "sister",
+    "kinsman",
+    "kinswoman",
+    "relative"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§6.5",
+    "§7.4"
+   ],
+   "web_c": "brother, sister, kindred (also for spouses: 'sister' for a wife)",
+   "note": "Tobit uses adelphos/adelphē for kin, fellow Israelites and spouses (Tobit reviews' global issue on kinship terms). Keep 'brother'/'sister' in address where the relationship is the point (e.g. 'Brother Azarias'); 'kinsman'/'relative' where the sense is wider kin, with one rule applied across the book. Lemma-based: 'cousin' is correct for anepsios (e.g. 7:2) and is not governed by this entry.",
+   "status": "provisional"
+  },
+  {
+   "id": "almah",
+   "kind": "key-term",
+   "term": "עַלְמָה",
+   "transliteration": "'almah",
+   "language": "hebrew",
+   "preferred": [
+    "virgin"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "young woman",
+    "maiden"
+   ],
+   "scope": [
+    "ISA"
+   ],
+   "policy": [
+    "§8.3"
+   ],
+   "web_c": "the virgin (Isaiah 7:14)",
+   "note": "Isaiah 7:14 only; footnote the Hebrew sense 'young woman of marriageable age'. Elsewhere (e.g. Genesis 24:43) by context.",
+   "status": "provisional"
+  },
+  {
+   "id": "parthenos",
+   "kind": "key-term",
+   "term": "παρθένος",
+   "transliteration": "parthenos",
+   "language": "greek",
+   "preferred": [
+    "virgin"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "young woman"
+   ],
+   "scope": [
+    "MAT",
+    "LUK",
+    "NT"
+   ],
+   "policy": [
+    "§8.3"
+   ],
+   "web_c": null,
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "petros-petra",
+   "kind": "key-term",
+   "term": "Πέτρος / πέτρα",
+   "transliteration": "Petros / petra",
+   "language": "greek",
+   "preferred": [
+    "Peter",
+    "rock"
+   ],
+   "disallowed": [
+    "pebble",
+    "stone (for petra in Matt 16:18)"
+   ],
+   "flagged": [],
+   "scope": [
+    "MAT"
+   ],
+   "policy": [
+    "§8.4"
+   ],
+   "web_c": null,
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "ekklesia",
+   "kind": "key-term",
+   "term": "ἐκκλησία",
+   "transliteration": "ekklēsia",
+   "language": "greek",
+   "preferred": [
+    "church"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "assembly",
+    "congregation"
+   ],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.8"
+   ],
+   "web_c": "assembly (throughout)",
+   "note": "'Assembly' only for secular or Old Testament gatherings (Acts 19:32, 39, 41; 7:38).",
+   "status": "provisional"
+  },
+  {
+   "id": "episkopos",
+   "kind": "key-term",
+   "term": "ἐπίσκοπος",
+   "transliteration": "episkopos",
+   "language": "greek",
+   "preferred": [
+    "bishop",
+    "overseer"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.8"
+   ],
+   "web_c": "overseer",
+   "note": "'Bishop' where the church office is named (Phil 1:1; 1 Tim 3:2; Titus 1:7) with note 'or overseer'; 'overseer' for the function (Acts 20:28; 1 Pet 2:25).",
+   "status": "provisional"
+  },
+  {
+   "id": "presbyteros",
+   "kind": "key-term",
+   "term": "πρεσβύτερος",
+   "transliteration": "presbyteros",
+   "language": "greek",
+   "preferred": [
+    "presbyter",
+    "elder"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.8"
+   ],
+   "web_c": "elder",
+   "note": "'Presbyter' for the church office (Acts 14:23; 15; 20:17; 1 Tim 5:17, 19; Titus 1:5; Jas 5:14; 1 Pet 5:1); 'elder' for age and Jewish elders.",
+   "status": "provisional"
+  },
+  {
+   "id": "diakonos",
+   "kind": "key-term",
+   "term": "διάκονος",
+   "transliteration": "diakonos",
+   "language": "greek",
+   "preferred": [
+    "deacon",
+    "servant",
+    "minister"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.8"
+   ],
+   "web_c": "servant",
+   "note": "'Deacon' where the office is named alongside bishops (Phil 1:1; 1 Tim 3:8, 12). Romans 16:1 reserved for human decision.",
+   "status": "provisional"
+  },
+  {
+   "id": "dikaioo",
+   "kind": "key-term",
+   "term": "δικαιόω",
+   "transliteration": "dikaioō",
+   "language": "greek",
+   "preferred": [
+    "justify"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "declare righteous",
+    "make righteous",
+    "shown to be righteous"
+   ],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.7",
+    "§8.10"
+   ],
+   "web_c": null,
+   "note": "Same English verb in Paul and James.",
+   "status": "provisional"
+  },
+  {
+   "id": "dikaiosyne",
+   "kind": "key-term",
+   "term": "δικαιοσύνη",
+   "transliteration": "dikaiosynē",
+   "language": "greek",
+   "preferred": [
+    "righteousness",
+    "justice"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "NT",
+    "OT-greek"
+   ],
+   "policy": [
+    "§8.7"
+   ],
+   "web_c": null,
+   "note": "'Righteousness' in Paul; 'justice' where English requires it, variation noted.",
+   "status": "provisional"
+  },
+  {
+   "id": "pistis",
+   "kind": "key-term",
+   "term": "πίστις",
+   "transliteration": "pistis",
+   "language": "greek",
+   "preferred": [
+    "faith",
+    "faithfulness"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§8.7"
+   ],
+   "web_c": null,
+   "note": "Never add 'alone' or 'only' in Paul (e.g. Rom 3:28). pistis Christou: 'faith in Christ', footnote 'or the faithfulness of Christ'. 'Faithfulness' for God's fidelity (Rom 3:3).",
+   "status": "provisional"
+  },
+  {
+   "id": "ouk-ek-pisteos-monon",
+   "kind": "key-term",
+   "term": "οὐκ ἐκ πίστεως μόνον",
+   "transliteration": "ouk ek pisteōs monon",
+   "language": "greek",
+   "preferred": [
+    "not by faith alone"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "not only by faith"
+   ],
+   "scope": [
+    "JAS"
+   ],
+   "policy": [
+    "§8.10"
+   ],
+   "web_c": "not only by faith (James 2:24)",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "trogo",
+   "kind": "key-term",
+   "term": "τρώγω",
+   "transliteration": "trōgō",
+   "language": "greek",
+   "preferred": [
+    "feed on"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "chew",
+    "gnaw",
+    "munch"
+   ],
+   "scope": [
+    "JHN"
+   ],
+   "policy": [
+    "§8.6"
+   ],
+   "web_c": "eats (6:54, 56); feeds on (6:57)",
+   "note": "John 6:54-58 consistently, with a footnote on the change from esthiō/phagein.",
+   "status": "provisional"
+  },
+  {
+   "id": "alethes-brosis",
+   "kind": "key-term",
+   "term": "ἀληθὴς βρῶσις",
+   "transliteration": "alēthēs brōsis",
+   "language": "greek",
+   "preferred": [
+    "true food"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "food indeed"
+   ],
+   "scope": [
+    "JHN"
+   ],
+   "policy": [
+    "§8.6",
+    "§4.4.2"
+   ],
+   "web_c": "food indeed (Byzantine alēthōs)",
+   "note": "",
+   "status": "provisional"
+  },
+  {
+   "id": "amen-lego-hymin",
+   "kind": "key-term",
+   "term": "ἀμὴν λέγω ὑμῖν",
+   "transliteration": "amēn legō hymin",
+   "language": "greek",
+   "preferred": [
+    "Amen, I say to you"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "Most certainly I tell you",
+    "Truly I tell you"
+   ],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§7.1"
+   ],
+   "web_c": "Most certainly I tell you",
+   "note": "Provisional; familiar from the liturgy (LA no. 40).",
+   "status": "provisional"
+  },
+  {
+   "id": "ho-huios-tou-anthropou",
+   "kind": "key-term",
+   "term": "ὁ υἱὸς τοῦ ἀνθρώπου",
+   "transliteration": "ho huios tou anthrōpou",
+   "language": "greek",
+   "preferred": [
+    "the Son of Man"
+   ],
+   "disallowed": [
+    "the Human One",
+    "the human being",
+    "mortal"
+   ],
+   "flagged": [],
+   "scope": [
+    "NT"
+   ],
+   "policy": [
+    "§6.3"
+   ],
+   "web_c": null,
+   "note": "LA no. 31(b).",
+   "status": "provisional"
+  },
+  {
+   "id": "ben-adam",
+   "kind": "key-term",
+   "term": "בֶּן אָדָם",
+   "transliteration": "ben 'adam",
+   "language": "hebrew",
+   "preferred": [
+    "son of man"
+   ],
+   "disallowed": [
+    "mortal",
+    "human being"
+   ],
+   "flagged": [],
+   "scope": [
+    "PSA",
+    "DAN",
+    "EZK"
+   ],
+   "policy": [
+    "§6.3"
+   ],
+   "web_c": null,
+   "note": "Keep where the NT applies the text to Christ (Psalm 8:4 / Hebrews 2:6); Ezekiel's address 'son of man' likewise kept.",
+   "status": "provisional"
+  },
+  {
+   "id": "eleemosyne",
+   "kind": "key-term",
+   "term": "ἐλεημοσύνη",
+   "transliteration": "eleēmosynē",
+   "language": "greek",
+   "preferred": [
+    "almsgiving",
+    "alms"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "alms deeds",
+    "charity"
+   ],
+   "scope": [
+    "TOB",
+    "SIR",
+    "NT"
+   ],
+   "policy": [
+    "§7.2",
+    "§7.4"
+   ],
+   "web_c": "alms; alms deeds",
+   "note": "'Almsgiving' for the practice, 'alms' for the gift; 'mercy' only where the sense is broader. Tobit reviews' global issue; provisional.",
+   "status": "provisional"
+  },
+  {
+   "id": "daimonion",
+   "kind": "key-term",
+   "term": "δαιμόνιον",
+   "transliteration": "daimonion",
+   "language": "greek",
+   "preferred": [
+    "demon"
+   ],
+   "disallowed": [],
+   "flagged": [
+    "evil spirit"
+   ],
+   "scope": [
+    "TOB",
+    "NT"
+   ],
+   "policy": [
+    "§7.4"
+   ],
+   "web_c": "evil spirit (Tobit; footnote 'Gr. demon')",
+   "note": "Tobit reviews' global issue: WEB-C/RV render 'evil spirit' and 'demon' inconsistently.",
+   "status": "provisional"
+  },
+  {
+   "id": "pater-pateres",
+   "kind": "key-term",
+   "term": "πατήρ / πατέρες",
+   "transliteration": "patēr / pateres",
+   "language": "greek",
+   "preferred": [
+    "father(s)",
+    "ancestor(s)"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB",
+    "NT"
+   ],
+   "policy": [
+    "§6.4"
+   ],
+   "web_c": null,
+   "note": "'Fathers' for the patriarchs and kings (LA no. 31(c)); 'ancestors' acceptable for forebears generally.",
+   "status": "provisional"
+  },
+  {
+   "id": "name-rut-naomi",
+   "kind": "proper-name",
+   "term": "Naomi",
+   "language": "hebrew",
+   "original": "נָעֳמִי",
+   "preferred": [
+    "Naomi"
+   ],
+   "disallowed": [
+    "Noemi"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Naomi",
+   "refs": [
+    "Ruth 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-boaz",
+   "kind": "proper-name",
+   "term": "Boaz",
+   "language": "hebrew",
+   "original": "בֹּעַז",
+   "preferred": [
+    "Boaz"
+   ],
+   "disallowed": [
+    "Booz"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Boaz",
+   "refs": [
+    "Ruth 2:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-elimelech",
+   "kind": "proper-name",
+   "term": "Elimelech",
+   "language": "hebrew",
+   "original": "אֱלִימֶלֶךְ",
+   "preferred": [
+    "Elimelech"
+   ],
+   "disallowed": [
+    "Elimelek"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Elimelech",
+   "refs": [
+    "Ruth 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-mahlon",
+   "kind": "proper-name",
+   "term": "Mahlon",
+   "language": "hebrew",
+   "original": "מַחְלוֹן",
+   "preferred": [
+    "Mahlon"
+   ],
+   "disallowed": [
+    "Mahalon"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Mahlon",
+   "refs": [
+    "Ruth 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-chilion",
+   "kind": "proper-name",
+   "term": "Chilion",
+   "language": "hebrew",
+   "original": "כִּלְיוֹן",
+   "preferred": [
+    "Chilion"
+   ],
+   "disallowed": [
+    "Kilion",
+    "Chelion"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Chilion",
+   "refs": [
+    "Ruth 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-orpah",
+   "kind": "proper-name",
+   "term": "Orpah",
+   "language": "hebrew",
+   "original": "עָרְפָּה",
+   "preferred": [
+    "Orpah"
+   ],
+   "disallowed": [
+    "Orpha"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Orpah",
+   "refs": [
+    "Ruth 1:4"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-ruth",
+   "kind": "proper-name",
+   "term": "Ruth",
+   "language": "hebrew",
+   "original": "רוּת",
+   "preferred": [
+    "Ruth"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ruth",
+   "refs": [
+    "Ruth 1:4"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-obed",
+   "kind": "proper-name",
+   "term": "Obed",
+   "language": "hebrew",
+   "original": "עוֹבֵד",
+   "preferred": [
+    "Obed"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Obed",
+   "refs": [
+    "Ruth 4:17"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-mara",
+   "kind": "proper-name",
+   "term": "Mara",
+   "language": "hebrew",
+   "original": "מָרָא",
+   "preferred": [
+    "Mara"
+   ],
+   "disallowed": [
+    "Marah"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Mara",
+   "refs": [
+    "Ruth 1:20"
+   ],
+   "note": "Naomi's self-chosen name, 'bitter' (1:20); a footnote should give the meaning.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-bethlehem",
+   "kind": "proper-name",
+   "term": "Bethlehem",
+   "language": "hebrew",
+   "original": "בֵּית לֶחֶם",
+   "preferred": [
+    "Bethlehem"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Bethlehem",
+   "refs": [
+    "Ruth 1:1"
+   ],
+   "note": "WEB-C 'Bethlehem Judah' is flagged as archaic (Ruth reviews' global issue): prefer 'Bethlehem in Judah'.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-moab",
+   "kind": "proper-name",
+   "term": "Moab",
+   "language": "hebrew",
+   "original": "מוֹאָב",
+   "preferred": [
+    "Moab"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Moab",
+   "refs": [
+    "Ruth 1:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-ephrathites",
+   "kind": "proper-name",
+   "term": "Ephrathites",
+   "language": "hebrew",
+   "original": "אֶפְרָתִים",
+   "preferred": [
+    "Ephrathites"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ephrathites",
+   "refs": [
+    "Ruth 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-ephrathah",
+   "kind": "proper-name",
+   "term": "Ephrathah",
+   "language": "hebrew",
+   "original": "אֶפְרָתָה",
+   "preferred": [
+    "Ephrathah"
+   ],
+   "disallowed": [
+    "Ephrata",
+    "Ephratah"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ephrathah",
+   "refs": [
+    "Ruth 4:11"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-rachel",
+   "kind": "proper-name",
+   "term": "Rachel",
+   "language": "hebrew",
+   "original": "רָחֵל",
+   "preferred": [
+    "Rachel"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Rachel",
+   "refs": [
+    "Ruth 4:11"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-leah",
+   "kind": "proper-name",
+   "term": "Leah",
+   "language": "hebrew",
+   "original": "לֵאָה",
+   "preferred": [
+    "Leah"
+   ],
+   "disallowed": [
+    "Lia"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Leah",
+   "refs": [
+    "Ruth 4:11"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-perez",
+   "kind": "proper-name",
+   "term": "Perez",
+   "language": "hebrew",
+   "original": "פֶּרֶץ",
+   "preferred": [
+    "Perez"
+   ],
+   "disallowed": [
+    "Phares",
+    "Pharez"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Perez",
+   "refs": [
+    "Ruth 4:12"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-tamar",
+   "kind": "proper-name",
+   "term": "Tamar",
+   "language": "hebrew",
+   "original": "תָּמָר",
+   "preferred": [
+    "Tamar"
+   ],
+   "disallowed": [
+    "Thamar"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Tamar",
+   "refs": [
+    "Ruth 4:12"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-hezron",
+   "kind": "proper-name",
+   "term": "Hezron",
+   "language": "hebrew",
+   "original": "חֶצְרוֹן",
+   "preferred": [
+    "Hezron"
+   ],
+   "disallowed": [
+    "Esron",
+    "Hesron"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Hezron",
+   "refs": [
+    "Ruth 4:18"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-ram",
+   "kind": "proper-name",
+   "term": "Ram",
+   "language": "hebrew",
+   "original": "רָם",
+   "preferred": [
+    "Ram"
+   ],
+   "disallowed": [
+    "Aram"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ram",
+   "refs": [
+    "Ruth 4:19"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-amminadab",
+   "kind": "proper-name",
+   "term": "Amminadab",
+   "language": "hebrew",
+   "original": "עַמִּינָדָב",
+   "preferred": [
+    "Amminadab"
+   ],
+   "disallowed": [
+    "Aminadab"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Amminadab",
+   "refs": [
+    "Ruth 4:19"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-nahshon",
+   "kind": "proper-name",
+   "term": "Nahshon",
+   "language": "hebrew",
+   "original": "נַחְשׁוֹן",
+   "preferred": [
+    "Nahshon"
+   ],
+   "disallowed": [
+    "Nahasson",
+    "Naasson"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Nahshon",
+   "refs": [
+    "Ruth 4:20"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-salmon",
+   "kind": "proper-name",
+   "term": "Salmon",
+   "language": "hebrew",
+   "original": "שַׂלְמָה / שַׂלְמוֹן",
+   "preferred": [
+    "Salmon"
+   ],
+   "disallowed": [
+    "Salma",
+    "Salmah"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Salmon",
+   "refs": [
+    "Ruth 4:20",
+    "Ruth 4:21"
+   ],
+   "note": "Hebrew spells the name two ways (4:20 Salmah, 4:21 Salmon); WEB-C uses 'Salmon' for both, which is the usual practice.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-rut-jesse",
+   "kind": "proper-name",
+   "term": "Jesse",
+   "language": "hebrew",
+   "original": "יִשַׁי",
+   "preferred": [
+    "Jesse"
+   ],
+   "disallowed": [
+    "Isai"
+   ],
+   "flagged": [],
+   "scope": [
+    "RUT"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Jesse",
+   "refs": [
+    "Ruth 4:17"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-tobit",
+   "kind": "proper-name",
+   "term": "Tobit",
+   "language": "greek",
+   "original": "Τωβειτ (GI); Τωβειθ (GII)",
+   "preferred": [
+    "Tobit"
+   ],
+   "disallowed": [
+    "Tobith"
+   ],
+   "flagged": [
+    "Tobias (Vulgate/Douay name for the father)"
+   ],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Tobit",
+   "refs": [
+    "Tobit 1:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-tobias",
+   "kind": "proper-name",
+   "term": "Tobias",
+   "language": "greek",
+   "original": "Τωβιας",
+   "preferred": [
+    "Tobias"
+   ],
+   "disallowed": [
+    "Tobiah"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Tobias",
+   "refs": [
+    "Tobit 1:9"
+   ],
+   "note": "NABRE uses 'Tobiah'. Swapping to it would be a book-wide decision (§7.5).",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-tobiel",
+   "kind": "proper-name",
+   "term": "Tobiel",
+   "language": "greek",
+   "original": "Τωβιηλ",
+   "preferred": [
+    "Tobiel"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Tobiel",
+   "refs": [
+    "Tobit 1:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-anna",
+   "kind": "proper-name",
+   "term": "Anna",
+   "language": "greek",
+   "original": "Ἅννα",
+   "preferred": [
+    "Anna"
+   ],
+   "disallowed": [
+    "Hannah"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Anna",
+   "refs": [
+    "Tobit 1:9"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-raguel",
+   "kind": "proper-name",
+   "term": "Raguel",
+   "language": "greek",
+   "original": "Ῥαγουηλ",
+   "preferred": [
+    "Raguel"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Raguel",
+   "refs": [
+    "Tobit 3:7"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-sarah",
+   "kind": "proper-name",
+   "term": "Sarah",
+   "language": "greek",
+   "original": "Σαρρα",
+   "preferred": [
+    "Sarah"
+   ],
+   "disallowed": [
+    "Sara"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Sarah",
+   "refs": [
+    "Tobit 3:7"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-edna",
+   "kind": "proper-name",
+   "term": "Edna",
+   "language": "greek",
+   "original": "Ἔδνα",
+   "preferred": [
+    "Edna"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Edna",
+   "refs": [
+    "Tobit 7:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-raphael",
+   "kind": "proper-name",
+   "term": "Raphael",
+   "language": "greek",
+   "original": "Ῥαφαηλ",
+   "preferred": [
+    "Raphael"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Raphael",
+   "refs": [
+    "Tobit 3:17"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-azarias",
+   "kind": "proper-name",
+   "term": "Azarias",
+   "language": "greek",
+   "original": "Ἀζαριας",
+   "preferred": [
+    "Azarias"
+   ],
+   "disallowed": [
+    "Azariah"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Azarias",
+   "refs": [
+    "Tobit 5:12"
+   ],
+   "note": "The name Raphael gives himself (5:12). NABRE and most modern English Bibles use 'Azariah'.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-ananias",
+   "kind": "proper-name",
+   "term": "Ananias",
+   "language": "greek",
+   "original": "Ἁνανιας",
+   "preferred": [
+    "Ananias"
+   ],
+   "disallowed": [
+    "Hananiah"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ananias",
+   "refs": [
+    "Tobit 5:12"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-asmodaeus",
+   "kind": "proper-name",
+   "term": "Asmodaeus",
+   "language": "greek",
+   "original": "Ἀσμοδαυς",
+   "preferred": [
+    "Asmodaeus"
+   ],
+   "disallowed": [
+    "Asmodeus"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Asmodaeus",
+   "refs": [
+    "Tobit 3:8"
+   ],
+   "note": "'Asmodeus' is the usual modern spelling (NABRE).",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-achiacharus",
+   "kind": "proper-name",
+   "term": "Achiacharus",
+   "language": "greek",
+   "original": "Ἀχιαχαρος",
+   "preferred": [
+    "Achiacharus"
+   ],
+   "disallowed": [
+    "Ahikar",
+    "Ahiqar",
+    "Achior"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Achiacharus",
+   "refs": [
+    "Tobit 1:21"
+   ],
+   "note": "RV form kept by WEB-C. Common modern forms: Ahikar / Ahiqar (NABRE); the Nova Vulgata has Achicarus. Book-wide naming question (Tobit reviews' global issues on names).",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-nasbas",
+   "kind": "proper-name",
+   "term": "Nasbas",
+   "language": "greek",
+   "original": "Νασβας",
+   "preferred": [
+    "Nasbas"
+   ],
+   "disallowed": [
+    "Nadab"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Nasbas",
+   "refs": [
+    "Tobit 11:18"
+   ],
+   "note": "GI 11:18. GII and the Nova Vulgata read Nadab: a recension difference, not a spelling.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-aman",
+   "kind": "proper-name",
+   "term": "Aman",
+   "language": "greek",
+   "original": "Ἀμαν (Alexandrinus); Vaticanus reads Ἀδαμ",
+   "preferred": [
+    "Aman"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Aman",
+   "refs": [
+    "Tobit 14:10"
+   ],
+   "note": "14:10: WEB-C follows Alexandrinus; Vaticanus has Adam. GII differs (verify the GII form before adding an alternative).",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-gabael",
+   "kind": "proper-name",
+   "term": "Gabael",
+   "language": "greek",
+   "original": "Γαβαηλ",
+   "preferred": [
+    "Gabael"
+   ],
+   "disallowed": [
+    "Gabelus"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Gabael",
+   "refs": [
+    "Tobit 1:14"
+   ],
+   "note": "Also the name of Tobit's ancestor in 1:1.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-gabrias",
+   "kind": "proper-name",
+   "term": "Gabrias",
+   "language": "greek",
+   "original": "Γαβριας",
+   "preferred": [
+    "Gabrias"
+   ],
+   "disallowed": [
+    "Gabri"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Gabrias",
+   "refs": [
+    "Tobit 1:14"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-nineveh",
+   "kind": "proper-name",
+   "term": "Nineveh",
+   "language": "greek",
+   "original": "Νινευη",
+   "preferred": [
+    "Nineveh"
+   ],
+   "disallowed": [
+    "Ninive"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Nineveh",
+   "refs": [
+    "Tobit 1:3"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-ecbatana",
+   "kind": "proper-name",
+   "term": "Ecbatana",
+   "language": "greek",
+   "original": "Ἐκβατανα",
+   "preferred": [
+    "Ecbatana"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Ecbatana",
+   "refs": [
+    "Tobit 3:7"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-rages",
+   "kind": "proper-name",
+   "term": "Rages",
+   "language": "greek",
+   "original": "Ῥαγοι",
+   "preferred": [
+    "Rages"
+   ],
+   "disallowed": [
+    "Rhages"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Rages",
+   "refs": [
+    "Tobit 1:14"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-media",
+   "kind": "proper-name",
+   "term": "Media",
+   "language": "greek",
+   "original": "Μηδια",
+   "preferred": [
+    "Media"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Media",
+   "refs": [
+    "Tobit 1:14"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-enemessar",
+   "kind": "proper-name",
+   "term": "Enemessar",
+   "language": "greek",
+   "original": "Ἐνεμεσσαρος (gen. Ἐνεμεσσαρου)",
+   "preferred": [
+    "Enemessar"
+   ],
+   "disallowed": [
+    "Shalmaneser",
+    "Salmanasar"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Enemessar",
+   "refs": [
+    "Tobit 1:2",
+    "Tobit 1:13",
+    "Tobit 1:15",
+    "Tobit 1:16"
+   ],
+   "note": "GI's form of Shalmaneser. WEB-C keeps 'Enemessar' in the text with the footnote 'That is, Shalmaneser' (1:2). The disallowed list applies to the text, not to footnotes.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-sennacherib",
+   "kind": "proper-name",
+   "term": "Sennacherib",
+   "language": "greek",
+   "original": "Σενναχηρειμ (Alexandrinus); Vaticanus reads Ἀχηρειλ",
+   "preferred": [
+    "Sennacherib"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Sennacherib",
+   "refs": [
+    "Tobit 1:15",
+    "Tobit 1:18"
+   ],
+   "note": "1:15, 1:18: WEB-C follows Alexandrinus against Vaticanus's corrupt Acherel.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-sarchedonus",
+   "kind": "proper-name",
+   "term": "Sarchedonus",
+   "language": "greek",
+   "original": "Σαχερδονος",
+   "preferred": [
+    "Sarchedonus"
+   ],
+   "disallowed": [
+    "Esarhaddon",
+    "Esar-haddon"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Sarchedonus",
+   "refs": [
+    "Tobit 1:21",
+    "Tobit 1:22"
+   ],
+   "note": "GI's form of Esarhaddon. WEB-C keeps 'Sarchedonus' with the footnote 'That is, Esar-haddon' (1:21). Text only.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-naphtali",
+   "kind": "proper-name",
+   "term": "Naphtali",
+   "language": "greek",
+   "original": "Νεφθαλειμ",
+   "preferred": [
+    "Naphtali"
+   ],
+   "disallowed": [
+    "Nephthali",
+    "Nephtali"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Naphtali",
+   "refs": [
+    "Tobit 1:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-thisbe",
+   "kind": "proper-name",
+   "term": "Thisbe",
+   "language": "greek",
+   "original": "Θισβη",
+   "preferred": [
+    "Thisbe"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Thisbe",
+   "refs": [
+    "Tobit 1:2"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-kedesh",
+   "kind": "proper-name",
+   "term": "Kedesh",
+   "language": "greek",
+   "original": "Κυδιως",
+   "preferred": [
+    "Kedesh"
+   ],
+   "disallowed": [
+    "Kydios",
+    "Cades"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Kedesh",
+   "refs": [
+    "Tobit 1:2"
+   ],
+   "note": "RV/WEB-C identify GI's Kydiōs with Kedesh Naphtali.",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-anael",
+   "kind": "proper-name",
+   "term": "Anael",
+   "language": "greek",
+   "original": "Ἁναηλ",
+   "preferred": [
+    "Anael"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Anael",
+   "refs": [
+    "Tobit 1:21"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-elymais",
+   "kind": "proper-name",
+   "term": "Elymais",
+   "language": "greek",
+   "original": "Ἐλλυμαις",
+   "preferred": [
+    "Elymais"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Elymais",
+   "refs": [
+    "Tobit 2:10"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-tigris",
+   "kind": "proper-name",
+   "term": "Tigris",
+   "language": "greek",
+   "original": "Τιγρις",
+   "preferred": [
+    "Tigris"
+   ],
+   "disallowed": [],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Tigris",
+   "refs": [
+    "Tobit 6:1"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  },
+  {
+   "id": "name-tob-jathan",
+   "kind": "proper-name",
+   "term": "Jathan",
+   "language": "greek",
+   "original": "Ἰαθαν",
+   "preferred": [
+    "Jathan"
+   ],
+   "disallowed": [
+    "Nathan"
+   ],
+   "flagged": [],
+   "scope": [
+    "TOB"
+   ],
+   "policy": [
+    "§7.5"
+   ],
+   "web_c": "Jathan",
+   "refs": [
+    "Tobit 5:13"
+   ],
+   "note": "",
+   "status": "provisional (WEB-C baseline)"
+  }
+ ]
+}
