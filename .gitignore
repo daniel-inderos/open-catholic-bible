@@ -7,3 +7,12 @@ scratch/
 # Opt-in Rahlfs-based morphology: unclear license chain, never commit (see LICENSES.md)
 sources/lxx-morph/
 data/local/
+
+# Build output, dependencies, local env and deploy state (anywhere in the tree)
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.vercel/
+screenshots/
