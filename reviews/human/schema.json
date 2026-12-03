@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reviews/human/schema.json",
+  "title": "Human verdicts on AI review flags",
+  "description": "One file per book (reviews/human/<book>.json): an array of decisions by a named human reviewer on verses flagged by the AI reviewers. The first use is the Ruth packet of unanimous flags (docs/review-packets/ruth-unanimous.md). Empty until a person fills it in. scripts/build_stats.py reads it: a unanimous flag counts as upheld when the latest decision on it is 'uphold' or 'modify' (the verse does need a change), and as not upheld when it is 'reject'.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["ref", "decision", "reviewer", "date"],
+    "additionalProperties": false,
+    "properties": {
+      "ref": { "type": "string", "pattern": "^[0-9]+:[0-9]+$", "description": "Verse key in WEB-C numbering, e.g. \"4:5\"." },
+      "decision": {
+        "enum": ["uphold", "reject", "modify"],
+        "description": "uphold: the flag is right and a listed suggestion (or the adjudicated text) can stand; modify: the flag is right but the wording should be different (give it in modified_text); reject: WEB-C is fine here."
+      },
+      "preferred_suggestion": { "type": ["string", "null"], "description": "Reviewer id of the suggestion the decision adopts, if any (e.g. \"claude-opus-5-5\")." },
+      "modified_text": { "type": ["string", "null"], "description": "The complete replacement verse, for decision 'modify' (policy §11.4: one complete text, no inline alternatives)." },
+      "comment": { "type": "string", "description": "Reasoning, citing the Hebrew/Greek or a scholarly source." },
+      "reviewer": { "type": "string", "description": "Name (or published handle) of the human reviewer, and their relevant qualification." },
+      "date": { "type": "string", "format": "date", "description": "ISO date of the decision, e.g. 2027-01-15." },
+      "packet": { "type": "string", "description": "The packet the decision answers, e.g. \"docs/review-packets/ruth-unanimous.md\"." }
+    }
+  }
+}

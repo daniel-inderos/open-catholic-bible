@@ -1,0 +1,894 @@
+{
+ "generated_by": "scripts/build_stats.py",
+ "note": "The one source of every count on the website and in the README block. Do not edit by hand.",
+ "definitions": {
+  "flag": "a verse whose FINAL verdict (after the cross-check) is not ok",
+  "initial flag": "a verse whose initial verdict is not ok; the cross-check table counts these",
+  "withdrawn": "an initial flag downgraded to ok after the cross-check, kept on record",
+  "accuracy agreement": "agreement after treating every policy-track flag as ok (policy §11.2)",
+  "unanimous flag": "a verse flagged (minor or significant) by every reviewer of the book"
+ },
+ "reviewers": [
+  {
+   "id": "claude-opus-5-5",
+   "label": "Claude Opus 5.5"
+  },
+  {
+   "id": "gemini-4-neon",
+   "label": "Gemini 4 Neon"
+  },
+  {
+   "id": "gpt-6-2-astra",
+   "label": "GPT 6.2 Astra"
+  }
+ ],
+ "totals": {
+  "canon_books": 73,
+  "books_reviewed": 2,
+  "books_remaining": 71,
+  "verses_reviewed": 329,
+  "verse_reviews": 987,
+  "reviewers": 3,
+  "flagged_any": 81,
+  "flagged_all": 19,
+  "significant_any": 15,
+  "adjudicated": 71,
+  "post_hoc_compared": 71,
+  "post_hoc_agreed": 55
+ },
+ "books": {
+  "ruth": {
+   "name": "Ruth",
+   "code": "RUT",
+   "verse_count": 85,
+   "chapter_count": 4,
+   "reviewers": [
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gpt-6-2-astra"
+   ],
+   "models": {
+    "claude-opus-5-5": {
+     "label": "Claude Opus 5.5",
+     "source": "reviews/ruth.review.json",
+     "initial": {
+      "ok": 60,
+      "minor": 23,
+      "significant": 2
+     },
+     "final": {
+      "ok": 62,
+      "minor": 21,
+      "significant": 2
+     },
+     "flagged_initial": 25,
+     "flagged_final": 23,
+     "withdrawn": [
+      "1:18",
+      "1:21"
+     ],
+     "changed_after_cross_check": [
+      "1:18",
+      "1:21"
+     ],
+     "issue_types": {
+      "accuracy": 10,
+      "consistency": 8,
+      "ambiguity silently resolved": 7,
+      "archaism": 5
+     },
+     "cross_check": {
+      "supported": 17,
+      "partially_supported": 7,
+      "not_supported": 1
+     },
+     "cross_checked": 25,
+     "tracks": {
+      "accuracy": 16,
+      "policy": 7
+     },
+     "accuracy_final": {
+      "ok": 69,
+      "minor": 14,
+      "significant": 2
+     },
+     "recension_follows": null,
+     "global_issues": 8,
+     "with_revision": 25
+    },
+    "gemini-4-neon": {
+     "label": "Gemini 4 Neon",
+     "source": "reviews/gemini-4-neon/ruth.review.json",
+     "initial": {
+      "ok": 57,
+      "minor": 25,
+      "significant": 3
+     },
+     "final": {
+      "ok": 57,
+      "minor": 25,
+      "significant": 3
+     },
+     "flagged_initial": 28,
+     "flagged_final": 28,
+     "withdrawn": [],
+     "changed_after_cross_check": [],
+     "issue_types": {
+      "accuracy": 17,
+      "archaism": 13,
+      "ambiguity silently resolved": 7,
+      "consistency": 6,
+      "omission": 3
+     },
+     "cross_check": {
+      "supported": 25,
+      "partially_supported": 2,
+      "not_addressed": 1
+     },
+     "cross_checked": 28,
+     "tracks": {
+      "accuracy": 23,
+      "policy": 5
+     },
+     "accuracy_final": {
+      "ok": 62,
+      "minor": 20,
+      "significant": 3
+     },
+     "recension_follows": null,
+     "global_issues": 5,
+     "with_revision": 28
+    },
+    "gpt-6-2-astra": {
+     "label": "GPT 6.2 Astra",
+     "source": "reviews/gpt-6-2-astra/ruth.review.json",
+     "initial": {
+      "ok": 73,
+      "minor": 10,
+      "significant": 2
+     },
+     "final": {
+      "ok": 73,
+      "minor": 10,
+      "significant": 2
+     },
+     "flagged_initial": 12,
+     "flagged_final": 12,
+     "withdrawn": [],
+     "changed_after_cross_check": [],
+     "issue_types": {
+      "accuracy": 6,
+      "ambiguity silently resolved": 3,
+      "omission": 3
+     },
+     "cross_check": {
+      "supported": 9,
+      "partially_supported": 3
+     },
+     "cross_checked": 12,
+     "tracks": {
+      "accuracy": 12,
+      "policy": 0
+     },
+     "accuracy_final": {
+      "ok": 73,
+      "minor": 10,
+      "significant": 2
+     },
+     "recension_follows": null,
+     "global_issues": 0,
+     "with_revision": 12
+    }
+   },
+   "union": {
+    "flagged_any": 32,
+    "flagged_all": 8,
+    "flagged_majority": 23,
+    "significant_any": 3,
+    "significant_all": 2,
+    "all_ok": 53
+   },
+   "unanimous_flag_refs": [
+    "1:13",
+    "1:14",
+    "2:14",
+    "2:20",
+    "3:9",
+    "4:1",
+    "4:5",
+    "4:11"
+   ],
+   "tracks": {
+    "accuracy": {
+     "flagged_any": 27,
+     "flagged_all": 7,
+     "flagged_majority": 17,
+     "significant_any": 3,
+     "significant_all": 2,
+     "all_ok": 58
+    },
+    "policy_only_verses": 5,
+    "policy_only_refs": [
+     "2:1",
+     "2:10",
+     "3:2",
+     "3:10",
+     "4:20"
+    ],
+    "flags": {
+     "accuracy": 51,
+     "policy": 12
+    }
+   },
+   "agreement": {
+    "all": {
+     "n": 85,
+     "pairs": [
+      {
+       "a": "claude-opus-5-5",
+       "b": "gemini-4-neon",
+       "n": 85,
+       "exact": 73,
+       "exact_rate": 0.8588,
+       "kappa3": 0.6772,
+       "binary": 74,
+       "binary_rate": 0.8706,
+       "kappa_binary": 0.6931,
+       "both_flagged": 20,
+       "only_a": 3,
+       "only_b": 8
+      },
+      {
+       "a": "claude-opus-5-5",
+       "b": "gpt-6-2-astra",
+       "n": 85,
+       "exact": 70,
+       "exact_rate": 0.8235,
+       "kappa3": 0.4869,
+       "binary": 70,
+       "binary_rate": 0.8235,
+       "kappa_binary": 0.4738,
+       "both_flagged": 10,
+       "only_a": 13,
+       "only_b": 2
+      },
+      {
+       "a": "gemini-4-neon",
+       "b": "gpt-6-2-astra",
+       "n": 85,
+       "exact": 62,
+       "exact_rate": 0.7294,
+       "kappa3": 0.3038,
+       "binary": 63,
+       "binary_rate": 0.7412,
+       "kappa_binary": 0.3145,
+       "both_flagged": 9,
+       "only_a": 19,
+       "only_b": 3
+      }
+     ],
+     "fleiss3": 0.4895,
+     "fleiss_binary": 0.494,
+     "mean_pair_exact": 0.8039,
+     "mean_pair_kappa3": 0.4893,
+     "mean_pair_binary": 0.8118,
+     "mean_pair_kappa_binary": 0.4938
+    },
+    "accuracy": {
+     "n": 85,
+     "pairs": [
+      {
+       "a": "claude-opus-5-5",
+       "b": "gemini-4-neon",
+       "n": 85,
+       "exact": 73,
+       "exact_rate": 0.8588,
+       "kappa3": 0.6167,
+       "binary": 74,
+       "binary_rate": 0.8706,
+       "kappa_binary": 0.6375,
+       "both_flagged": 14,
+       "only_a": 2,
+       "only_b": 9
+      },
+      {
+       "a": "claude-opus-5-5",
+       "b": "gpt-6-2-astra",
+       "n": 85,
+       "exact": 73,
+       "exact_rate": 0.8588,
+       "kappa3": 0.501,
+       "binary": 73,
+       "binary_rate": 0.8588,
+       "kappa_binary": 0.489,
+       "both_flagged": 8,
+       "only_a": 8,
+       "only_b": 4
+      },
+      {
+       "a": "gemini-4-neon",
+       "b": "gpt-6-2-astra",
+       "n": 85,
+       "exact": 67,
+       "exact_rate": 0.7882,
+       "kappa3": 0.3863,
+       "binary": 68,
+       "binary_rate": 0.8,
+       "kappa_binary": 0.4036,
+       "both_flagged": 9,
+       "only_a": 14,
+       "only_b": 3
+      }
+     ],
+     "fleiss3": 0.5001,
+     "fleiss_binary": 0.5098,
+     "mean_pair_exact": 0.8353,
+     "mean_pair_kappa3": 0.5013,
+     "mean_pair_binary": 0.8431,
+     "mean_pair_kappa_binary": 0.51
+    }
+   },
+   "chapters": [
+    {
+     "n": 1,
+     "verses": 22,
+     "flagged": 6
+    },
+    {
+     "n": 2,
+     "verses": 23,
+     "flagged": 8
+    },
+    {
+     "n": 3,
+     "verses": 18,
+     "flagged": 10
+    },
+    {
+     "n": 4,
+     "verses": 22,
+     "flagged": 8
+    }
+   ],
+   "independent": {
+    "file": "reviews/adjudication/ruth.adjudication.json",
+    "by": "Grok 4.7 (xAI)",
+    "judged": 25,
+    "by_verdict": {
+     "ok": 4,
+     "minor": 20,
+     "significant": 1
+    },
+    "by_track": {
+     "accuracy": 15,
+     "policy": 6,
+     "none": 4
+    },
+    "three_way_ties": 0,
+    "invalid_suggestions": 30,
+    "needs_human_decision": [
+     "1:15",
+     "2:7",
+     "3:16",
+     "4:4"
+    ],
+    "recommended_texts": 17,
+    "post_hoc_compared": 25,
+    "post_hoc_agreed": 20
+   },
+   "reviewer_judgments": [
+    {
+     "by": "GPT 6.2 Astra",
+     "comparison": "three-way",
+     "file": "reviews/comparison/ruth.three-way.json",
+     "counts": {
+      "ok": 59,
+      "minor": 24,
+      "significant": 2
+     },
+     "needs_change": 26,
+     "significant": [
+      "4:5",
+      "4:11"
+     ],
+     "complete": true,
+     "judged": 25
+    }
+   ],
+   "suggestions": {
+    "suggestions": 65,
+    "legacy_violations": 46,
+    "with_notes": 30,
+    "incomplete": 29,
+    "cross_recension": 0,
+    "adjudicator_invalid": 30,
+    "recommended_texts": 17
+   },
+   "human": {
+    "file": "reviews/human/ruth.json",
+    "unanimous_flags": 8,
+    "reviewed": 0,
+    "uphold": 0,
+    "modify": 0,
+    "reject": 0,
+    "upheld": 0,
+    "fraction_upheld": null
+   }
+  },
+  "tobit": {
+   "name": "Tobit",
+   "code": "TOB",
+   "verse_count": 244,
+   "chapter_count": 14,
+   "reviewers": [
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "gpt-6-2-astra"
+   ],
+   "models": {
+    "claude-opus-5-5": {
+     "label": "Claude Opus 5.5",
+     "source": "reviews/claude-opus-5-5/tobit.review.json",
+     "initial": {
+      "ok": 223,
+      "minor": 20,
+      "significant": 1
+     },
+     "final": {
+      "ok": 223,
+      "minor": 20,
+      "significant": 1
+     },
+     "flagged_initial": 21,
+     "flagged_final": 21,
+     "withdrawn": [],
+     "changed_after_cross_check": [],
+     "issue_types": {
+      "accuracy": 15,
+      "silent recension mixing": 5,
+      "archaism": 5,
+      "ambiguity silently resolved": 2,
+      "consistency": 1
+     },
+     "cross_check": {
+      "supported": 21
+     },
+     "cross_checked": 21,
+     "tracks": {
+      "accuracy": 17,
+      "policy": 4
+     },
+     "accuracy_final": {
+      "ok": 227,
+      "minor": 16,
+      "significant": 1
+     },
+     "recension_follows": {
+      "GI": 205,
+      "GI-A": 32,
+      "mixed": 5,
+      "other": 2
+     },
+     "global_issues": 8,
+     "with_revision": 21
+    },
+    "gemini-4-neon": {
+     "label": "Gemini 4 Neon",
+     "source": "reviews/gemini-4-neon/tobit.review.json",
+     "initial": {
+      "ok": 201,
+      "minor": 32,
+      "significant": 11
+     },
+     "final": {
+      "ok": 202,
+      "minor": 31,
+      "significant": 11
+     },
+     "flagged_initial": 43,
+     "flagged_final": 42,
+     "withdrawn": [
+      "14:15"
+     ],
+     "changed_after_cross_check": [
+      "14:15"
+     ],
+     "issue_types": {
+      "accuracy": 27,
+      "archaism": 18,
+      "silent recension mixing": 9,
+      "omission": 6,
+      "consistency": 3,
+      "ambiguity silently resolved": 2
+     },
+     "cross_check": {
+      "supported": 38,
+      "partially_supported": 4,
+      "not_supported": 1
+     },
+     "cross_checked": 43,
+     "tracks": {
+      "accuracy": 36,
+      "policy": 6
+     },
+     "accuracy_final": {
+      "ok": 208,
+      "minor": 25,
+      "significant": 11
+     },
+     "recension_follows": {
+      "GI": 180,
+      "GI-A": 53,
+      "mixed": 10,
+      "other": 1
+     },
+     "global_issues": 7,
+     "with_revision": 43
+    },
+    "gpt-6-2-astra": {
+     "label": "GPT 6.2 Astra",
+     "source": "reviews/gpt-6-2-astra/tobit.review.json",
+     "initial": {
+      "ok": 224,
+      "minor": 16,
+      "significant": 4
+     },
+     "final": {
+      "ok": 224,
+      "minor": 16,
+      "significant": 4
+     },
+     "flagged_initial": 20,
+     "flagged_final": 20,
+     "withdrawn": [],
+     "changed_after_cross_check": [],
+     "issue_types": {
+      "accuracy": 10,
+      "archaism": 4,
+      "silent recension mixing": 3,
+      "ambiguity silently resolved": 2,
+      "omission": 1
+     },
+     "cross_check": {
+      "supported": 17,
+      "partially_supported": 2,
+      "not_supported": 1
+     },
+     "cross_checked": 20,
+     "tracks": {
+      "accuracy": 16,
+      "policy": 4
+     },
+     "accuracy_final": {
+      "ok": 228,
+      "minor": 12,
+      "significant": 4
+     },
+     "recension_follows": {
+      "GI": 217,
+      "GI-A": 22,
+      "mixed": 3,
+      "other": 1,
+      "GII": 1
+     },
+     "global_issues": 0,
+     "with_revision": 20
+    }
+   },
+   "union": {
+    "flagged_any": 49,
+    "flagged_all": 11,
+    "flagged_majority": 23,
+    "significant_any": 12,
+    "significant_all": 0,
+    "all_ok": 195
+   },
+   "unanimous_flag_refs": [
+    "1:21",
+    "1:22",
+    "2:11",
+    "2:14",
+    "3:8",
+    "3:16",
+    "5:3",
+    "6:7",
+    "10:2",
+    "10:5",
+    "13:16"
+   ],
+   "tracks": {
+    "accuracy": {
+     "flagged_any": 43,
+     "flagged_all": 9,
+     "flagged_majority": 17,
+     "significant_any": 12,
+     "significant_all": 0,
+     "all_ok": 201
+    },
+    "policy_only_verses": 6,
+    "policy_only_refs": [
+     "2:5",
+     "3:3",
+     "10:6",
+     "12:22",
+     "13:17",
+     "14:11"
+    ],
+    "flags": {
+     "accuracy": 69,
+     "policy": 14
+    }
+   },
+   "agreement": {
+    "all": {
+     "n": 244,
+     "pairs": [
+      {
+       "a": "claude-opus-5-5",
+       "b": "gemini-4-neon",
+       "n": 244,
+       "exact": 209,
+       "exact_rate": 0.8566,
+       "kappa3": 0.3838,
+       "binary": 219,
+       "binary_rate": 0.8975,
+       "kappa_binary": 0.5517,
+       "both_flagged": 19,
+       "only_a": 2,
+       "only_b": 23
+      },
+      {
+       "a": "claude-opus-5-5",
+       "b": "gpt-6-2-astra",
+       "n": 244,
+       "exact": 224,
+       "exact_rate": 0.918,
+       "kappa3": 0.473,
+       "binary": 227,
+       "binary_rate": 0.9303,
+       "kappa_binary": 0.5474,
+       "both_flagged": 12,
+       "only_a": 9,
+       "only_b": 8
+      },
+      {
+       "a": "gemini-4-neon",
+       "b": "gpt-6-2-astra",
+       "n": 244,
+       "exact": 204,
+       "exact_rate": 0.8361,
+       "kappa3": 0.2901,
+       "binary": 210,
+       "binary_rate": 0.8607,
+       "kappa_binary": 0.3831,
+       "both_flagged": 14,
+       "only_a": 28,
+       "only_b": 6
+      }
+     ],
+     "fleiss3": 0.3671,
+     "fleiss_binary": 0.4836,
+     "mean_pair_exact": 0.8702,
+     "mean_pair_kappa3": 0.3823,
+     "mean_pair_binary": 0.8962,
+     "mean_pair_kappa_binary": 0.4941
+    },
+    "accuracy": {
+     "n": 244,
+     "pairs": [
+      {
+       "a": "claude-opus-5-5",
+       "b": "gemini-4-neon",
+       "n": 244,
+       "exact": 213,
+       "exact_rate": 0.873,
+       "kappa3": 0.3649,
+       "binary": 221,
+       "binary_rate": 0.9057,
+       "kappa_binary": 0.5207,
+       "both_flagged": 15,
+       "only_a": 2,
+       "only_b": 21
+      },
+      {
+       "a": "claude-opus-5-5",
+       "b": "gpt-6-2-astra",
+       "n": 244,
+       "exact": 228,
+       "exact_rate": 0.9344,
+       "kappa3": 0.4852,
+       "binary": 231,
+       "binary_rate": 0.9467,
+       "kappa_binary": 0.5775,
+       "both_flagged": 10,
+       "only_a": 7,
+       "only_b": 6
+      },
+      {
+       "a": "gemini-4-neon",
+       "b": "gpt-6-2-astra",
+       "n": 244,
+       "exact": 208,
+       "exact_rate": 0.8525,
+       "kappa3": 0.2536,
+       "binary": 212,
+       "binary_rate": 0.8689,
+       "kappa_binary": 0.3232,
+       "both_flagged": 10,
+       "only_a": 26,
+       "only_b": 6
+      }
+     ],
+     "fleiss3": 0.348,
+     "fleiss_binary": 0.456,
+     "mean_pair_exact": 0.8866,
+     "mean_pair_kappa3": 0.3679,
+     "mean_pair_binary": 0.9071,
+     "mean_pair_kappa_binary": 0.4738
+    }
+   },
+   "chapters": [
+    {
+     "n": 1,
+     "verses": 22,
+     "flagged": 6
+    },
+    {
+     "n": 2,
+     "verses": 14,
+     "flagged": 5
+    },
+    {
+     "n": 3,
+     "verses": 17,
+     "flagged": 5
+    },
+    {
+     "n": 4,
+     "verses": 21,
+     "flagged": 7
+    },
+    {
+     "n": 5,
+     "verses": 22,
+     "flagged": 3
+    },
+    {
+     "n": 6,
+     "verses": 17,
+     "flagged": 2
+    },
+    {
+     "n": 7,
+     "verses": 18,
+     "flagged": 4
+    },
+    {
+     "n": 8,
+     "verses": 21,
+     "flagged": 0
+    },
+    {
+     "n": 9,
+     "verses": 6,
+     "flagged": 1
+    },
+    {
+     "n": 10,
+     "verses": 12,
+     "flagged": 4
+    },
+    {
+     "n": 11,
+     "verses": 19,
+     "flagged": 2
+    },
+    {
+     "n": 12,
+     "verses": 22,
+     "flagged": 3
+    },
+    {
+     "n": 13,
+     "verses": 18,
+     "flagged": 5
+    },
+    {
+     "n": 14,
+     "verses": 15,
+     "flagged": 2
+    }
+   ],
+   "independent": {
+    "file": "reviews/adjudication/tobit.adjudication.json",
+    "by": "Grok 4.7 (xAI)",
+    "judged": 46,
+    "by_verdict": {
+     "ok": 4,
+     "minor": 33,
+     "significant": 9
+    },
+    "by_track": {
+     "accuracy": 35,
+     "policy": 7,
+     "none": 4
+    },
+    "three_way_ties": 3,
+    "invalid_suggestions": 27,
+    "needs_human_decision": [
+     "2:11",
+     "3:16",
+     "3:17",
+     "4:6",
+     "5:18",
+     "13:12",
+     "13:18"
+    ],
+    "recommended_texts": 41,
+    "post_hoc_compared": 46,
+    "post_hoc_agreed": 35
+   },
+   "reviewer_judgments": [
+    {
+     "by": "Claude Opus 5.5",
+     "comparison": "claude-vs-gemini",
+     "file": "reviews/comparison/tobit.claude-vs-gemini.json",
+     "counts": {
+      "ok": 202,
+      "minor": 37,
+      "significant": 5
+     },
+     "needs_change": 42,
+     "significant": [
+      "1:21",
+      "1:22",
+      "2:11",
+      "2:14",
+      "3:8"
+     ],
+     "complete": true,
+     "judged": 0
+    },
+    {
+     "by": "GPT 6.2 Astra",
+     "comparison": "three-way",
+     "file": "reviews/comparison/tobit.three-way.json",
+     "counts": {
+      "ok": 200,
+      "minor": 39,
+      "significant": 5
+     },
+     "needs_change": 44,
+     "significant": [
+      "1:21",
+      "1:22",
+      "3:8",
+      "3:16",
+      "7:11"
+     ],
+     "complete": true,
+     "judged": 46
+    }
+   ],
+   "suggestions": {
+    "suggestions": 84,
+    "legacy_violations": 19,
+    "with_notes": 9,
+    "incomplete": 14,
+    "cross_recension": 5,
+    "adjudicator_invalid": 27,
+    "recommended_texts": 41
+   },
+   "human": {
+    "file": null,
+    "unanimous_flags": 11,
+    "reviewed": 0,
+    "uphold": 0,
+    "modify": 0,
+    "reject": 0,
+    "upheld": 0,
+    "fraction_upheld": null
+   }
+  }
+ }
+}
