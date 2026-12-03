@@ -1,0 +1,882 @@
+{
+ "generated_by": "scripts/build_manifest.py",
+ "what_it_shows": "The order in which these files were committed to this repository, and a SHA-256 of each file's current contents.",
+ "what_it_does_not_show": "Commit dates are written by whoever commits (author-controlled) and are not third-party timestamps. Commit order does not prove that a model was blind to other reviews; the models also share training data.",
+ "dates": "ISO 8601 with UTC offset; 'date' is the author date, 'committer_date' the commit date",
+ "files": [
+  {
+   "path": "reviews/adjudication/README.md",
+   "category": "adjudication",
+   "first_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "last_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "sha256": "4b0e2ad66160fa7ff3330e9b8f86670ee0b72f21a29c8fff89cc0eb30d2ec397",
+   "bytes": 5318,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/adjudication/ruth.adjudication.json",
+   "category": "adjudication",
+   "first_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "last_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "sha256": "6aa9b0f607b0d178622fd1a2b9bc14067b256cc6ca203d2cbf99b465843069dc",
+   "bytes": 67560,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/adjudication/ruth.adjudication.md",
+   "category": "adjudication",
+   "first_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "last_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "sha256": "27947013d8e7cf9da3f9985358a250f34de81cb421062397fdeefe77ce0e0964",
+   "bytes": 40902,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/adjudication/tobit.adjudication.json",
+   "category": "adjudication",
+   "first_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "last_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "sha256": "ba1d974ed05f2e65010d99b27549f89d81db8f4b6ad0cf8ca4b108e49db62c0f",
+   "bytes": 132145,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/adjudication/tobit.adjudication.md",
+   "category": "adjudication",
+   "first_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "last_commit": {
+    "hash": "a558805201cd59aff9c8a533b481245f9b12c5fd",
+    "date": "2026-12-02T20:21:50-06:00",
+    "committer_date": "2026-12-02T20:21:50-06:00",
+    "subject": "Reviews: adjudicate the Ruth and Tobit disagreements independently"
+   },
+   "sha256": "41abcc987d2d642a257ee3cfe898f4220941ec6060d021aabf7bf9daf3622df7",
+   "bytes": 90239,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.claude-vs-gemini.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "last_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "sha256": "4bad817322b076a3b8734344669117fdd6439d8f8ffab16b51bb198603bcc55c",
+   "bytes": 64579,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.claude-vs-gemini.md",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "last_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "sha256": "ce043a5b106d8fb96a5802bded9e2b460f0a9694ce747dc45af6151377367235",
+   "bytes": 21664,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.judgments.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "last_commit": {
+    "hash": "5d94e352fed37c386741413d7a59a776b34e42bc",
+    "date": "2026-12-02T17:24:43-06:00",
+    "committer_date": "2026-12-02T17:24:43-06:00",
+    "subject": "Ruth: compare Claude Opus 5.5 and Gemini 4 Neon reviews"
+   },
+   "sha256": "0f0bab4ec5f67a430851fa0ced21e2ec8b933403f3e8e080e994e04b9b221511",
+   "bytes": 12518,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.three-way.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "b77a829022b8bbe497dfff8e8e38ef60463fd680974dd7c1e7ccbe831890a8b9",
+   "bytes": 23477,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.three-way.judgments.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "7ee45388e2868abb0e0b48e1cba9c99007e84d1ae54a11c684a8695c49542675",
+   "bytes": 3830,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/ruth.three-way.md",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "d631c1e03faebc2d84b8baf12a25d2e4781ab12aa4e95ff8cc2127406652a176",
+   "bytes": 8128,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.claude-vs-gemini.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "last_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "sha256": "3ac3bd39b18898880f23cd43c55e48acda4ffacf1420a6e6521d5406198ff573",
+   "bytes": 221452,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.claude-vs-gemini.md",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "last_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "sha256": "9d1bfcd6d86f1a23cd3b482349a71cc9cdb8e62558c642147b6d34bb7e347e6f",
+   "bytes": 30830,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.judgments.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "last_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "sha256": "6901a26948110afc6be72c26d25729b6fd9361dce05146f1e396bacd73005c2d",
+   "bytes": 15561,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.three-way.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "7432013c0951f546d8969de5ad94ce044cfbb5bfa45066409f7d16f54725215c",
+   "bytes": 58452,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.three-way.judgments.json",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "a4989cfb232a6a8991299c70557c705113143d660a3cfdef94ff0d0617b97275",
+   "bytes": 7140,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/comparison/tobit.three-way.md",
+   "category": "comparison",
+   "first_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "last_commit": {
+    "hash": "5b8fa5f590237b2c5e1030492382dd4c6c9dcf83",
+    "date": "2026-12-02T18:21:21-06:00",
+    "committer_date": "2026-12-02T18:21:21-06:00",
+    "subject": "Compare three independent Ruth and Tobit reviews and adjudicate disagreements"
+   },
+   "sha256": "8b40a69365dbd888f124fd0d0707475a95a04e6b8bcd0f87e651474d0c40799f",
+   "bytes": 17857,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/human/ruth.json",
+   "category": "human verdicts",
+   "first_commit": {
+    "hash": "52d111a345e803572d3b5755c6b5a27e6cc483a6",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:59-06:00",
+    "subject": "Stats: one generated source for every count (reviews/derived/stats.json)"
+   },
+   "last_commit": {
+    "hash": "52d111a345e803572d3b5755c6b5a27e6cc483a6",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:59-06:00",
+    "subject": "Stats: one generated source for every count (reviews/derived/stats.json)"
+   },
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "bytes": 3,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/human/schema.json",
+   "category": "human verdicts",
+   "first_commit": {
+    "hash": "52d111a345e803572d3b5755c6b5a27e6cc483a6",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:59-06:00",
+    "subject": "Stats: one generated source for every count (reviews/derived/stats.json)"
+   },
+   "last_commit": {
+    "hash": "52d111a345e803572d3b5755c6b5a27e6cc483a6",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:59-06:00",
+    "subject": "Stats: one generated source for every count (reviews/derived/stats.json)"
+   },
+   "sha256": "da84ac0e839ace6288f1b5f39decf49c4d2325659dd9f749b3774a979427bdb5",
+   "bytes": 2096,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "docs/glossary.json",
+   "category": "policy",
+   "first_commit": {
+    "hash": "70c8a3686f33d74e9eb020443896096b964a85da",
+    "date": "2026-12-02T19:48:02-06:00",
+    "committer_date": "2026-12-02T19:48:02-06:00",
+    "subject": "Add draft Catholic translation policy (v0.1) and key-term glossary"
+   },
+   "last_commit": {
+    "hash": "70c8a3686f33d74e9eb020443896096b964a85da",
+    "date": "2026-12-02T19:48:02-06:00",
+    "committer_date": "2026-12-02T19:48:02-06:00",
+    "subject": "Add draft Catholic translation policy (v0.1) and key-term glossary"
+   },
+   "sha256": "ab3ce827bc0957df8de15cabfcee9be4b347ced2df65dd13504a5ecbe323beb3",
+   "bytes": 42749,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "docs/translation-policy.md",
+   "category": "policy",
+   "first_commit": {
+    "hash": "70c8a3686f33d74e9eb020443896096b964a85da",
+    "date": "2026-12-02T19:48:02-06:00",
+    "committer_date": "2026-12-02T19:48:02-06:00",
+    "subject": "Add draft Catholic translation policy (v0.1) and key-term glossary"
+   },
+   "last_commit": {
+    "hash": "70c8a3686f33d74e9eb020443896096b964a85da",
+    "date": "2026-12-02T19:48:02-06:00",
+    "committer_date": "2026-12-02T19:48:02-06:00",
+    "subject": "Add draft Catholic translation policy (v0.1) and key-term glossary"
+   },
+   "sha256": "6d378e5020f7d649e8b89369ab8dc3b7ad01cae349c3337461e85ddbafaf0dac",
+   "bytes": 53100,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/claude-opus-5-5.ruth.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "e1f6ffeac71d5914576b9b39ad86efcc97e94e23036d5f32bf7a6b848df1ab1b",
+   "bytes": 2154,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/claude-opus-5-5.tobit.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "2e8375861a40c398409fb4186338e50d92a6d0a6be272547c274d5f2da2e335c",
+   "bytes": 3568,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/gemini-4-neon.ruth.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "a66218551a1296c84959502c1a20447140c51c7c90a7b5d9509a8d6eb9d4f4a6",
+   "bytes": 2498,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/gemini-4-neon.tobit.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "97dbd3f5f7d8d41d6c507ea044fb05c7cb23e26e19f2a49d9597c90fbeebf316",
+   "bytes": 8191,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/gpt-6-2-astra.ruth-tobit.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "0840bcfef15900a5570af6f3d8fa43a5b032198fa5f8b41926226672c2f8036a",
+   "bytes": 2650,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/grok-4.7.adjudication.md",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "c8c5fa050ffee408f7051175665fdcdb7a559f8f369231d82bbdc2aeb819b5b2",
+   "bytes": 4936,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/prompts/index.json",
+   "category": "prompt",
+   "first_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "last_commit": {
+    "hash": "889542018ef5f15f844e190b093de9ed2d045155",
+    "date": "2026-12-02T20:43:52-06:00",
+    "committer_date": "2026-12-02T20:43:52-06:00",
+    "subject": "Reviews: publish the verbatim prompts and run settings"
+   },
+   "sha256": "3ae49bcb2a842ae643322c56d56d527d6c8d846bf1f79ad995e526879094febd",
+   "bytes": 1824,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/claude-opus-5-5/tobit.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "83742b8eec7a007459c68f25fc6a9eabe9219ab7",
+    "date": "2026-12-02T17:52:14-06:00",
+    "committer_date": "2026-12-02T17:52:14-06:00",
+    "subject": "Tobit: blind Claude Opus 5.5 review against GI (Vaticanus + Swete apparatus)"
+   },
+   "last_commit": {
+    "hash": "83742b8eec7a007459c68f25fc6a9eabe9219ab7",
+    "date": "2026-12-02T17:52:14-06:00",
+    "committer_date": "2026-12-02T17:52:14-06:00",
+    "subject": "Tobit: blind Claude Opus 5.5 review against GI (Vaticanus + Swete apparatus)"
+   },
+   "sha256": "4ed3fca3d034009e301cb15736380e0cf89986e2d340c8fa2664831797006a05",
+   "bytes": 85273,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/claude-opus-5-5/tobit.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "83742b8eec7a007459c68f25fc6a9eabe9219ab7",
+    "date": "2026-12-02T17:52:14-06:00",
+    "committer_date": "2026-12-02T17:52:14-06:00",
+    "subject": "Tobit: blind Claude Opus 5.5 review against GI (Vaticanus + Swete apparatus)"
+   },
+   "last_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "sha256": "3fe8ab0322275fe0167c394d59bf923c7038ab0302d49217635ad87b4ec57549",
+   "bytes": 474331,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/claude-opus-5-5/tobit.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "83742b8eec7a007459c68f25fc6a9eabe9219ab7",
+    "date": "2026-12-02T17:52:14-06:00",
+    "committer_date": "2026-12-02T17:52:14-06:00",
+    "subject": "Tobit: blind Claude Opus 5.5 review against GI (Vaticanus + Swete apparatus)"
+   },
+   "last_commit": {
+    "hash": "83742b8eec7a007459c68f25fc6a9eabe9219ab7",
+    "date": "2026-12-02T17:52:14-06:00",
+    "committer_date": "2026-12-02T17:52:14-06:00",
+    "subject": "Tobit: blind Claude Opus 5.5 review against GI (Vaticanus + Swete apparatus)"
+   },
+   "sha256": "e146a40d152f8f7e0ec1dac7e24dce77c9f12e0a2751db528a40a47b28a8d4ec",
+   "bytes": 85363,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/ruth.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "sha256": "a401500b4771494db32b678373c4be3ed43ec9415e5e462cfa8e4e7f0a38239b",
+   "bytes": 51482,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/ruth.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "sha256": "da81eaf1d8e1f247d474f9ed8f5b986605fab493d7f0dc4ee398d8ddf6e9d837",
+   "bytes": 116307,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/ruth.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "365df8ebb37bbe9ca7b2a3364efaa742c71e2121",
+    "date": "2026-12-02T17:21:35-06:00",
+    "committer_date": "2026-12-02T17:21:35-06:00",
+    "subject": "Ruth: blind Gemini 4 Neon review"
+   },
+   "sha256": "5f1bd3eb664583df4709c99b5455f195ad883950c84c47be579c4f794aa5608b",
+   "bytes": 60600,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/tobit.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "109dc2d31e0944bfe1bfc79e68c4ab2625fc9f10",
+    "date": "2026-12-02T18:01:17-06:00",
+    "committer_date": "2026-12-02T18:01:54-06:00",
+    "subject": "Tobit: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "109dc2d31e0944bfe1bfc79e68c4ab2625fc9f10",
+    "date": "2026-12-02T18:01:17-06:00",
+    "committer_date": "2026-12-02T18:01:54-06:00",
+    "subject": "Tobit: blind Gemini 4 Neon review"
+   },
+   "sha256": "3e25e46c52dd34398fa806389398524a5e9562c428aec5ec6cd6fb4516e260ea",
+   "bytes": 131870,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/tobit.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "109dc2d31e0944bfe1bfc79e68c4ab2625fc9f10",
+    "date": "2026-12-02T18:01:17-06:00",
+    "committer_date": "2026-12-02T18:01:54-06:00",
+    "subject": "Tobit: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "371371268ee0e9719e1ab245a09a0ced093af943",
+    "date": "2026-12-02T18:05:29-06:00",
+    "committer_date": "2026-12-02T18:05:29-06:00",
+    "subject": "Tobit: compare the Claude and Gemini blind reviews; generalize compare_reviews.py"
+   },
+   "sha256": "fec334cc4fcb7fe589325bd8ff7e763fa1d0b91aad62f5f8310960c6dfbea1cb",
+   "bytes": 520120,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gemini-4-neon/tobit.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "109dc2d31e0944bfe1bfc79e68c4ab2625fc9f10",
+    "date": "2026-12-02T18:01:17-06:00",
+    "committer_date": "2026-12-02T18:01:54-06:00",
+    "subject": "Tobit: blind Gemini 4 Neon review"
+   },
+   "last_commit": {
+    "hash": "109dc2d31e0944bfe1bfc79e68c4ab2625fc9f10",
+    "date": "2026-12-02T18:01:17-06:00",
+    "committer_date": "2026-12-02T18:01:54-06:00",
+    "subject": "Tobit: blind Gemini 4 Neon review"
+   },
+   "sha256": "87afecf673bc9a5dd75ed079231515de8275ea8c501a8c0f864b68667d3dbec9",
+   "bytes": 161172,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/ruth.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "da9cb8ae9bef5d9097640469312b2f02527f94c43cab1a365b63bfc4550ab6e4",
+   "bytes": 29894,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/ruth.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "2685e676175fbbef2e0f355e2866e7e4501bd5ebbcd8e766084cdfabff2b023b",
+   "bytes": 89360,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/ruth.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "a551f9a1c01a1e7d06fe3cfd9bec2ffb6184378a47125d72e7ea3c22ed19d828",
+   "bytes": 25945,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/tobit.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "1d5c3d3022fd9568b072a7a44d420bf996b51eac198a9a3c95383720918d3c34",
+   "bytes": 109740,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/tobit.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "68039bec27f1e70ebea92d3f02181bc045d27d5bfc12114828dd48c579abbdd1",
+   "bytes": 475948,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/gpt-6-2-astra/tobit.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "last_commit": {
+    "hash": "905bc464dea859c8d803f426f34557e292a3d99d",
+    "date": "2026-12-02T18:18:39-06:00",
+    "committer_date": "2026-12-02T18:18:39-06:00",
+    "subject": "Ruth + Tobit: blind GPT 6.2 Astra review"
+   },
+   "sha256": "92ee00b0147ad62fa0b47ee1c8aa53ad960fa1b01da167dc3e16ae9d5d0ada03",
+   "bytes": 74683,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/ruth.annotations.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "last_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "sha256": "6341df4d5ee37808c6a9e0a88cce72231667c3f230a5222df19d0cdfcab48237",
+   "bytes": 40721,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/ruth.review.json",
+   "category": "review",
+   "first_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "last_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "sha256": "31d88a4b5ba846d19f111a6f692ed00bc048e351e7a60a765b6857cd8d9f6731",
+   "bytes": 101157,
+   "uncommitted_changes": false
+  },
+  {
+   "path": "reviews/ruth.review.md",
+   "category": "review",
+   "first_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "last_commit": {
+    "hash": "a06d271cf6fdbe06d1485e5c218915b37a16b3cb",
+    "date": "2026-12-02T15:59:26-06:00",
+    "committer_date": "2026-12-02T15:59:26-06:00",
+    "subject": "Pilot: align WEB Catholic Edition with WLC Hebrew and review Ruth"
+   },
+   "sha256": "1f7077fa850d5b20ca91b2239f3a1aaeb83bc9cfe179e8413c27f7a63778d8c4",
+   "bytes": 50139,
+   "uncommitted_changes": false
+  }
+ ]
+}
