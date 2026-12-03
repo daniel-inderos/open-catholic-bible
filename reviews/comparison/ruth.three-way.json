@@ -1,0 +1,1112 @@
+{
+ "book": "RUT",
+ "stage": "final",
+ "reviewers": [
+  "Claude Opus 5.5",
+  "Gemini 4 Neon",
+  "GPT 6.2 Astra"
+ ],
+ "verse_count": 85,
+ "pairwise": [
+  {
+   "reviewers": [
+    "Claude Opus 5.5",
+    "Gemini 4 Neon"
+   ],
+   "exact_agreement": 73,
+   "exact_agreement_rate": 0.8588,
+   "binary_agreement": 74,
+   "binary_agreement_rate": 0.8706,
+   "cohen_kappa_3class": 0.6772,
+   "cohen_kappa_binary": 0.6931
+  },
+  {
+   "reviewers": [
+    "Claude Opus 5.5",
+    "GPT 6.2 Astra"
+   ],
+   "exact_agreement": 70,
+   "exact_agreement_rate": 0.8235,
+   "binary_agreement": 70,
+   "binary_agreement_rate": 0.8235,
+   "cohen_kappa_3class": 0.4869,
+   "cohen_kappa_binary": 0.4738
+  },
+  {
+   "reviewers": [
+    "Gemini 4 Neon",
+    "GPT 6.2 Astra"
+   ],
+   "exact_agreement": 62,
+   "exact_agreement_rate": 0.7294,
+   "binary_agreement": 63,
+   "binary_agreement_rate": 0.7412,
+   "cohen_kappa_3class": 0.3038,
+   "cohen_kappa_binary": 0.3145
+  }
+ ],
+ "fleiss_kappa_3class": 0.4895,
+ "fleiss_kappa_binary": 0.494,
+ "majority_flagged_count": 23,
+ "unanimous": [
+  "1:2",
+  "1:3",
+  "1:4",
+  "1:5",
+  "1:7",
+  "1:8",
+  "1:9",
+  "1:10",
+  "1:11",
+  "1:12",
+  "1:13",
+  "1:14",
+  "1:16",
+  "1:17",
+  "1:18",
+  "1:20",
+  "1:21",
+  "1:22",
+  "2:2",
+  "2:3",
+  "2:4",
+  "2:5",
+  "2:6",
+  "2:8",
+  "2:11",
+  "2:12",
+  "2:13",
+  "2:15",
+  "2:16",
+  "2:17",
+  "2:18",
+  "2:19",
+  "2:20",
+  "2:23",
+  "3:4",
+  "3:5",
+  "3:6",
+  "3:7",
+  "3:8",
+  "3:9",
+  "3:14",
+  "3:17",
+  "3:18",
+  "4:1",
+  "4:2",
+  "4:3",
+  "4:5",
+  "4:6",
+  "4:7",
+  "4:8",
+  "4:9",
+  "4:11",
+  "4:12",
+  "4:13",
+  "4:15",
+  "4:17",
+  "4:18",
+  "4:19",
+  "4:21",
+  "4:22"
+ ],
+ "two_vs_one": [
+  "1:1",
+  "1:6",
+  "1:15",
+  "1:19",
+  "2:1",
+  "2:7",
+  "2:9",
+  "2:10",
+  "2:14",
+  "2:21",
+  "2:22",
+  "3:1",
+  "3:2",
+  "3:3",
+  "3:10",
+  "3:11",
+  "3:12",
+  "3:13",
+  "3:15",
+  "3:16",
+  "4:4",
+  "4:10",
+  "4:14",
+  "4:16",
+  "4:20"
+ ],
+ "three_distinct": [],
+ "solo_flags": [
+  "1:15",
+  "2:21",
+  "3:1",
+  "3:2",
+  "3:3",
+  "3:10",
+  "3:11",
+  "3:12",
+  "4:20"
+ ],
+ "verses": {
+  "1:1": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Temporary residence as outsiders frames the family's position in Moab. Plain “live” loses that distinction.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "1:2": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:3": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:4": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:5": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:6": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "The following clause identifies the divine visit as the provision of bread. A social call is an unlikely reading of this sentence.",
+    "agreeing_reviewers": [
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "1:7": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:8": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:9": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:10": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:11": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:12": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:13": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true
+  },
+  "1:14": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true
+  },
+  "1:15": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Either a national god or several gods is possible. A marginal alternative would preserve the question.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "1:16": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:17": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:18": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:19": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "The feminine plural identifies the speakers in a scene whose women return in chapter 4.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "1:20": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:21": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "1:22": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:1": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Wealth alone narrows the description of Boaz and makes the matching description of Ruth harder to hear.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "2:2": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:3": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:4": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:5": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:6": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:7": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "A note on the obscure final clause is warranted even if the current interpretation is retained.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "2:8": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:9": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Repeat “women” because the nearest English antecedent is the reapers and the Hebrew distinguishes the groups.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "2:10": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "“Notice me” also connects Ruth's question with Naomi's blessing in 2:19.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "2:11": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:12": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:13": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:14": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "significant",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "The singular actor matters for the portrayal of Boaz. The meal and its outcome remain clear.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "2:15": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:16": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:17": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:18": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:19": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "2:20": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true
+  },
+  "2:21": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "An additive opening better conveys that Ruth has more news for Naomi. The masculine plural itself is defensible.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "2:22": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "English makes the women sound like the potential attackers. Recast the indefinite subject.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "2:23": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:1": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "The chapter and the earlier blessing in 1:9 give “rest” its marital setting. Keep the recurring image.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "3:2": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "Ordinary kinship suits this noun. Reserve the terminology change for the distinct legal word goel.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "3:3": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "Neither the oil nor the clothing requires a more specific reconstruction of the occasion.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "3:4": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:5": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:6": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:7": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:8": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:9": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true
+  },
+  "3:10": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "“This latest kindness” makes the comparison intelligible without the dated expression.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "3:11": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "The preposition indicates action on Ruth's behalf. “For you” makes the promise clear.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "3:12": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Calling both men redeemers explains why degree of kinship matters to the decision.",
+    "agreeing_reviewers": [
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "3:13": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Preserve the connection between redeeming Ruth here and redeeming the property at the gate.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "3:14": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:15": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "WEB-C follows the masculine verb and supplies no specific unit. A variant note is optional here.",
+    "agreeing_reviewers": [
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "3:16": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "Retain the natural question in the text and note its echo of the earlier identity question.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "3:17": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "3:18": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:1": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true
+  },
+  "4:2": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:3": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:4": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "The unexpected third person can affect whom Boaz addresses. A note suffices.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "4:5": {
+   "votes": {
+    "Claude Opus 5.5": "significant",
+    "Gemini 4 Neon": "significant",
+    "GPT 6.2 Astra": "significant"
+   },
+   "majority_verdict": "significant",
+   "majority_flagged": true
+  },
+  "4:6": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:7": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:8": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:9": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:10": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "“Acquire” keeps the same legal verb across the property and marriage declarations without implying a price paid for Ruth.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "4:11": {
+   "votes": {
+    "Claude Opus 5.5": "significant",
+    "Gemini 4 Neon": "significant",
+    "GPT 6.2 Astra": "significant"
+   },
+   "majority_verdict": "significant",
+   "majority_flagged": true
+  },
+  "4:12": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:13": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:14": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "minor"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "The child brings the repeated redeemer motif to its conclusion. Restore the keyword.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "4:15": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:16": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "minor",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "minor",
+   "majority_flagged": true,
+   "gpt_post_hoc_judgment": {
+    "verdict": "minor",
+    "reason": "“Cared for him” captures the entrusted role without implying lactation.",
+    "agreeing_reviewers": [
+     "Claude Opus 5.5",
+     "Gemini 4 Neon"
+    ]
+   }
+  },
+  "4:17": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:18": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:19": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:20": {
+   "votes": {
+    "Claude Opus 5.5": "minor",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false,
+   "gpt_post_hoc_judgment": {
+    "verdict": "ok",
+    "reason": "The adjacent links establish one ancestor. A normalized proper name preserves the genealogical claim.",
+    "agreeing_reviewers": [
+     "Gemini 4 Neon",
+     "GPT 6.2 Astra"
+    ]
+   }
+  },
+  "4:21": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  },
+  "4:22": {
+   "votes": {
+    "Claude Opus 5.5": "ok",
+    "Gemini 4 Neon": "ok",
+    "GPT 6.2 Astra": "ok"
+   },
+   "majority_verdict": "ok",
+   "majority_flagged": false
+  }
+ }
+}
