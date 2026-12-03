@@ -1,0 +1,2564 @@
+{
+ "generated_by": "scripts/check_suggestions.py",
+ "policy": "docs/translation-policy.md §11.4, §11.5",
+ "books": {
+  "ruth": {
+   "claude-opus-5-5": {
+    "1:1": {
+     "original": "In the days when the judges ruled, there was a famine in the land, and a man from Bethlehem in Judah went to live as a resident alien in the country of Moab, he and his wife and his two sons.",
+     "text": "In the days when the judges ruled, there was a famine in the land, and a man from Bethlehem in Judah went to live as a resident alien in the country of Moab, he and his wife and his two sons.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Resident alien” for לָגוּר is adoptable; “ruled” for שָׁפַט is a small interpretive shift, not an error."
+     }
+    },
+    "1:6": {
+     "original": "...for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them food.",
+     "text": "...for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them food.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Opens with an ellipsis, so it is not a complete verse (§11.4)."
+     }
+    },
+    "1:13": {
+     "original": "...No, my daughters; my bitterness is too much for you to share, for the LORD's hand has gone out against me. [fn: Or \"it is far more bitter for me than for you\" or \"I am very grieved for your sake\"]",
+     "text": "...No, my daughters; my bitterness is too much for you to share, for the LORD's hand has gone out against me.",
+     "notes": [
+      "Footnote: Or \"it is far more bitter for me than for you\" or \"I am very grieved for your sake\""
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:14": {
+     "original": "...but Ruth clung to her.",
+     "text": "...but Ruth clung to her.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (5 of 20 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:18": {
+     "original": "...she said no more to her.",
+     "text": "...she said no more to her.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (6 of 15 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:19": {
+     "original": "...the whole town was stirred because of them, and the women said, \"Can this be Naomi?\"",
+     "text": "...the whole town was stirred because of them, and the women said, \"Can this be Naomi?\"",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (16 of 28 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Begins with an ellipsis (§11.4)."
+     }
+    },
+    "1:21": {
+     "original": "Keep the text; add footnote: \"LXX, Syriac and Vulgate read 'has humbled/afflicted me' (vocalizing 'innah).\"",
+     "text": null,
+     "notes": [
+      "Keep the text; add footnote: \"LXX, Syriac and Vulgate read 'has humbled/afflicted me' (vocalizing 'innah).\""
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "an instruction, not replacement text"
+     ],
+     "violations": [
+      "instruction instead of a replacement text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "2:1": {
+     "original": "Naomi had a relative on her husband's side, a man of standing and worth from the clan of Elimelech, whose name was Boaz.",
+     "text": "Naomi had a relative on her husband's side, a man of standing and worth from the clan of Elimelech, whose name was Boaz.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Standing and worth” keeps חַיִל broad enough to match 3:11."
+     }
+    },
+    "2:7": {
+     "original": "Keep WEB's sense; add footnote: \"The end of this verse is obscure in Hebrew (lit. 'this her sitting the house a little'); the Greek reads 'she has not rested in the field even a little.'\"",
+     "text": null,
+     "notes": [
+      "Keep WEB's sense; add footnote: \"The end of this verse is obscure in Hebrew (lit. 'this her sitting the house a little'); the Greek reads 'she has not rested in the field even a little.'\""
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "an instruction, not replacement text"
+     ],
+     "violations": [
+      "instruction instead of a replacement text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Not a replacement verse; it is an instruction to keep WEB-C and add a footnote (§11.4). The footnote is the right remedy."
+     }
+    },
+    "2:10": {
+     "original": "\"Why have I found such favor in your eyes that you should notice me, when I am a foreigner?\"",
+     "text": "\"Why have I found such favor in your eyes that you should notice me, when I am a foreigner?\"",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (19 of 36 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the speech, not the verse (§11.4)."
+     }
+    },
+    "2:14": {
+     "original": "...So she sat beside the reapers, and he handed her roasted grain. She ate until she was satisfied, and had some left over.",
+     "text": "...So she sat beside the reapers, and he handed her roasted grain. She ate until she was satisfied, and had some left over.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (23 of 40 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Begins with an ellipsis (§11.4). The singular subject is right."
+     }
+    },
+    "2:20": {
+     "original": "...\"The man is a close relative of ours; he is one of our redeemers.\" [fn on go'el]",
+     "text": "...\"The man is a close relative of ours; he is one of our redeemers.\"",
+     "notes": [
+      "Footnote: on go'el"
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (14 of 44 words)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "2:22": {
+     "original": "\"It is good, my daughter, that you go out with his young women, so that no one bothers you in another field.\"",
+     "text": "\"It is good, my daughter, that you go out with his young women, so that no one bothers you in another field.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the speech (§11.4). The indefinite subject is right."
+     }
+    },
+    "3:9": {
+     "original": "\"I am Ruth, your handmaid. Spread your wing over your handmaid, for you are a redeemer.\" [fn: 'wing' = the corner of a garment; a gesture of marriage (cf. Ezek 16:8) echoing 2:12]",
+     "text": "\"I am Ruth, your handmaid. Spread your wing over your handmaid, for you are a redeemer.\"",
+     "notes": [
+      "Footnote: 'wing' = the corner of a garment; a gesture of marriage (cf. Ezek 16:8) echoing 2:12"
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (16 of 28 words)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "3:13": {
+     "original": "\"...in the morning, if he will redeem you, good — let him redeem. But if he is not willing to redeem you, then, as the LORD lives, I will redeem you. Lie down until morning.\"",
+     "text": "\"...in the morning, if he will redeem you, good — let him redeem. But if he is not willing to redeem you, then, as the LORD lives, I will redeem you. Lie down until morning.\"",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (34 of 58 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Begins with an ellipsis (§11.4). “Redeem” and the sense of חָפֵץ are right."
+     }
+    },
+    "3:15": {
+     "original": "Keep \"he went into the city\" (MT); add footnotes: \"Many Hebrew manuscripts, Syriac and Vulgate: 'she went'\" and \"'measures' is supplied; the unit is unstated (probably a seah).\"",
+     "text": "Keep \"he went into the city\" (MT); add footnotes: \"Many Hebrew manuscripts, Syriac and Vulgate: 'she went'\" and \"'measures' is supplied; the unit is unstated (probably a seah).\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Not a replacement verse (§11.4). The decision to keep “he went” and footnote the variant is right."
+     }
+    },
+    "3:16": {
+     "original": "\"Who are you now, my daughter?\" [fn: i.e. 'How did it go? — are you to be his wife?']  — or keep WEB with a footnote giving the literal.",
+     "text": "\"Who are you now, my daughter?\"",
+     "notes": [
+      "Footnote: i.e. 'How did it go? — are you to be his wife?'",
+      "Or: keep WEB with a footnote giving the literal."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (6 of 27 words)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "trailing alternative (\"... or ...\")",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Not one complete verse: a bracketed footnote and an “or” (§11.4)."
+     }
+    },
+    "4:1": {
+     "original": "\"Come over here, my friend — So-and-so — and sit down!\" or \"Come over here and sit down, So-and-so!\" [fn: the narrator withholds his name]",
+     "text": "\"Come over here, my friend — So-and-so — and sit down!\"",
+     "notes": [
+      "Footnote: the narrator withholds his name",
+      "Or: \"Come over here and sit down, So-and-so!\""
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (11 of 38 words)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "trailing alternative (\"... or ...\")",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:4": {
+     "original": "Keep \"if you will not redeem it\"; add footnote: \"Hebrew 'if he will not redeem'; many manuscripts and ancient versions read 'you'.\"",
+     "text": null,
+     "notes": [
+      "Keep \"if you will not redeem it\"; add footnote: \"Hebrew 'if he will not redeem'; many manuscripts and ancient versions read 'you'.\""
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "an instruction, not replacement text"
+     ],
+     "violations": [
+      "instruction instead of a replacement text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "An instruction to keep the text and add a footnote, not a complete verse (§11.4). The remedy is right."
+     }
+    },
+    "4:5": {
+     "original": "Then Boaz said, \"On the day you acquire the field from Naomi, you also acquire Ruth the Moabite, the widow of the dead man, in order to raise up the dead man's name on his inheritance.\" [fn: Hebrew 'and from Ruth'; Vulgate and many interpreters read 'and also Ruth'. The written text (ketiv) reads 'I acquire', the read text (qere) 'you acquire'.]",
+     "text": "Then Boaz said, \"On the day you acquire the field from Naomi, you also acquire Ruth the Moabite, the widow of the dead man, in order to raise up the dead man's name on his inheritance.\"",
+     "notes": [
+      "Footnote: Hebrew 'and from Ruth'; Vulgate and many interpreters read 'and also Ruth'. The written text (ketiv) reads 'I acquire', the read text (qere) 'you acquire'."
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:10": {
+     "original": "\"I have also acquired Ruth the Moabite, the widow of Mahlon, to be my wife, to raise up the dead man's name on his inheritance...\"",
+     "text": "\"I have also acquired Ruth the Moabite, the widow of Mahlon, to be my wife, to raise up the dead man's name on his inheritance...\"",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (25 of 52 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Starts at “I have also acquired” and does not finish the verse (§11.4). “Widow” is not in אֵשֶׁת מַחְלוֹן."
+     }
+    },
+    "4:11": {
+     "original": "...who together built up the house of Israel. May you prosper in Ephrathah and be renowned in Bethlehem.",
+     "text": "...who together built up the house of Israel. May you prosper in Ephrathah and be renowned in Bethlehem.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (18 of 50 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:14": {
+     "original": "\"Blessed be the LORD, who has not left you without a redeemer today! May his name be renowned in Israel.\"",
+     "text": "\"Blessed be the LORD, who has not left you without a redeemer today! May his name be renowned in Israel.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the blessing, without “The women said” (§11.4)."
+     }
+    },
+    "4:16": {
+     "original": "Naomi took the child, held him in her lap, and became his caregiver.",
+     "text": "Naomi took the child, held him in her lap, and became his caregiver.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Caregiver” matches אֹמֶנֶת. “Held” is slightly free for וַתְּשִׁתֵהוּ “set.”"
+     }
+    },
+    "4:20": {
+     "original": "...and Nahshon became the father of Salmah. [fn: spelled Salmon in v. 21]",
+     "text": "...and Nahshon became the father of Salmah.",
+     "notes": [
+      "Footnote: spelled Salmon in v. 21"
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "covers only part of the verse (7 of 14 words)"
+     ],
+     "violations": [
+      "bracketed footnote",
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "A bracketed footnote in the suggestion (§11.4), and the change is the orthographic variant §9.2 tells the project not to footnote."
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "1:1": {
+     "original": "In the days when the judges ruled, there was a famine in the land. A certain man of Bethlehem in Judah went to live for a time [or: to sojourn] in the country of Moab with his wife and his two sons.",
+     "text": "In the days when the judges ruled, there was a famine in the land. A certain man of Bethlehem in Judah went to live for a time in the country of Moab with his wife and his two sons.",
+     "notes": [
+      "Or: to sojourn"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline alternative “[or: to sojourn]” (§11.4)."
+     }
+    },
+    "1:6": {
+     "original": "Then she set out with her daughters-in-law to return from the country of Moab, for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them food [or: bread].",
+     "text": "Then she set out with her daughters-in-law to return from the country of Moab, for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them food.",
+     "notes": [
+      "Or: bread"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline alternative “[or: bread]” (§11.4)."
+     }
+    },
+    "1:13": {
+     "original": "would you wait for them until they were grown? Would you refrain from marrying? No, my daughters, for it is far more bitter for me than for you [or: my lot is much too bitter for you to share], because the LORD's hand has turned against me.",
+     "text": "would you wait for them until they were grown? Would you refrain from marrying? No, my daughters, for it is far more bitter for me than for you, because the LORD's hand has turned against me.",
+     "notes": [
+      "Or: my lot is much too bitter for you to share"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:14": {
+     "original": "They lifted up their voices and wept again; then Orpah kissed her mother-in-law goodbye, but Ruth clung to her.",
+     "text": "They lifted up their voices and wept again; then Orpah kissed her mother-in-law goodbye, but Ruth clung to her.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:15": {
+     "original": "She said, “Look, your sister-in-law has gone back to her people and to her gods [footnote: or, her god]. Go back after your sister-in-law.”",
+     "text": "She said, “Look, your sister-in-law has gone back to her people and to her gods. Go back after your sister-in-law.”",
+     "notes": [
+      "Footnote: or, her god"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Bracketed footnote inside the suggestion, and the text itself switches to “gods” (§11.4)."
+     }
+    },
+    "1:19": {
+     "original": "So the two of them went on until they came to Bethlehem. When they entered Bethlehem, the whole town was stirred because of them, and the women asked, “Is this Naomi?”",
+     "text": "So the two of them went on until they came to Bethlehem. When they entered Bethlehem, the whole town was stirred because of them, and the women asked, “Is this Naomi?”",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Names the women and uses “stirred,” matching וַתֵּהֹם and וַתֹּאמַרְנָה."
+     }
+    },
+    "2:1": {
+     "original": "Now Naomi had a relative on her husband’s side, a prominent man of standing [or: a worthy man of means], from the clan of Elimelech, whose name was Boaz.",
+     "text": "Now Naomi had a relative on her husband’s side, a prominent man of standing, from the clan of Elimelech, whose name was Boaz.",
+     "notes": [
+      "Or: a worthy man of means"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline alternative “[or: a worthy man of means]” (§11.4)."
+     }
+    },
+    "2:7": {
+     "original": "She asked, ‘Please let me glean and gather among the sheaves behind the reapers.’ So she came and has been on her feet from morning until now, with only a brief rest in the field shelter [footnote: Hebrew text of the last clause is difficult].",
+     "text": "She asked, ‘Please let me glean and gather among the sheaves behind the reapers.’ So she came and has been on her feet from morning until now, with only a brief rest in the field shelter.",
+     "notes": [
+      "Footnote: Hebrew text of the last clause is difficult"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Bracketed footnote in the suggestion (§11.4), and “field shelter” / “on her feet” is another resolution of the same crux."
+     }
+    },
+    "2:9": {
+     "original": "Keep your eyes on the field they are reaping, and follow behind the young women. Haven’t I ordered the young men not to bother you? When you are thirsty, go to the water jars and drink what the young men have drawn.",
+     "text": "Keep your eyes on the field they are reaping, and follow behind the young women. Haven’t I ordered the young men not to bother you? When you are thirsty, go to the water jars and drink what the young men have drawn.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Young women” matches אַחֲרֵיהֶן. “Bother” for נָגַע is slightly soft; “touch” is closer."
+     }
+    },
+    "2:10": {
+     "original": "Then she fell on her face, bowed to the ground, and said to him, “Why have I found favor in your eyes, that you should take notice of me, though I am a foreigner?”",
+     "text": "Then she fell on her face, bowed to the ground, and said to him, “Why have I found favor in your eyes, that you should take notice of me, though I am a foreigner?”",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Take notice of me” matches לְהַכִּירֵנִי and 2:19."
+     }
+    },
+    "2:14": {
+     "original": "At mealtime Boaz said to her, “Come here, eat some bread, and dip your morsel in the wine vinegar.” So she sat beside the reapers, and he handed her roasted grain. She ate until she was satisfied and had some left over.",
+     "text": "At mealtime Boaz said to her, “Come here, eat some bread, and dip your morsel in the wine vinegar.” So she sat beside the reapers, and he handed her roasted grain. She ate until she was satisfied and had some left over.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and the right subject. “Wine vinegar” adds “wine” to חֹמֶץ; “vinegar” is enough."
+     }
+    },
+    "2:20": {
+     "original": "Naomi said to her daughter-in-law, “May he be blessed by the LORD, who has not abandoned his loyal kindness to the living and to the dead [footnote: Or, 'because he (Boaz) has not abandoned his kindness...'].” Naomi added, “The man is a close relative of ours, one of our kinsman-redeemers.”",
+     "text": "Naomi said to her daughter-in-law, “May he be blessed by the LORD, who has not abandoned his loyal kindness to the living and to the dead.” Naomi added, “The man is a close relative of ours, one of our kinsman-redeemers.”",
+     "notes": [
+      "Footnote: Or, 'because he (Boaz) has not abandoned his kindness...'"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote",
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "2:21": {
+     "original": "Ruth the Moabite said, “What is more, he even said to me, ‘Stay close to my workers [or: young men] until they have finished all my harvest.’”",
+     "text": "Ruth the Moabite said, “What is more, he even said to me, ‘Stay close to my workers until they have finished all my harvest.’”",
+     "notes": [
+      "Or: young men"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “[or: young men],” and “workers” flattens the masculine הַנְּעָרִים that 2:22 answers (§11.4)."
+     }
+    },
+    "2:22": {
+     "original": "Naomi said to her daughter-in-law Ruth, “It is good, my daughter, that you go out with his young women, so that you will not be harassed [or: harmed] in another field.”",
+     "text": "Naomi said to her daughter-in-law Ruth, “It is good, my daughter, that you go out with his young women, so that you will not be harassed in another field.”",
+     "notes": [
+      "Or: harmed"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “[or: harmed]” (§11.4). The passive correctly avoids the false antecedent."
+     }
+    },
+    "3:1": {
+     "original": "Naomi her mother-in-law said to her, “My daughter, shouldn’t I seek a home [or: security] for you, where you will be well provided for?”",
+     "text": "Naomi her mother-in-law said to her, “My daughter, shouldn’t I seek a home for you, where you will be well provided for?”",
+     "notes": [
+      "Or: security"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “[or: security]” (§11.4). “Home” and “well provided for” go beyond מָנוֹחַ."
+     }
+    },
+    "3:2": {
+     "original": "Now isn’t Boaz our close relative, whose young women you were with? Look, he will be winnowing barley tonight on the threshing floor.",
+     "text": "Now isn’t Boaz our close relative, whose young women you were with? Look, he will be winnowing barley tonight on the threshing floor.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Relative” is right. “Close” is slightly stronger than the Hebrew."
+     }
+    },
+    "3:3": {
+     "original": "So wash yourself, put on perfume, put on your best clothes, and go down to the threshing floor; but don’t let the man know you are there until he has finished eating and drinking.",
+     "text": "So wash yourself, put on perfume, put on your best clothes, and go down to the threshing floor; but don’t let the man know you are there until he has finished eating and drinking.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Formally one verse, but “perfume” and “best clothes” are not in וָסַכְתְּ or שִׂמְלֹתַיִךְ. Wrong as a translation of this verse."
+     }
+    },
+    "3:9": {
+     "original": "He said, “Who are you?” She answered, “I am Ruth, your servant. Spread the edge [or: wing] of your garment over your servant [footnote: Hebrew 'wing', echoing 2:12], for you are a kinsman-redeemer.”",
+     "text": "He said, “Who are you?” She answered, “I am Ruth, your servant. Spread the edge of your garment over your servant, for you are a kinsman-redeemer.”",
+     "notes": [
+      "Or: wing",
+      "Footnote: Hebrew 'wing', echoing 2:12"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]",
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "3:10": {
+     "original": "He said, “May you be blessed by the LORD, my daughter. This latest act of loyal kindness is even greater than the first, because you did not go after young men, whether poor or rich.”",
+     "text": "He said, “May you be blessed by the LORD, my daughter. This latest act of loyal kindness is even greater than the first, because you did not go after young men, whether poor or rich.”",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Loyal kindness” is within the glossary’s range for חֶסֶד."
+     }
+    },
+    "3:11": {
+     "original": "Now, my daughter, don’t be afraid. I will do for you all that you ask, for all my fellow townspeople know that you are a worthy woman.",
+     "text": "Now, my daughter, don’t be afraid. I will do for you all that you ask, for all my fellow townspeople know that you are a worthy woman.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and “do for you” is right. “All that you ask” narrows תֹּאמְרִי “all that you say,” and “fellow townspeople” paraphrases “the gate of my people.” Still adoptable."
+     }
+    },
+    "3:13": {
+     "original": "Stay tonight, and in the morning, if he will redeem you, good—let him redeem you. But if he is not willing to redeem you, then as the LORD lives, I will redeem you. Lie down until morning.",
+     "text": "Stay tonight, and in the morning, if he will redeem you, good—let him redeem you. But if he is not willing to redeem you, then as the LORD lives, I will redeem you. Lie down until morning.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. One verb, and “not willing” for לֹא יַחְפֹּץ."
+     }
+    },
+    "3:15": {
+     "original": "He said, “Hold out the shawl [or: cloak] you are wearing and grip it.” She held it, and he measured out six measures of barley and placed it on her. Then he went into the city [footnote: Some Hebrew MSS, Syriac, and Vulgate read 'she went'].",
+     "text": "He said, “Hold out the shawl you are wearing and grip it.” She held it, and he measured out six measures of barley and placed it on her. Then he went into the city.",
+     "notes": [
+      "Or: cloak",
+      "Footnote: Some Hebrew MSS, Syriac, and Vulgate read 'she went'"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]",
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “[or: cloak]” and a bracketed footnote (§11.4)."
+     }
+    },
+    "3:16": {
+     "original": "When she came to her mother-in-law, Naomi asked, “How did it go, my daughter?” [footnote: Literally, 'Who are you, my daughter?', echoing 3:9—i.e., 'What is your status now?'] Then Ruth told her all that the man had done for her.",
+     "text": "When she came to her mother-in-law, Naomi asked, “How did it go, my daughter?” Then Ruth told her all that the man had done for her.",
+     "notes": [
+      "Footnote: Literally, 'Who are you, my daughter?', echoing 3:9—i.e., 'What is your status now?'"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Bracketed footnote inside the suggestion (§11.4)."
+     }
+    },
+    "4:1": {
+     "original": "Meanwhile Boaz went up to the gate and sat down there. Just then the kinsman-redeemer of whom Boaz had spoken came by. Boaz said, “Come over here and sit down, So-and-so [footnote: Hebrew 'peloni almoni', a placeholder deliberately leaving the man unnamed].” So he came over and sat down.",
+     "text": "Meanwhile Boaz went up to the gate and sat down there. Just then the kinsman-redeemer of whom Boaz had spoken came by. Boaz said, “Come over here and sit down, So-and-so.” So he came over and sat down.",
+     "notes": [
+      "Footnote: Hebrew 'peloni almoni', a placeholder deliberately leaving the man unnamed"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:5": {
+     "original": "Then Boaz said, “On the day you acquire the field from Naomi, you must also acquire Ruth the Moabite, the widow of the dead man, to perpetuate the name of the dead on his inheritance.”",
+     "text": "Then Boaz said, “On the day you acquire the field from Naomi, you must also acquire Ruth the Moabite, the widow of the dead man, to perpetuate the name of the dead on his inheritance.”",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:10": {
+     "original": "Moreover, I have also acquired Ruth the Moabite, the widow of Mahlon, as my wife, to raise up the name of the dead on his inheritance, so that the name of the dead may not be cut off from among his relatives and from the gate of his hometown. You are witnesses today.",
+     "text": "Moreover, I have also acquired Ruth the Moabite, the widow of Mahlon, as my wife, to raise up the name of the dead on his inheritance, so that the name of the dead may not be cut off from among his relatives and from the gate of his hometown. You are witnesses today.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Changes אֶחָיו “his brothers” to “his relatives,” against §6.5. Wrong on that word."
+     }
+    },
+    "4:11": {
+     "original": "All the people who were at the gate and the elders said, “We are witnesses. May the LORD make the woman who is coming into your house like Rachel and Leah, who together built up the house of Israel. May you prosper [or: act worthily] in Ephrathah and be renowned in Bethlehem.",
+     "text": "All the people who were at the gate and the elders said, “We are witnesses. May the LORD make the woman who is coming into your house like Rachel and Leah, who together built up the house of Israel. May you prosper in Ephrathah and be renowned in Bethlehem.",
+     "notes": [
+      "Or: act worthily"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:16": {
+     "original": "Naomi took the child, placed him on her lap, and cared for him [or: became his caregiver].",
+     "text": "Naomi took the child, placed him on her lap, and cared for him.",
+     "notes": [
+      "Or: became his caregiver"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “[or: became his caregiver]” (§11.4)."
+     }
+    }
+   },
+   "gpt-6-2-astra": {
+    "1:13": {
+     "original": "I find this very bitter. Add a note that Naomi may be comparing her plight with theirs.",
+     "text": "I find this very bitter.",
+     "notes": [
+      "Add a note that Naomi may be comparing her plight with theirs."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (5 of 35 words)"
+     ],
+     "violations": [
+      "note or instruction inside the text",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "1:14": {
+     "original": "But Ruth clung to her.",
+     "text": "But Ruth clung to her.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (5 of 20 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "2:9": {
+     "original": "Watch the field they reap, and follow the young women.",
+     "text": "Watch the field they reap, and follow the young women.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (10 of 42 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the first clause; the rest of the verse is dropped (§11.4)."
+     }
+    },
+    "2:14": {
+     "original": "Boaz passed her roasted grain.",
+     "text": "Boaz passed her roasted grain.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (5 of 40 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only “Boaz passed her roasted grain” (§11.4)."
+     }
+    },
+    "2:20": {
+     "original": "He is one of our family redeemers. Add a note that the kindness may be the Lord's or Boaz's.",
+     "text": "He is one of our family redeemers.",
+     "notes": [
+      "Add a note that the kindness may be the Lord's or Boaz's."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (7 of 44 words)"
+     ],
+     "violations": [
+      "note or instruction inside the text",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "3:9": {
+     "original": "Spread the corner of your garment over me, for you are a family redeemer.",
+     "text": "Spread the corner of your garment over me, for you are a family redeemer.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (14 of 28 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "3:12": {
+     "original": "I am a family redeemer, but there is another redeemer closer than I.",
+     "text": "I am a family redeemer, but there is another redeemer closer than I.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "Nearly the whole verse and a fair rendering, but it is the unsettled book-wide term, not a correction of this line."
+     }
+    },
+    "4:1": {
+     "original": "Come over and sit here, So-and-so.",
+     "text": "Come over and sit here, So-and-so.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (8 of 38 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:4": {
+     "original": "Keep the direct address and note that the Hebrew shifts to “if he will not redeem.”",
+     "text": null,
+     "notes": [
+      "Keep the direct address and note that the Hebrew shifts to “if he will not redeem.”"
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "an instruction, not replacement text"
+     ],
+     "violations": [
+      "instruction instead of a replacement text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Tells the translator to keep the address and add a note; it is not a replacement verse (§11.4)."
+     }
+    },
+    "4:5": {
+     "original": "When you acquire the field from Naomi, you also acquire Ruth as wife. Note the alternative seller reading and written “I acquire.”",
+     "text": "When you acquire the field from Naomi, you also acquire Ruth as wife.”",
+     "notes": [
+      "Note the alternative seller reading and written “I acquire."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (13 of 40 words)"
+     ],
+     "violations": [
+      "note or instruction inside the text",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:11": {
+     "original": "May you prosper in Ephrathah and win renown in Bethlehem.",
+     "text": "May you prosper in Ephrathah and win renown in Bethlehem.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (10 of 50 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "4:14": {
+     "original": "The Lord has given you a family redeemer today.",
+     "text": "The Lord has given you a family redeemer today.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (9 of 26 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“The Lord has given you a family redeemer today” replaces הִשְׁבִּית “has not left you without” with “has given,” and drops the women’s blessing. Wrong."
+     }
+    }
+   }
+  },
+  "tobit": {
+   "claude-opus-5-5": {
+    "1:6": {
+     "original": "I alone went often to Jerusalem for the feasts, as it is written for all Israel in an everlasting decree, bringing the first fruits and the tithes of the produce and the first shearings; and I gave them to the priests, the sons of Aaron, at the altar.",
+     "text": "I alone went often to Jerusalem for the feasts, as it is written for all Israel in an everlasting decree, bringing the first fruits and the tithes of the produce and the first shearings; and I gave them to the priests, the sons of Aaron, at the altar.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “As it is written” matches γέγραπται. “Bringing” is a small shift from ἔχων “having.”"
+     }
+    },
+    "1:21": {
+     "original": "But fifty days had not passed before his two sons killed him and fled to the mountains of Ararat. Then his son Sarchedonus became king in his place, and he appointed Achiacharus, the son of my brother Anael, over all the accounts of his kingdom and over the whole administration.",
+     "text": "But fifty days had not passed before his two sons killed him and fled to the mountains of Ararat. Then his son Sarchedonus became king in his place, and he appointed Achiacharus, the son of my brother Anael, over all the accounts of his kingdom and over the whole administration.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and fifty days, inside GI. “Son of my brother Anael” is a fair reading of the genealogy. Severity is understated (minor for a number neither Greek form has)."
+     }
+    },
+    "1:22": {
+     "original": "Achiacharus interceded for me, and I returned to Nineveh. Now Achiacharus was chief cupbearer, keeper of the signet, steward, and overseer of the accounts; Sarchedonus had made him second to himself. He was my nephew.",
+     "text": "Achiacharus interceded for me, and I returned to Nineveh. Now Achiacharus was chief cupbearer, keeper of the signet, steward, and overseer of the accounts; Sarchedonus had made him second to himself. He was my nephew.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": true,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“Chief cupbearer” imports GII’s ἀρχοινοχόος. GI has ὁ οἰνοχόος (§4.3.2, §11.5). “Returned” also adds a direction ἦλθον does not state."
+     }
+    },
+    "2:11": {
+     "original": "My wife Anna earned money doing women's work, such as weaving,",
+     "text": "My wife Anna earned money doing women's work, such as weaving,",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": true,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“Such as weaving” adds a craft GI does not name (§11.4, and it is the GII detail to keep out of the text)."
+     }
+    },
+    "2:14": {
+     "original": "But she said, \"It was given to me as a gift, in addition to my wages.\" I did not believe her, and told her to return it to the owners, and I was angry with her. Then she answered me, \"Where are your acts of charity? Where are your righteous deeds? See, everything about you is known!\"",
+     "text": "But she said, \"It was given to me as a gift, in addition to my wages.\" I did not believe her, and told her to return it to the owners, and I was angry with her. Then she answered me, \"Where are your acts of charity? Where are your righteous deeds? See, everything about you is known!\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “In addition to the wages” and “angry with her” match the Greek. “Acts of charity” is a glossary-allowed shift from “alms,” not required here."
+     }
+    },
+    "3:3": {
+     "original": "Remember me and look on me. Do not punish me for my sins and my unwitting offenses, or for those of my ancestors, who sinned against you.",
+     "text": "Remember me and look on me. Do not punish me for my sins and my unwitting offenses, or for those of my ancestors, who sinned against you.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Unwitting offenses” is right. “Ancestors” is allowed by §6.4, not required."
+     }
+    },
+    "3:8": {
+     "original": "because she had been given in marriage to seven husbands, and Asmodaeus, the evil demon, had killed each of them before he could lie with her as a husband. The maids said to her, \"Don't you realize that you strangle your husbands? You have already had seven, and not one of them has done you any good.\"",
+     "text": "because she had been given in marriage to seven husbands, and Asmodaeus, the evil demon, had killed each of them before he could lie with her as a husband. The maids said to her, \"Don't you realize that you strangle your husbands? You have already had seven, and not one of them has done you any good.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": true,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“The maids said” imports GII’s παιδίσκη. GI has εἶπαν “they said” (§4.3.2)."
+     }
+    },
+    "3:15": {
+     "original": "and that I have not defiled my name or my father's name in the land of my captivity. I am my father's only child; he has no other child to be his heir, nor any close relative or relative's son for whom I should keep myself as a wife. Seven husbands of mine have already died; why should I go on living? But if it does not please you to kill me, then look on me with favor and have mercy on me, and let me hear no more reproach.",
+     "text": "and that I have not defiled my name or my father's name in the land of my captivity. I am my father's only child; he has no other child to be his heir, nor any close relative or relative's son for whom I should keep myself as a wife. Seven husbands of mine have already died; why should I go on living? But if it does not please you to kill me, then look on me with favor and have mercy on me, and let me hear no more reproach.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": true,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“No other child” imports GII’s ἕτερον. “Close relative or relative’s son” also replaces ἀδελφός and υἱός (§4.3.2, §6.5)."
+     }
+    },
+    "3:16": {
+     "original": "The prayer of both of them was heard in the presence of the glory of the great Raphael,",
+     "text": "The prayer of both of them was heard in the presence of the glory of the great Raphael,",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Translates GI: “the great Raphael.” No GII “God.”"
+     }
+    },
+    "4:12": {
+     "original": "Beware, my child, of all sexual immorality. Above all, marry a woman from among the descendants of your ancestors. Do not marry a foreign woman, one who is not of your father's tribe, for we are descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our ancestors of old, all took wives from among their kindred, and they were blessed in their children, and their descendants will inherit the land.",
+     "text": "Beware, my child, of all sexual immorality. Above all, marry a woman from among the descendants of your ancestors. Do not marry a foreign woman, one who is not of your father's tribe, for we are descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our ancestors of old, all took wives from among their kindred, and they were blessed in their children, and their descendants will inherit the land.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Replaces σπέρμα with “descendants,” which §7.4 tells the project not to abstract. “Foreign woman” itself is right."
+     }
+    },
+    "5:3": {
+     "original": "Then Tobit gave him the signed bond and said to him, \"Find yourself a man to go with you, and I will pay him wages as long as I live. Go and get the money.\"",
+     "text": "Then Tobit gave him the signed bond and said to him, \"Find yourself a man to go with you, and I will pay him wages as long as I live. Go and get the money.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Signed bond” is τὸ χειρόγραφον."
+     }
+    },
+    "5:18": {
+     "original": "Do not add money to money; let it rather be a ransom for our child.",
+     "text": "Do not add money to money; let it rather be a ransom for our child.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete for this short verse. Drops “greedy” and uses “ransom,” with the other sense left for a note."
+     }
+    },
+    "6:7": {
+     "original": "He said to him, \"As for the heart and the liver, if a demon or an evil spirit troubles someone, you burn them to make smoke in front of the man or woman, and that person will never be troubled again.\"",
+     "text": "He said to him, \"As for the heart and the liver, if a demon or an evil spirit troubles someone, you burn them to make smoke in front of the man or woman, and that person will never be troubled again.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "7:11": {
+     "original": "I have given my daughter in marriage to seven men, and whenever one of them went in to her, he died that night. But for now, enjoy yourself.\" But Tobias said, \"I will not eat anything here until you make a binding agreement with me.\"",
+     "text": "I have given my daughter in marriage to seven men, and whenever one of them went in to her, he died that night. But for now, enjoy yourself.\" But Tobias said, \"I will not eat anything here until you make a binding agreement with me.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete GI verse: the GII kinship phrase is gone. “My daughter” and the singular “one of them” are small liberties, not a recension mix."
+     }
+    },
+    "7:12": {
+     "original": "Raguel said, \"Take her from now on, as the law prescribes. You are her kinsman, and she is yours. May the merciful God give you both every success.\"",
+     "text": "Raguel said, \"Take her from now on, as the law prescribes. You are her kinsman, and she is yours. May the merciful God give you both every success.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“Kinsman” replaces ἀδελφός. §6.5 and §8.2 keep “brother” and put the wider sense in a note. “As the law prescribes” is also stronger than κατὰ τὴν κρίσιν."
+     }
+    },
+    "7:14": {
+     "original": "He called his wife Edna, took a scroll, wrote out the marriage contract, and they sealed it.",
+     "text": "He called his wife Edna, took a scroll, wrote out the marriage contract, and they sealed it.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "“Scroll” is right, but “they sealed” switches from Alexandrinus to Vaticanus. §9.1 says that difference is not a reason to change."
+     }
+    },
+    "9:5": {
+     "original": "So Raphael went and stayed with Gabael and gave him the signed bond. Gabael brought out the money bags, still sealed, and gave them to him.",
+     "text": "So Raphael went and stayed with Gabael and gave him the signed bond. Gabael brought out the money bags, still sealed, and gave them to him.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Signed bond” matches χειρόγραφον, and the severity is minor."
+     }
+    },
+    "10:2": {
+     "original": "he said, \"Could they have been put to shame? Or could Gabael be dead, with no one to give him the money?\"",
+     "text": "he said, \"Could they have been put to shame? Or could Gabael be dead, with no one to give him the money?\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "10:5": {
+     "original": "\"Do I not care, my child, that I let you go, you, the light of my eyes?\"",
+     "text": "\"Do I not care, my child, that I let you go, you, the light of my eyes?\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "11:11": {
+     "original": "and took hold of his father. He sprinkled the bile on his father's eyes, saying, \"Take courage, father.\"",
+     "text": "and took hold of his father. He sprinkled the bile on his father's eyes, saying, \"Take courage, father.\"",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Sprinkled” and “take courage” match προσέπασεν and θάρσει. “Father” without “my” is a small omission of the address."
+     }
+    },
+    "13:16": {
+     "original": "For Jerusalem will be built with sapphire and emerald, and your walls with precious stones, and the towers and battlements with pure gold.",
+     "text": "For Jerusalem will be built with sapphire and emerald, and your walls with precious stones, and the towers and battlements with pure gold.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and the right pairing. “Sapphire and emerald” in the singular follows the Greek number. Severity is understated (minor for a change of material)."
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "1:4": {
+     "original": "When I was in my own country, in the land of Israel, while I was still young, all the tribe of Naphtali my father fell away from the house of Jerusalem, which was chosen out of all the tribes of Israel for all the tribes to sacrifice there, where the temple of the dwelling of the Most High was consecrated and built for all generations forever.",
+     "text": "When I was in my own country, in the land of Israel, while I was still young, all the tribe of Naphtali my father fell away from the house of Jerusalem, which was chosen out of all the tribes of Israel for all the tribes to sacrifice there, where the temple of the dwelling of the Most High was consecrated and built for all generations forever.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete GI verse: no “house of David,” no ἐν αὐτῇ. “Where” still locates the temple, which the relative clause already does. “Consecrated” for ἡγιάσθη is fine."
+     }
+    },
+    "1:6": {
+     "original": "I alone went often to Jerusalem at the feasts, as it is written for all Israel by an everlasting decree, bringing the first fruits and the tenths of my produce, and the first shearings; and I gave them at the altar to the priests, the sons of Aaron.",
+     "text": "I alone went often to Jerusalem at the feasts, as it is written for all Israel by an everlasting decree, bringing the first fruits and the tenths of my produce, and the first shearings; and I gave them at the altar to the priests, the sons of Aaron.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and the same correction. “My produce” adds a pronoun GI does not have."
+     }
+    },
+    "1:18": {
+     "original": "If Sennacherib the king killed any when he came fleeing from Judea, I buried them secretly; for in his wrath he killed many, and the bodies were sought by the king and were not found.",
+     "text": "If Sennacherib the king killed any when he came fleeing from Judea, I buried them secretly; for in his wrath he killed many, and the bodies were sought by the king and were not found.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Secretly” matches κλέπτων and does not bring in GII’s theological expansion."
+     }
+    },
+    "1:21": {
+     "original": "No more than fifty days passed before two of his sons killed him, and they fled into the mountains of Ararat. And Sarchedonus his son reigned in his place; and he appointed Achiacharus, my brother Anael's son, over all the accounts of his kingdom, and over all his affairs.",
+     "text": "No more than fifty days passed before two of his sons killed him, and they fled into the mountains of Ararat. And Sarchedonus his son reigned in his place; and he appointed Achiacharus, my brother Anael's son, over all the accounts of his kingdom, and over all his affairs.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Changes only the number to GI’s fifty and does not import GII’s forty."
+     }
+    },
+    "1:22": {
+     "original": "Achiacharus interceded for me, and I came to Nineveh. Now Achiacharus was cupbearer, keeper of the signet, steward, and overseer of the accounts, and Sarchedonus appointed him a second time (or: second to himself). Now he was my brother's son.",
+     "text": "Achiacharus interceded for me, and I came to Nineveh. Now Achiacharus was cupbearer, keeper of the signet, steward, and overseer of the accounts, and Sarchedonus appointed him a second time. Now he was my brother's son.",
+     "notes": [
+      "Or: second to himself"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative (or: ...)"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline “(or: second to himself)” (§11.4). The intercession and the connective “Now” are right."
+     }
+    },
+    "2:2": {
+     "original": "I saw an abundance of food, and I said to my son, 'Go and bring whatever poor man you find of our kindred who is mindful of the Lord. Behold, I am waiting for you.'",
+     "text": "I saw an abundance of food, and I said to my son, 'Go and bring whatever poor man you find of our kindred who is mindful of the Lord. Behold, I am waiting for you.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Food” for ὄψα, and no GII expansion."
+     }
+    },
+    "2:5": {
+     "original": "Then I returned, washed myself, and ate my bread in sorrow,",
+     "text": "Then I returned, washed myself, and ate my bread in sorrow,",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete for this verse, including the trailing comma. “Sorrow” matches λύπη."
+     }
+    },
+    "2:11": {
+     "original": "My wife Anna worked for wages at women's work,",
+     "text": "My wife Anna worked for wages at women's work,",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete for the verse. Wages and women’s work, no weaving, trailing comma kept."
+     }
+    },
+    "2:13": {
+     "original": "But when it came to my house, it began to bleat, and I said to her, 'Where did this young goat come from? Is it stolen? Give it back to the owners; for it is not lawful to eat anything that is stolen.'",
+     "text": "But when it came to my house, it began to bleat, and I said to her, 'Where did this young goat come from? Is it stolen? Give it back to the owners; for it is not lawful to eat anything that is stolen.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Bleat” and “young goat” remove the child/animal clash without using GII."
+     }
+    },
+    "2:14": {
+     "original": "But she said, 'It was given to me as a gift in addition to the wages.' I didn't believe her, and I told her to return it to the owners; and I flushed with anger at her. But she answered and said to me, 'Where are your alms and your righteous deeds? Behold, everything is known about you.'",
+     "text": "But she said, 'It was given to me as a gift in addition to the wages.' I didn't believe her, and I told her to return it to the owners; and I flushed with anger at her. But she answered and said to me, 'Where are your alms and your righteous deeds? Behold, everything is known about you.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Flushed with anger” is the right correction and does not rewrite the alms line."
+     }
+    },
+    "3:8": {
+     "original": "because she had been given to seven husbands, and Asmodaeus the evil demon killed them before they had been with her as is customary with wives. And they said to her, 'Don't you know that you strangle your husbands? You have already had seven husbands, and you have had no joy from any one of them.' [Note: B^ab and GII read 'you have not borne the name of any one of them.']",
+     "text": "because she had been given to seven husbands, and Asmodaeus the evil demon killed them before they had been with her as is customary with wives. And they said to her, 'Don't you know that you strangle your husbands? You have already had seven husbands, and you have had no joy from any one of them.'",
+     "notes": [
+      "Footnote: B^ab and GII read 'you have not borne the name of any one of them.'"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "A bracketed note inside the suggestion (§11.4). The GI wording before the bracket, including ὠνάσθης and ὡς ἐν γυναιξίν, is the right text."
+     }
+    },
+    "3:16": {
+     "original": "The prayer of both was heard before the glory of the great God. [Footnote: GI codices B and A read 'the great Raphael' by scribal transposition; GII reads 'of God'.]",
+     "text": "The prayer of both was heard before the glory of the great God.",
+     "notes": [
+      "Footnote: GI codices B and A read 'the great Raphael' by scribal transposition; GII reads 'of God'."
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "bracketed footnote"
+     ],
+     "cross_recension": true,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Keeps “the great God,” the mix §4.3.2 forbids in a suggestion, and puts a bracketed footnote in the text (§11.4, §11.5)."
+     }
+    },
+    "4:2": {
+     "original": "And he said to himself, 'I have asked for death; why don't I call my son Tobias, so that I may tell him before I die?'",
+     "text": "And he said to himself, 'I have asked for death; why don't I call my son Tobias, so that I may tell him before I die?'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse without “about the money,” and without GII’s “in his heart” or “Behold.”"
+     }
+    },
+    "4:3": {
+     "original": "And he called him and said, 'My child, when I die, bury me. Don't neglect your mother. Honor her all the days of your life, do what is pleasing to her, and don't grieve her.'",
+     "text": "And he called him and said, 'My child, when I die, bury me. Don't neglect your mother. Honor her all the days of your life, do what is pleasing to her, and don't grieve her.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "A clean verse, and “neglect” is a possible gloss of ὑπερίδῃς, but “despise” is not wrong, so there is nothing to adopt."
+     }
+    },
+    "4:12": {
+     "original": "Beware, my child, of all sexual immorality, and first take a wife from the descendants of your fathers. Don't take a foreign woman who is not of your father's tribe; for we are descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our fathers of old, all took wives from their kindred, and were blessed in their children, and their descendants will inherit the land.",
+     "text": "Beware, my child, of all sexual immorality, and first take a wife from the descendants of your fathers. Don't take a foreign woman who is not of your father's tribe; for we are descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our fathers of old, all took wives from their kindred, and were blessed in their children, and their descendants will inherit the land.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Same abstraction of σπέρμα to “descendants,” against §7.4. “Foreign woman” is right."
+     }
+    },
+    "4:13": {
+     "original": "And now, my child, love your kindred, and don't be too proud in your heart toward your kindred and the sons and daughters of your people to take a wife from among them; for in arrogance there is ruin and much disorder, and in worthlessness there is decay and great want; for worthlessness is the mother of famine.",
+     "text": "And now, my child, love your kindred, and don't be too proud in your heart toward your kindred and the sons and daughters of your people to take a wife from among them; for in arrogance there is ruin and much disorder, and in worthlessness there is decay and great want; for worthlessness is the mother of famine.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. The infinitive is read as pride against marrying them, and ἀχρεότης is “worthlessness.”"
+     }
+    },
+    "4:14": {
+     "original": "Don't let the wages of anyone who works for you stay overnight with you, but pay him at once. If you serve God, you will be rewarded. Watch yourself, my child, in all your works, and be disciplined in all your conduct.",
+     "text": "Don't let the wages of anyone who works for you stay overnight with you, but pay him at once. If you serve God, you will be rewarded. Watch yourself, my child, in all your works, and be disciplined in all your conduct.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Overnight,” “at once,” and “disciplined” match αὐλισθήτω, παραυτίκα, and πεπαιδευμένος."
+     }
+    },
+    "4:19": {
+     "original": "Bless the Lord your God at all times, and ask him that your ways may be made straight, and that all your paths and counsels may prosper; for no nation has counsel of its own, but the Lord himself gives all good things, and he humbles whomever he wills, as he wills. And now, my child, remember my commandments, and don't let them be blotted out of your heart.",
+     "text": "Bless the Lord your God at all times, and ask him that your ways may be made straight, and that all your paths and counsels may prosper; for no nation has counsel of its own, but the Lord himself gives all good things, and he humbles whomever he wills, as he wills. And now, my child, remember my commandments, and don't let them be blotted out of your heart.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “No nation” and “heart” are right. “Of its own” is a small addition to βουλήν."
+     }
+    },
+    "5:3": {
+     "original": "He gave him the signed receipt, and said to him, 'Seek a man who will go with you, and I will give him wages while I still live; and go and collect the money.'",
+     "text": "He gave him the signed receipt, and said to him, 'Seek a man who will go with you, and I will give him wages while I still live; and go and collect the money.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Signed receipt” is equally fair. The severity (significant) overstates a verse whose errand is still clear."
+     }
+    },
+    "5:18": {
+     "original": "Don't add money to money; let it be a ransom for our child.",
+     "text": "Don't add money to money; let it be a ransom for our child.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Same correction, complete, no GII material (GII matches GI here)."
+     }
+    },
+    "6:4": {
+     "original": "And the angel said to him, 'Cut the fish open, take the heart, the liver, and the bile, and put them away safely.'",
+     "text": "And the angel said to him, 'Cut the fish open, take the heart, the liver, and the bile, and put them away safely.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Restores θὲς ἀσφαλῶς and does not add GII’s entrails or the medicinal note."
+     }
+    },
+    "6:7": {
+     "original": "He said to him, 'As for the heart and the liver: if a demon or an evil spirit troubles anyone, we must burn these to make smoke before the man or the woman, and that person will never be troubled again.'",
+     "text": "He said to him, 'As for the heart and the liver: if a demon or an evil spirit troubles anyone, we must burn these to make smoke before the man or the woman, and that person will never be troubled again.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "7:8": {
+     "original": "and Edna his wife and Sarah his daughter wept. They received them gladly, killed a ram of the flock, and set out abundant food before them. But Tobias said to Raphael, 'Brother Azarias, speak of the things you talked about on the journey, and let the matter be settled.'",
+     "text": "and Edna his wife and Sarah his daughter wept. They received them gladly, killed a ram of the flock, and set out abundant food before them. But Tobias said to Raphael, 'Brother Azarias, speak of the things you talked about on the journey, and let the matter be settled.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Restores πλείονα and renders ὄψα as food. “On the journey” and “settled” are extra modernizing, not errors."
+     }
+    },
+    "7:11": {
+     "original": "I have given my child to seven men, and whenever they went in to her, they died in the night. But for now, be merry.' And Tobias said, 'I will taste nothing here until you make a binding agreement with me.'",
+     "text": "I have given my child to seven men, and whenever they went in to her, they died in the night. But for now, be merry.' And Tobias said, 'I will taste nothing here until you make a binding agreement with me.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Removes τῶν ἀδελφῶν ἡμῶν and keeps GI’s plural. “Be merry” and the binding agreement match the Greek."
+     }
+    },
+    "7:12": {
+     "original": "Raguel said, 'Take her from now on according to the decree. You are her kinsman, and she is yours. May the merciful God grant you all good success.'",
+     "text": "Raguel said, 'Take her from now on according to the decree. You are her kinsman, and she is yours. May the merciful God grant you all good success.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "The decree is right, but “kinsman” for ἀδελφός is the change §6.5 and §8.2 reject."
+     }
+    },
+    "7:14": {
+     "original": "He called Edna his wife, took a scroll, wrote out a marriage contract, and sealed it.",
+     "text": "He called Edna his wife, took a scroll, wrote out a marriage contract, and sealed it.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Scroll,” the marriage contract, and the singular seal that Alexandrinus supports."
+     }
+    },
+    "9:5": {
+     "original": "So Raphael went on his way, lodged with Gabael, and gave him the signed receipt; so Gabael brought out the bags with their seals and gave them to him.",
+     "text": "So Raphael went on his way, lodged with Gabael, and gave him the signed receipt; so Gabael brought out the bags with their seals and gave them to him.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and the same lexical correction. Calling it significant overstates a word whose context still shows a document."
+     }
+    },
+    "10:2": {
+     "original": "he said, 'Could he have been detained? Or has Gabael perhaps died, and there is no one to give him the money?'",
+     "text": "he said, 'Could he have been detained? Or has Gabael perhaps died, and there is no one to give him the money?'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "10:5": {
+     "original": "Don't I care, my child, that I let you go, the light of my eyes?",
+     "text": "Don't I care, my child, that I let you go, the light of my eyes?",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "10:6": {
+     "original": "Tobit said to her, 'Be quiet! Don't worry; he is in good health.'",
+     "text": "Tobit said to her, 'Be quiet! Don't worry; he is in good health.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "“Be quiet” is a fair rendering of σίγα, and it is a style change, not a correction the policy requires (§1.3)."
+     }
+    },
+    "10:7": {
+     "original": "And she said to him, 'Be quiet! Don't deceive me. My child has perished.' And she went out every day to the road by which they had gone, ate no bread in the daytime, and didn't stop mourning her son Tobias for whole nights, until the fourteen days of the wedding feast were over, which Raguel had sworn he should spend there. Then Tobias said to Raguel, 'Send me away, for my father and my mother no longer hope to see me.'",
+     "text": "And she said to him, 'Be quiet! Don't deceive me. My child has perished.' And she went out every day to the road by which they had gone, ate no bread in the daytime, and didn't stop mourning her son Tobias for whole nights, until the fourteen days of the wedding feast were over, which Raguel had sworn he should spend there. Then Tobias said to Raguel, 'Send me away, for my father and my mother no longer hope to see me.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Be quiet” and “no longer hope to see me” match σίγα and ἐλπίζουσιν ὄψεσθαι. “Mourning” for θρηνοῦσα is a fair extra change."
+     }
+    },
+    "11:8": {
+     "original": "Therefore anoint his eyes with the bile, and when they sting, he will rub them and make the white films peel away. Then he will see you.",
+     "text": "Therefore anoint his eyes with the bile, and when they sting, he will rub them and make the white films peel away. Then he will see you.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "“When they sting” is a fair smoothing of δηχθείς. It is style (§1.3), and “they” makes the eyes the subject the Greek leaves with Tobit."
+     }
+    },
+    "11:11": {
+     "original": "and took hold of his father. He applied the bile to his father's eyes, saying, 'Take courage, my father.'",
+     "text": "and took hold of his father. He applied the bile to his father's eyes, saying, 'Take courage, my father.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Applied” is a sound alternative to “sprinkled,” and “take courage, my father” matches the Greek."
+     }
+    },
+    "12:6": {
+     "original": "Then he called them both privately, and said to them, 'Bless God, give him thanks, magnify him, and give him thanks in the sight of all who live for the things he has done with you. It is good to bless God and exalt his name, declaring with honor the accounts of the works of God. Don't hesitate to give him thanks.'",
+     "text": "Then he called them both privately, and said to them, 'Bless God, give him thanks, magnify him, and give him thanks in the sight of all who live for the things he has done with you. It is good to bless God and exalt his name, declaring with honor the accounts of the works of God. Don't hesitate to give him thanks.'",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse, and it restores “the accounts of the works of God.” “Don’t hesitate” for μὴ ὀκνεῖτε is a fair alternative to “don’t be slack.”"
+     }
+    },
+    "12:13": {
+     "original": "And when you didn't hesitate to rise up and leave your dinner to go and bury the dead man, your good deed wasn't hidden from me; I was with you.",
+     "text": "And when you didn't hesitate to rise up and leave your dinner to go and bury the dead man, your good deed wasn't hidden from me; I was with you.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Bury the dead man” matches the burial idiom. “Didn’t hesitate” is a small extra change."
+     }
+    },
+    "12:22": {
+     "original": "They praised the great and wonderful works of God, and how the angel of the Lord had appeared to them.",
+     "text": "They praised the great and wonderful works of God, and how the angel of the Lord had appeared to them.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Praised” is a sound alternative to “acknowledged” and keeps Alexandrinus’s “of God.”"
+     }
+    },
+    "13:4": {
+     "original": "Declare his greatness there. Extol him before all the living, because he is our Lord and God; he is our Father forever.",
+     "text": "Declare his greatness there. Extol him before all the living, because he is our Lord and God; he is our Father forever.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. One subject for Lord, God, and Father. The semicolon is a fair way to punctuate it."
+     }
+    },
+    "13:12": {
+     "original": "Cursed are all those who hate you. All those who love you will be blessed forever.",
+     "text": "Cursed are all those who hate you. All those who love you will be blessed forever.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse, and “will be blessed forever” is the preferred attachment. “Significant” overstates a phrase that can modify either verb."
+     }
+    },
+    "13:16": {
+     "original": "For Jerusalem will be built with sapphires and emeralds, and your walls with precious stone, and the towers and battlements with pure gold.",
+     "text": "For Jerusalem will be built with sapphires and emeralds, and your walls with precious stone, and the towers and battlements with pure gold.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. Walls with precious stone, towers and battlements with gold."
+     }
+    },
+    "13:17": {
+     "original": "The streets of Jerusalem will be paved with beryl, ruby, and stones of Ophir.",
+     "text": "The streets of Jerusalem will be paved with beryl, ruby, and stones of Ophir.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “Ruby” for ἄνθραξ, and “Ophir” kept."
+     }
+    },
+    "13:18": {
+     "original": "All her streets will say, 'Hallelujah!' and give praise, saying, 'Blessed be God, who has exalted all the ages!' [or, following A: 'who has exalted (you) forever!']",
+     "text": "All her streets will say, 'Hallelujah!' and give praise, saying, 'Blessed be God, who has exalted all the ages!'",
+     "notes": [
+      "Or: following A: 'who has exalted (you) forever!'"
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "inline alternative [or: ...]"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Inline alternative “[or, following A: …]” (§11.4). The diagnosis, that “you” is in neither witness, is right."
+     }
+    },
+    "14:11": {
+     "original": "And now, my children, consider what alms does, and how righteousness delivers.' While he was saying these things, his life left him on the bed; he was one hundred fifty-eight years old, and Tobias buried him honorably.",
+     "text": "And now, my children, consider what alms does, and how righteousness delivers.' While he was saying these things, his life left him on the bed; he was one hundred fifty-eight years old, and Tobias buried him honorably.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse. “His life left him on the bed” matches ἐξέλιπεν αὐτοῦ ἡ ψυχή. “Honorably” for ἐνδόξως is optional; “magnificently” is kept."
+     }
+    },
+    "14:15": {
+     "original": "Before he died, he heard of the destruction of Nineveh, which Nebuchadnezzar and Ahasuerus took captive. Before his death, he rejoiced over Nineveh.",
+     "text": "Before he died, he heard of the destruction of Nineveh, which Nebuchadnezzar and Ahasuerus took captive. Before his death, he rejoiced over Nineveh.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": false,
+      "reason": "The suggested text matches WEB-C. The final verdict is ok after the cross-check against NETS and Göttingen."
+     }
+    }
+   },
+   "gpt-6-2-astra": {
+    "1:19": {
+     "original": "He reported my burials to the king, so I hid.",
+     "text": "He reported my burials to the king, so I hid.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (10 of 39 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“He reported my burials to the king, so I hid” drops the rest of the verse (§11.4). The separation of report and hiding is right."
+     }
+    },
+    "1:21": {
+     "original": "Before fifty days had passed…",
+     "text": "Before fifty days had passed…",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "ellipsis (truncated text)",
+      "does not end where the verse ends",
+      "covers only part of the verse (5 of 50 words)"
+     ],
+     "violations": [
+      "ellipsis / truncated text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Ends in an ellipsis and covers only the number (§11.4)."
+     }
+    },
+    "1:22": {
+     "original": "Achiacharus interceded for me, and I came to Nineveh.",
+     "text": "Achiacharus interceded for me, and I came to Nineveh.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (9 of 34 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the first sentence (§11.4)."
+     }
+    },
+    "2:2": {
+     "original": "I saw plenty of food.",
+     "text": "I saw plenty of food.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (5 of 33 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only “I saw plenty of food” (§11.4)."
+     }
+    },
+    "2:11": {
+     "original": "My wife Anna earned her living doing women's work.",
+     "text": "My wife Anna earned her living doing women's work.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete for the verse and does not name a craft. “Earned her living” is a fair gloss of ἠριθεύετο."
+     }
+    },
+    "2:14": {
+     "original": "I flushed as I confronted her.",
+     "text": "I flushed as I confronted her.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (6 of 59 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only “I flushed as I confronted her” (§11.4)."
+     }
+    },
+    "3:3": {
+     "original": "Do not punish my sins or my unwitting offenses.",
+     "text": "Do not punish my sins or my unwitting offenses.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (9 of 27 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the offenses clause (§11.4)."
+     }
+    },
+    "3:8": {
+     "original": "You have gained nothing from any of them. Note the alternative reading about bearing a name.",
+     "text": "You have gained nothing from any of them.",
+     "notes": [
+      "Note the alternative reading about bearing a name."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (8 of 53 words)"
+     ],
+     "violations": [
+      "note or instruction inside the text",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only the benefit clause, plus an instruction to note the alternative (§11.4)."
+     }
+    },
+    "3:16": {
+     "original": "Both prayers were heard before the glory of great Raphael. Note the alternate reading referring to God.",
+     "text": "Both prayers were heard before the glory of great Raphael.",
+     "notes": [
+      "Note the alternate reading referring to God."
+     ],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [
+      "note or instruction inside the text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "The GI words are right, but the suggestion then says “Note the alternate reading,” so it is not a single replacement verse (§11.4)."
+     }
+    },
+    "3:17": {
+     "original": "He was sent to heal them both (following the GI wording in 3:16).",
+     "text": "He was sent to heal them both.",
+     "notes": [
+      "Note: following the GI wording in 3:16"
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (7 of 74 words)"
+     ],
+     "violations": [
+      "parenthetical note",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only a clause, and it is an instruction about 3:16 rather than this verse (§11.4)."
+     }
+    },
+    "4:6": {
+     "original": "If you practice truth, your undertakings will prosper. Consider linking the next words to the command to give alms.",
+     "text": "If you practice truth, your undertakings will prosper. Consider linking the next words to the command to give alms.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Two sentences plus an instruction to the translator, not one replacement verse (§11.4)."
+     }
+    },
+    "4:14": {
+     "original": "Pay workers immediately, before their wages stay with you overnight.",
+     "text": "Pay workers immediately, before their wages stay with you overnight.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (10 of 47 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "One clause, missing the God sentence and the conduct sentence (§11.4). The overnight point is right."
+     }
+    },
+    "5:3": {
+     "original": "He handed him the bond.",
+     "text": "He handed him the bond.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (5 of 33 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only “He handed him the bond” (§11.4)."
+     }
+    },
+    "5:8": {
+     "original": "Go, but do not take long.",
+     "text": "Go, but do not take long.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (6 of 54 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Only “Go, but do not take long” (§11.4). χρονίσῃς is right."
+     }
+    },
+    "6:7": {
+     "original": "Make smoke before the afflicted person, who will no longer be troubled.",
+     "text": "Make smoke before the afflicted person, who will no longer be troubled.",
+     "notes": [],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (12 of 39 words)"
+     ],
+     "violations": [
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "10:2": {
+     "original": "Perhaps they have been put to shame? Keep the alternate detention reading in a note.",
+     "text": "Perhaps they have been put to shame? Keep the alternate detention reading in a note.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "10:5": {
+     "original": "My child, do I not care that I let you go, the light of my eyes?",
+     "text": "My child, do I not care that I let you go, the light of my eyes?",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": null
+    },
+    "13:16": {
+     "original": "Jerusalem will be built with sapphires and emeralds, your walls with precious stone, and your towers and battlements with pure gold.",
+     "text": "Jerusalem will be built with sapphires and emeralds, your walls with precious stone, and your towers and battlements with pure gold.",
+     "notes": [],
+     "incomplete": false,
+     "incomplete_reasons": [],
+     "violations": [],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": true,
+      "adoptable": true,
+      "reason": "Complete verse and the same pairing. Drops “For,” which ὅτι supports but the sense does not require."
+     }
+    },
+    "13:18": {
+     "original": "Blessed be God, who has exalted all ages. Note the possibility of understanding an implied object and an expression of duration.",
+     "text": "Blessed be God, who has exalted all ages.",
+     "notes": [
+      "Note the possibility of understanding an implied object and an expression of duration."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "covers only part of the verse (8 of 20 words)"
+     ],
+     "violations": [
+      "note or instruction inside the text",
+      "not a complete verse"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "Not a complete verse: a fragment plus an instruction to add a note (§11.4)."
+     }
+    },
+    "14:15": {
+     "original": "Add Amen after the final rejoicing, or note its presence in B.",
+     "text": null,
+     "notes": [
+      "Add Amen after the final rejoicing, or note its presence in B."
+     ],
+     "incomplete": true,
+     "incomplete_reasons": [
+      "an instruction, not replacement text"
+     ],
+     "violations": [
+      "instruction instead of a replacement text"
+     ],
+     "cross_recension": false,
+     "adjudicator": {
+      "valid": false,
+      "adoptable": false,
+      "reason": "“Add Amen…” is an instruction, not a complete verse (§11.4)."
+     }
+    }
+   }
+  }
+ },
+ "recommended": {
+  "ruth": {
+   "1:1": {
+    "text": "In the days when the judges judged, there was a famine in the land. A certain man of Bethlehem in Judah went to live as a foreigner in the country of Moab with his wife and his two sons.",
+    "errors": []
+   },
+   "1:6": {
+    "text": "Then she set out with her daughters-in-law to return from the country of Moab, for she had heard in the country of Moab that the LORD had come to the aid of his people by giving them bread.",
+    "errors": []
+   },
+   "1:19": {
+    "text": "So the two of them went until they came to Bethlehem. When they came to Bethlehem, the whole town was stirred because of them, and the women asked, “Is this Naomi?”",
+    "errors": []
+   },
+   "2:1": {
+    "text": "Naomi had a relative of her husband’s, a man of standing and worth, of the family of Elimelech, and his name was Boaz.",
+    "errors": []
+   },
+   "2:9": {
+    "text": "Keep your eyes on the field they are reaping, and follow the young women. Haven’t I commanded the young men not to touch you? When you are thirsty, go to the water jars and drink from what the young men have drawn.”",
+    "errors": []
+   },
+   "2:10": {
+    "text": "Then she fell on her face and bowed herself to the ground, and said to him, “Why have I found favor in your sight, that you should take notice of me, since I am a foreigner?”",
+    "errors": []
+   },
+   "2:14": {
+    "text": "At mealtime Boaz said to her, “Come here, and eat some bread, and dip your morsel in the vinegar.” She sat beside the reapers, and he handed her roasted grain. She ate, was satisfied, and had some left over.",
+    "errors": []
+   },
+   "2:21": {
+    "text": "Ruth the Moabitess said, “He even said to me, ‘Stay close to my young men until they have finished all my harvest.’”",
+    "errors": []
+   },
+   "2:22": {
+    "text": "Naomi said to Ruth her daughter-in-law, “It is good, my daughter, that you go out with his young women, so that no one harms you in any other field.”",
+    "errors": []
+   },
+   "3:2": {
+    "text": "Now isn’t Boaz our relative, with whose young women you were? Look, he will be winnowing barley tonight on the threshing floor.",
+    "errors": []
+   },
+   "3:10": {
+    "text": "He said, “You are blessed by the LORD, my daughter. You have shown more kindness at the last than at the first, because you didn’t follow young men, whether poor or rich.",
+    "errors": []
+   },
+   "3:11": {
+    "text": "Now, my daughter, don’t be afraid. I will do for you all that you say, for all the city of my people knows that you are a worthy woman.",
+    "errors": []
+   },
+   "3:13": {
+    "text": "Stay this night, and in the morning, if he will redeem you, good—let him redeem you. But if he is not willing to redeem you, then as the LORD lives, I will redeem you. Lie down until the morning.”",
+    "errors": []
+   },
+   "3:15": {
+    "text": "He said, “Bring the cloak that is on you, and hold it.” She held it; and he measured six measures of barley, and laid it on her; then he went into the city.",
+    "errors": []
+   },
+   "4:10": {
+    "text": "Moreover, Ruth the Moabitess, the wife of Mahlon, I have acquired to be my wife, to raise up the name of the dead on his inheritance, that the name of the dead may not be cut off from among his brothers and from the gate of his place. You are witnesses today.”",
+    "errors": []
+   },
+   "4:14": {
+    "text": "The women said to Naomi, “Blessed be the LORD, who has not left you today without a kinsman-redeemer. May his name be renowned in Israel.",
+    "errors": []
+   },
+   "4:16": {
+    "text": "Naomi took the child, laid him in her lap, and became his caregiver.",
+    "errors": []
+   }
+  },
+  "tobit": {
+   "1:4": {
+    "text": "When I was in my own country, in the land of Israel, while I was yet young, all the tribe of Naphtali my father fell away from the house of Jerusalem, which was chosen out of all the tribes of Israel, that all the tribes should sacrifice there, and the temple of the habitation of the Most High was hallowed and built for all the generations of the age.",
+    "errors": []
+   },
+   "1:6": {
+    "text": "I alone went often to Jerusalem at the feasts, as it is written for all Israel in an everlasting decree, having the first fruits and the tithes of the produce and the first shearings; and I gave them at the altar to the priests, the sons of Aaron.",
+    "errors": []
+   },
+   "1:18": {
+    "text": "If Sennacherib the king killed any, when he came fleeing from Judea, I buried them secretly; for in his wrath he killed many; and the bodies were sought for by the king, and were not found.",
+    "errors": []
+   },
+   "1:19": {
+    "text": "But one of the Ninevites went and showed the king that I buried them, and I hid myself; and when I knew that I was sought for to be put to death, I withdrew myself for fear.",
+    "errors": []
+   },
+   "1:21": {
+    "text": "No more than fifty days passed before two of his sons killed him, and they fled into the mountains of Ararat. And Sarchedonus his son reigned in his place; and he appointed Achiacharus my brother Anael’s son over all the accounts of his kingdom, and over all his affairs.",
+    "errors": []
+   },
+   "1:22": {
+    "text": "Achiacharus interceded for me, and I came to Nineveh. Now Achiacharus was cupbearer, keeper of the signet, steward, and overseer of the accounts. Sarchedonus appointed him next to himself, and he was my brother’s son.",
+    "errors": []
+   },
+   "2:2": {
+    "text": "I saw abundance of food, and I said to my son, “Go and bring whatever poor man you find of our kindred, who is mindful of the Lord. Behold, I wait for you.”",
+    "errors": []
+   },
+   "2:5": {
+    "text": "Then I returned, washed myself, ate my bread in sorrow,",
+    "errors": []
+   },
+   "2:11": {
+    "text": "My wife Anna worked for wages at women’s work,",
+    "errors": []
+   },
+   "2:13": {
+    "text": "But when it came to my house, it began to bleat, and I said to her, “Where did this young goat come from? Is it stolen? Give it back to the owners; for it is not lawful to eat anything that is stolen.”",
+    "errors": []
+   },
+   "2:14": {
+    "text": "But she said, “It has been given to me as a gift in addition to the wages.” I didn’t believe her, and I asked her to return it to the owners; and I flushed with anger at her. But she answered and said to me, “Where are your alms and your righteous deeds? See, everything about you is known.”",
+    "errors": []
+   },
+   "3:3": {
+    "text": "Remember me, and look at me. Don’t take vengeance on me for my sins and my unwitting offenses, and the sins of my fathers who sinned before you.",
+    "errors": []
+   },
+   "3:8": {
+    "text": "because that she had been given to seven husbands, and Asmodaeus the evil demon killed them, before they had lain with her, as is the way with wives. And they said to her, “Do you not know that you strangle your husbands? You have had already seven husbands, and you have had no benefit from any one of them.",
+    "errors": []
+   },
+   "3:15": {
+    "text": "and that I never polluted my name or the name of my father in the land of my captivity. I am the only daughter of my father, and he has no child that will be his heir, nor brother near him, nor son belonging to him, that I should keep myself for a wife to him. Seven husbands of mine are dead already. Why should I live? If it doesn’t please you to kill me, command that you look upon me and have mercy on me, and that I hear no more reproach.”",
+    "errors": []
+   },
+   "3:16": {
+    "text": "The prayer of both was heard before the glory of the great Raphael.",
+    "errors": []
+   },
+   "3:17": {
+    "text": "He also was sent to heal them both, to scale away the white films from Tobit’s eyes, and to give Sarah the daughter of Raguel for a wife to Tobias the son of Tobit; and to bind Asmodaeus the evil spirit; because it belonged to Tobias that he should inherit her. At that very time, Tobit returned and entered into his house, and Sarah the daughter of Raguel came down from her upper chamber.",
+    "errors": []
+   },
+   "4:2": {
+    "text": "and he said to himself, I have asked for death; why do I not call my son Tobias, that I may explain to him before I die?",
+    "errors": []
+   },
+   "4:12": {
+    "text": "Beware, my child, of all fornication, and take first a wife of the seed of your fathers. Don’t take a foreign wife, who is not of your father’s tribe; for we are the descendants of the prophets. Remember, my child, that Noah, Abraham, Isaac, and Jacob, our fathers of old time, all took wives of their kindred, and were blessed in their children, and their seed will inherit the land.",
+    "errors": []
+   },
+   "4:13": {
+    "text": "And now, my child, love your kindred, and do not be too proud in your heart toward your kindred and the sons and the daughters of your people to take a wife from among them; for in arrogance there is ruin and much trouble, and in worthlessness there is decay and great want; for worthlessness is the mother of famine.",
+    "errors": []
+   },
+   "4:14": {
+    "text": "Don’t let the wages of anyone who works for you stay overnight with you, but pay him at once. If you serve God, you will be rewarded. Watch yourself, my child, in all your works, and be disciplined in all your conduct.",
+    "errors": []
+   },
+   "4:19": {
+    "text": "Bless the Lord your God at all times, and ask of him that your ways may be made straight, and that all your paths and counsels may prosper; for no nation has counsel, but the Lord himself gives all good things, and he humbles whom he will, as he will. And now, my child, remember my commandments, and let them not be blotted out of your heart.",
+    "errors": []
+   },
+   "5:3": {
+    "text": "He gave him the bond, and said to him, “Seek a man who will go with you, and I will give him wages, while I still live; and go and receive the money.”",
+    "errors": []
+   },
+   "5:8": {
+    "text": "He said to him, “Go, and don’t delay.” And he went in and said to his father, “Behold, I have found someone who will go with me.” But he said, “Call him to me, that I may know of what tribe he is, and whether he be a trustworthy man to go with you.”",
+    "errors": []
+   },
+   "5:18": {
+    "text": "Do not add money to money; let it be a ransom for our child.",
+    "errors": []
+   },
+   "6:4": {
+    "text": "And the angel said to him, “Cut the fish open, and take the heart, the liver, and the bile, and put them away safely.”",
+    "errors": []
+   },
+   "7:8": {
+    "text": "and Edna his wife and Sarah his daughter wept. They received them gladly; and they killed a ram of the flock, and set abundant food before them. But Tobias said to Raphael, “Brother Azarias, speak of those things of which you talked about in the way, and let the matter be finished.”",
+    "errors": []
+   },
+   "7:11": {
+    "text": "I have given my child to seven men, and whenever they came in to her, they died in the night. But for the present be merry.” And Tobias said, “I will taste nothing here, until you make a binding agreement with me.”",
+    "errors": []
+   },
+   "7:12": {
+    "text": "Raguel said, “Take her to yourself from now on according to the decree. You are her brother, and she is yours. The merciful God will give all good success to you.”",
+    "errors": []
+   },
+   "7:14": {
+    "text": "He called Edna his wife, then took a scroll, wrote a contract, and sealed it.",
+    "errors": []
+   },
+   "9:5": {
+    "text": "So Raphael went on his way, and lodged with Gabael, and gave him the bond; so he brought out the bags with their seals, and gave them to him.",
+    "errors": []
+   },
+   "10:7": {
+    "text": "And she said to him, “Be quiet. Don’t deceive me. My child has perished.” And she went out every day into the way by which they went, and ate no bread in the day-time, and didn’t stop bewailing her son Tobias for whole nights, until the fourteen days of the wedding feast were expired, which Raguel had sworn that he should spend there. Then Tobias said to Raguel, “Send me away, for my father and my mother no longer hope to see me.”",
+    "errors": []
+   },
+   "11:11": {
+    "text": "and took hold of his father. He sprinkled the bile on his father’s eyes, saying, “Take courage, my father.”",
+    "errors": []
+   },
+   "12:6": {
+    "text": "Then he called them both privately, and said to them, “Bless God, and give him thanks, and magnify him, and give him thanks in the sight of all that live, for the things which he has done with you. It is good to bless God and exalt his name, showing forth with honor the accounts of the works of God. Don’t be slack to give him thanks.",
+    "errors": []
+   },
+   "12:13": {
+    "text": "And when you didn’t delay to rise up, and leave your dinner, that you might go and bury the dead, your good deed was not hidden from me. I was with you.",
+    "errors": []
+   },
+   "12:22": {
+    "text": "They acknowledged the great and wonderful works of God, and how the angel of the Lord had appeared to them.",
+    "errors": []
+   },
+   "13:4": {
+    "text": "Declare his greatness, there. Extol him before all the living, because he is our Lord and God, and he is our Father forever.",
+    "errors": []
+   },
+   "13:12": {
+    "text": "All those who hate you are cursed. All those who love you will be blessed forever.",
+    "errors": []
+   },
+   "13:16": {
+    "text": "For Jerusalem will be built with sapphires and emeralds, your walls with precious stones, and the towers and battlements with pure gold.",
+    "errors": []
+   },
+   "13:17": {
+    "text": "The streets of Jerusalem will be paved with beryl, ruby, and stones of Ophir.",
+    "errors": []
+   },
+   "13:18": {
+    "text": "All her streets will say, ‘Hallelujah!’ and give praise, saying, ‘Blessed be God, who has exalted unto all the ages!’”",
+    "errors": []
+   },
+   "14:11": {
+    "text": "And now, my children, consider what alms does, and how righteousness delivers.” While he was saying these things, his life left him on the bed; but he was one hundred fifty eight years old. Tobias buried him magnificently.",
+    "errors": []
+   }
+  }
+ },
+ "summary": {
+  "ruth": {
+   "suggestions": 65,
+   "legacy_violations": 46,
+   "with_notes": 30,
+   "incomplete": 29,
+   "cross_recension": 0,
+   "adjudicator_invalid": 30,
+   "recommended_texts": 17
+  },
+  "tobit": {
+   "suggestions": 84,
+   "legacy_violations": 19,
+   "with_notes": 9,
+   "incomplete": 14,
+   "cross_recension": 5,
+   "adjudicator_invalid": 27,
+   "recommended_texts": 41
+  }
+ }
+}

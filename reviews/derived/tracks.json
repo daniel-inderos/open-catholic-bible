@@ -1,0 +1,1306 @@
+{
+ "generated_by": "scripts/tracks.py",
+ "policy": "docs/translation-policy.md §11.2",
+ "rule": "accuracy if any accuracy issue type (mixed -> accuracy); policy if only policy issue types; accuracy if no recognised issue type",
+ "accuracy_issue_types": [
+  "accuracy",
+  "addition",
+  "ambiguity silently resolved",
+  "omission",
+  "silent recension mixing",
+  "textual choice"
+ ],
+ "policy_issue_types": [
+  "archaism",
+  "consistency",
+  "gender language",
+  "gender-language",
+  "key term",
+  "register",
+  "term consistency",
+  "term-consistency"
+ ],
+ "books": {
+  "ruth": {
+   "claude-opus-5-5": {
+    "source": "reviews/ruth.review.json",
+    "flags": {
+     "1:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "1:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "1:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "1:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "1:18": {
+      "verdict": "minor",
+      "final_verdict": "ok",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "1:19": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:21": {
+      "verdict": "minor",
+      "final_verdict": "ok",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "2:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "2:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "2:10": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "2:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:20": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "2:22": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:9": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "3:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "3:15": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "3:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:4": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:5": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:10": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "4:11": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "4:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:20": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency"
+      ],
+      "track": "policy"
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "source": "reviews/gemini-4-neon/ruth.review.json",
+    "flags": {
+     "1:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved",
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "1:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:15": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "1:19": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "2:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "2:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:9": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "2:10": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "2:14": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "2:20": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "2:21": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "2:22": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "3:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency"
+      ],
+      "track": "policy"
+     },
+     "3:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:9": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency",
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "3:10": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "3:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "3:15": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "3:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:5": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:10": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "4:11": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "4:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     }
+    }
+   },
+   "gpt-6-2-astra": {
+    "source": "reviews/gpt-6-2-astra/ruth.review.json",
+    "flags": {
+     "1:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "1:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:9": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:20": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "3:9": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "3:12": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:1": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:4": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:5": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:11": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     }
+    }
+   }
+  },
+  "tobit": {
+   "claude-opus-5-5": {
+    "source": "reviews/claude-opus-5-5/tobit.review.json",
+    "flags": {
+     "1:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:21": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:22": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "3:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "3:8": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:15": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "3:16": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "silent recension mixing",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:12": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "5:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "5:18": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "6:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "7:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "7:12": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "7:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "9:5": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "10:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "10:5": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "11:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "13:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "source": "reviews/gemini-4-neon/tobit.review.json",
+    "flags": {
+     "1:4": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing",
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "1:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:18": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:21": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "1:22": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:5": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "2:11": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:14": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:8": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "silent recension mixing",
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "3:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "4:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "4:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "4:12": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "4:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "4:14": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "4:19": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "consistency"
+      ],
+      "track": "accuracy"
+     },
+     "5:3": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "5:18": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "6:4": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission",
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "6:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission",
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "7:8": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "7:11": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "7:12": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "7:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "9:5": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "10:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "10:5": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "10:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "10:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "11:8": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism",
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "11:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "12:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     },
+     "12:13": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "archaism"
+      ],
+      "track": "accuracy"
+     },
+     "12:22": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "consistency",
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "13:4": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "13:12": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy",
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "13:16": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "13:17": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "13:18": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy",
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "14:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "14:15": {
+      "verdict": "minor",
+      "final_verdict": "ok",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     }
+    }
+   },
+   "gpt-6-2-astra": {
+    "source": "reviews/gpt-6-2-astra/tobit.review.json",
+    "flags": {
+     "1:19": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:21": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "1:22": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "2:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "2:11": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "2:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "3:8": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "3:16": {
+      "verdict": "significant",
+      "final_verdict": "significant",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "3:17": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "4:6": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "ambiguity silently resolved"
+      ],
+      "track": "accuracy"
+     },
+     "4:14": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "5:3": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "archaism"
+      ],
+      "track": "policy"
+     },
+     "5:8": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "6:7": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "silent recension mixing"
+      ],
+      "track": "accuracy"
+     },
+     "10:2": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "10:5": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "13:16": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "13:18": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "accuracy"
+      ],
+      "track": "accuracy"
+     },
+     "14:15": {
+      "verdict": "minor",
+      "final_verdict": "minor",
+      "issue_types": [
+       "omission"
+      ],
+      "track": "accuracy"
+     }
+    }
+   }
+  }
+ }
+}
