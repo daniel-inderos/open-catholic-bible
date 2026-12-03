@@ -1,0 +1,39 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/judgments.schema.json",
+ "title": "Two-model comparison judgments (reviews/comparison/<book>.judgments.json)",
+ "description": "Hand-written (by a reviewer model, post hoc) prose on where the two reviews differ; merged into <book>.claude-vs-gemini.json by scripts/compare_reviews.py. Not an independent adjudication.",
+ "type": "object",
+ "required": ["spotlights", "both_flagged_notes", "only_a", "only_b", "takeaways"],
+ "additionalProperties": false,
+ "properties": {
+  "adjudicator": {"type": "string"},
+  "spotlights_heading": {"type": "string"},
+  "spotlights": {"type": "array", "items": {
+   "type": "object", "required": ["title", "analysis"], "additionalProperties": false,
+   "properties": {"title": {"type": "string"}, "analysis": {"type": "string"}}
+  }},
+  "both_flagged_notes": {"type": "object", "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"}, "additionalProperties": {"type": "string"}},
+  "only_a": {"$ref": "#/$defs/winners"},
+  "only_b": {"$ref": "#/$defs/winners"},
+  "winner_tally": {"$ref": "common.schema.json#/$defs/countMap"},
+  "recension_notes": {"type": "array", "items": {"type": "string"}},
+  "adjudicated_counts": {
+   "type": "object", "additionalProperties": false,
+   "properties": {"ok": {"type": "integer"}, "minor": {"type": "integer"}, "significant": {"type": "integer"},
+                  "significant_verses": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}}}
+  },
+  "baseline_notes": {"type": "array", "items": {"type": "string"}},
+  "takeaways": {"type": "array", "items": {"type": "string"}}
+ },
+ "$defs": {
+  "winners": {
+   "type": "object",
+   "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"},
+   "additionalProperties": {
+    "type": "object", "required": ["winner", "reason"], "additionalProperties": false,
+    "properties": {"winner": {"type": "string"}, "reason": {"type": "string"}}
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/adjudication.schema.json",
+ "title": "Independent adjudication (reviews/adjudication/<book>.adjudication.json)",
+ "description": "One ruling per verse where the reviewers' final verdicts are not unanimous, by a model that did not review the book. Advisory; a human decides every change.",
+ "type": "object",
+ "required": ["adjudicator", "policy_version", "policy_file", "book", "date", "independence_rule", "inputs", "not_used_as_input",
+              "scope", "advisory", "summary", "verses"],
+ "additionalProperties": false,
+ "properties": {
+  "adjudicator": {
+   "type": "object", "required": ["model_id", "provider", "label", "date"], "additionalProperties": false,
+   "properties": {"model_id": {"type": "string"}, "provider": {"type": "string"}, "reasoning_effort": {"type": "string"},
+                  "date": {"$ref": "common.schema.json#/$defs/isoDate"}, "label": {"type": "string"}}
+  },
+  "policy_version": {"type": "string"},
+  "policy_file": {"type": "string"},
+  "book": {"type": "string", "description": "Book name, e.g. \"Ruth\"."},
+  "date": {"$ref": "common.schema.json#/$defs/isoDate"},
+  "independence_rule": {"type": "string"},
+  "inputs": {"type": "array", "items": {"type": "string"}},
+  "not_used_as_input": {"type": "array", "items": {"type": "string"}},
+  "scope": {"type": "string"},
+  "advisory": {"type": "string"},
+  "summary": {
+   "type": "object",
+   "required": ["judged", "by_verdict", "by_track", "sided_with", "needs_human_decision"],
+   "additionalProperties": false,
+   "properties": {
+    "judged": {"type": "integer", "minimum": 0},
+    "by_verdict": {"$ref": "common.schema.json#/$defs/verdictCounts"},
+    "by_track": {"type": "object", "propertyNames": {"enum": ["accuracy", "policy", "null"]}, "additionalProperties": {"type": "integer"}},
+    "sided_with": {"$ref": "common.schema.json#/$defs/countMap"},
+    "sided_with_rule": {"type": "string"},
+    "ties_resolved": {"type": "array", "items": {
+     "type": "object", "required": ["ref", "votes", "verdict", "reason"], "additionalProperties": false,
+     "properties": {"ref": {"$ref": "common.schema.json#/$defs/verseKey"}, "votes": {"$ref": "#/$defs/votes"},
+                    "verdict": {"$ref": "common.schema.json#/$defs/verdict"}, "reason": {"type": "string"}}
+    }},
+    "invalid_suggestion_count": {"type": "integer", "minimum": 0},
+    "invalid_suggestions": {"type": "array", "items": {
+     "type": "object", "required": ["book", "ref", "reviewer", "reason"], "additionalProperties": false,
+     "properties": {"book": {"type": "string"}, "ref": {"$ref": "common.schema.json#/$defs/verseKey"}, "reviewer": {"type": "string"}, "reason": {"type": "string"}}
+    }},
+    "needs_human_decision": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}}
+   }
+  },
+  "verses": {"type": "array", "items": {"$ref": "#/$defs/ruling"}},
+  "post_hoc_agreement": {
+   "type": "object",
+   "required": ["note", "compared_with", "verses_compared", "agreed", "agreement_rate", "disagreements"],
+   "additionalProperties": false,
+   "properties": {
+    "note": {"type": "string"}, "compared_with": {"type": "string"}, "author": {"type": "string"},
+    "verses_compared": {"type": "integer", "minimum": 0}, "agreed": {"type": "integer", "minimum": 0},
+    "agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "disagreements": {"type": "array", "items": {
+     "type": "object", "required": ["ref", "this_verdict", "reviewer_model_verdict"], "additionalProperties": false,
+     "properties": {"ref": {"$ref": "common.schema.json#/$defs/verseKey"}, "this_verdict": {"$ref": "common.schema.json#/$defs/verdict"},
+                    "reviewer_model_verdict": {"$ref": "common.schema.json#/$defs/verdict"}}
+    }}
+   }
+  }
+ },
+ "$defs": {
+  "votes": {"type": "object", "minProperties": 2, "additionalProperties": {"$ref": "common.schema.json#/$defs/verdict"}},
+  "ruling": {
+   "type": "object",
+   "required": ["book", "ref", "pattern", "votes", "verdict", "track", "sided_with", "confidence", "needs_human_decision",
+                "one_line", "rationale", "policy_sections", "suggestions", "recommended_text", "note"],
+   "additionalProperties": false,
+   "properties": {
+    "book": {"type": "string"},
+    "ref": {"$ref": "common.schema.json#/$defs/verseKey"},
+    "pattern": {"enum": ["two_vs_one", "three_distinct"]},
+    "votes": {"$ref": "#/$defs/votes"},
+    "verdict": {"$ref": "common.schema.json#/$defs/verdict"},
+    "track": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/track"}]},
+    "sided_with": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "confidence": {"$ref": "common.schema.json#/$defs/confidence"},
+    "needs_human_decision": {"type": "boolean"},
+    "one_line": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+    "rationale": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+    "policy_sections": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/policyCitation"}},
+    "suggestions": {"type": "array", "items": {
+     "type": "object", "required": ["reviewer", "text", "valid", "adoptable", "reason"], "additionalProperties": false,
+     "properties": {"reviewer": {"type": "string"}, "text": {"type": ["string", "null"]}, "valid": {"type": "boolean"},
+                    "adoptable": {"type": "boolean"}, "reason": {"type": "string"}}
+    }},
+    "recommended_text": {"type": ["string", "null"], "minLength": 1},
+    "note": {"type": ["string", "null"]}
+   },
+   "if": {"properties": {"verdict": {"const": "ok"}}},
+   "then": {"properties": {"recommended_text": {"type": "null"}}},
+   "else": {"properties": {"track": {"$ref": "common.schema.json#/$defs/track"}}}
+  }
+ }
+}

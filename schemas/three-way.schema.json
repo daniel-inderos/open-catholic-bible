@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/three-way.schema.json",
+ "title": "Three-model comparison (reviews/comparison/<book>.three-way.json)",
+ "description": "Written by scripts/compare_reviews.py: per-verse final votes of every reviewer, pairwise and Fleiss agreement, and which verses are unanimous, two-against-one or three-way splits.",
+ "type": "object",
+ "required": ["book", "stage", "reviewers", "verse_count", "pairwise", "fleiss_kappa_3class", "fleiss_kappa_binary",
+              "majority_flagged_count", "unanimous", "two_vs_one", "three_distinct", "solo_flags", "verses"],
+ "additionalProperties": false,
+ "properties": {
+  "book": {"$ref": "common.schema.json#/$defs/bookCode"},
+  "stage": {"enum": ["initial", "final"]},
+  "reviewers": {"type": "array", "minItems": 3, "items": {"type": "string"}, "uniqueItems": true},
+  "verse_count": {"type": "integer", "minimum": 1},
+  "pairwise": {"type": "array", "items": {
+   "type": "object",
+   "required": ["reviewers", "exact_agreement", "exact_agreement_rate", "binary_agreement", "binary_agreement_rate", "cohen_kappa_3class", "cohen_kappa_binary"],
+   "additionalProperties": false,
+   "properties": {
+    "reviewers": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
+    "exact_agreement": {"type": "integer"}, "exact_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "binary_agreement": {"type": "integer"}, "binary_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "cohen_kappa_3class": {"$ref": "common.schema.json#/$defs/kappa"}, "cohen_kappa_binary": {"$ref": "common.schema.json#/$defs/kappa"}
+   }
+  }},
+  "fleiss_kappa_3class": {"$ref": "common.schema.json#/$defs/kappa"},
+  "fleiss_kappa_binary": {"$ref": "common.schema.json#/$defs/kappa"},
+  "majority_flagged_count": {"type": "integer", "minimum": 0},
+  "unanimous": {"$ref": "#/$defs/keys"},
+  "two_vs_one": {"$ref": "#/$defs/keys"},
+  "three_distinct": {"$ref": "#/$defs/keys"},
+  "solo_flags": {"$ref": "#/$defs/keys"},
+  "verses": {
+   "type": "object",
+   "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"},
+   "additionalProperties": {
+    "type": "object", "required": ["votes", "majority_verdict", "majority_flagged"], "additionalProperties": false,
+    "properties": {
+     "votes": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/verdict"}},
+     "majority_verdict": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/verdict"}]},
+     "majority_flagged": {"type": "boolean"},
+     "gpt_post_hoc_judgment": {
+      "type": "object", "required": ["verdict", "reason", "agreeing_reviewers"], "additionalProperties": false,
+      "properties": {"verdict": {"$ref": "common.schema.json#/$defs/verdict"}, "reason": {"type": "string"},
+                     "agreeing_reviewers": {"type": "array", "items": {"type": "string"}}}
+     }
+    }
+   }
+  }
+ },
+ "$defs": {"keys": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}, "uniqueItems": true}}
+}

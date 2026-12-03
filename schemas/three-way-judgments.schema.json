@@ -1,0 +1,12 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/three-way-judgments.schema.json",
+ "title": "Post-hoc three-way judgments (reviews/comparison/<book>.three-way.judgments.json)",
+ "description": "A reviewer model's post-hoc verdict on each non-unanimous verse, keyed by verse. Merged into <book>.three-way.json as gpt_post_hoc_judgment. Not an independent adjudication.",
+ "type": "object",
+ "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"},
+ "additionalProperties": {
+  "type": "object", "required": ["verdict", "reason"], "additionalProperties": false,
+  "properties": {"verdict": {"$ref": "common.schema.json#/$defs/verdict"}, "reason": {"$ref": "common.schema.json#/$defs/nonEmptyString"}}
+ }
+}

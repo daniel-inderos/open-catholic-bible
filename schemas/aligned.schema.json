@@ -1,0 +1,113 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/aligned.schema.json",
+ "title": "Aligned verse data (data/<book>.aligned.json)",
+ "description": "Written by scripts/align.py: one record per WEB-C verse with the English text and the original-language text (Hebrew with OSHB words for Ruth; GI and GII Greek with Swete's apparatus for Tobit).",
+ "type": "object",
+ "required": ["book", "sources", "verse_count", "verses"],
+ "additionalProperties": false,
+ "properties": {
+  "book": {"$ref": "common.schema.json#/$defs/bookCode"},
+  "sources": {"type": "object", "additionalProperties": {"type": "string"}, "required": ["english"]},
+  "greek_form_followed": {
+   "type": "object", "required": ["form", "evidence"], "additionalProperties": false,
+   "properties": {"form": {"type": "string"}, "evidence": {"type": "string"}}
+  },
+  "versification": {
+   "type": "object", "required": ["table", "summary"], "additionalProperties": false,
+   "properties": {"table": {"type": "string"}, "summary": {"type": "string"}}
+  },
+  "morphology": {"type": "string"},
+  "verse_count": {"type": "integer", "minimum": 1},
+  "verses": {"type": "array", "minItems": 1, "items": {"if": {"required": ["greek"]}, "then": {"$ref": "#/$defs/greekVerse"}, "else": {"$ref": "#/$defs/hebrewVerse"}}}
+ },
+ "$defs": {
+  "english": {
+   "type": "object", "required": ["text", "footnotes"], "additionalProperties": false,
+   "properties": {
+    "text": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+    "footnotes": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/footnote"}},
+    "cross_references": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "base": {
+   "type": "object",
+   "required": ["ref", "book", "chapter", "verse", "web"],
+   "properties": {
+    "ref": {"type": "string", "pattern": "^[1-4]?[A-Za-z ]+ [0-9]+:[0-9]+$"},
+    "book": {"$ref": "common.schema.json#/$defs/bookCode"},
+    "chapter": {"type": "integer", "minimum": 1},
+    "verse": {"type": "integer", "minimum": 1},
+    "web": {"$ref": "#/$defs/english"}
+   }
+  },
+  "hebrewWord": {
+   "type": "object", "required": ["surface", "segmented", "lemma", "morph", "id", "kind"], "additionalProperties": false,
+   "properties": {
+    "surface": {"type": "string"}, "segmented": {"type": "string"}, "lemma": {"type": "string"},
+    "morph": {"type": "string"}, "id": {"type": "string"}, "kind": {"enum": ["plain", "ketiv", "qere"]}
+   }
+  },
+  "hebrewVerse": {
+   "allOf": [{"$ref": "#/$defs/base"}],
+   "required": ["hebrew"],
+   "unevaluatedProperties": false,
+   "properties": {
+    "hebrew": {
+     "type": "object", "required": ["text", "text_ketiv", "words", "variants"], "additionalProperties": false,
+     "properties": {
+      "text": {"type": "string"}, "text_ketiv": {"type": "string"},
+      "words": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/hebrewWord"}},
+      "variants": {"type": "array", "items": {
+       "type": "object", "required": ["type", "ketiv", "qere"], "additionalProperties": false,
+       "properties": {
+        "type": {"enum": ["ketiv-qere", "ketiv-only (written, not read)", "qere-only (read, not written)"]},
+        "ketiv": {"type": ["string", "null"]}, "ketiv_morph": {"type": ["string", "null"]},
+        "qere": {"type": ["string", "null"]}, "qere_morph": {"type": ["string", "null"]}
+       }
+      }}
+     }
+    }
+   }
+  },
+  "greekSegment": {
+   "type": "object", "required": ["ref", "part", "text"], "additionalProperties": false,
+   "properties": {
+    "ref": {"$ref": "common.schema.json#/$defs/verseKey"},
+    "part": {"enum": ["whole", "start", "middle", "end"]},
+    "text": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"}
+   }
+  },
+  "greekVerse": {
+   "allOf": [{"$ref": "#/$defs/base"}],
+   "required": ["rv1895", "greek", "greek_other", "versification_note"],
+   "unevaluatedProperties": false,
+   "properties": {
+    "rv1895": {"$ref": "#/$defs/english"},
+    "greek": {
+     "type": "object", "required": ["form", "witness", "refs", "segments", "text", "apparatus"], "additionalProperties": false,
+     "properties": {
+      "form": {"const": "GI"}, "witness": {"type": "string"},
+      "refs": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/verseKey"}},
+      "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/greekSegment"}},
+      "text": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+      "apparatus": {"type": "array", "items": {
+       "type": "object", "required": ["ref", "text"], "additionalProperties": false,
+       "properties": {"ref": {"$ref": "common.schema.json#/$defs/verseKey"}, "text": {"type": "string"}}
+      }}
+     }
+    },
+    "greek_other": {
+     "type": "object", "required": ["form", "witness", "refs", "status", "text", "note"], "additionalProperties": false,
+     "properties": {
+      "form": {"const": "GII"}, "witness": {"type": "string"},
+      "refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}},
+      "status": {"enum": ["present", "absent"]},
+      "text": {"type": ["string", "null"]}, "note": {"type": ["string", "null"]}
+     }
+    },
+    "versification_note": {"type": ["string", "null"]}
+   }
+  }
+ }
+}

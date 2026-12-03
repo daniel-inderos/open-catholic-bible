@@ -113,7 +113,38 @@ python3 scripts/audit_licenses.py
 python3 scripts/build_manifest.py && git commit reviews/manifest.json -m "Update provenance manifest"
 ```
 
-Python 3.9+, standard library only. Tests: `python3 -m unittest discover -s scripts/tests`.
+Python 3.9+, standard library only (the schema check also needs `jsonschema`, see below). Tests: `python3 -m unittest discover -s scripts/tests`.
+
+## Automated checks
+
+Every push and pull request runs [`.github/workflows/checks.yml`](.github/workflows/checks.yml), which runs
+`scripts/run_checks.py`. The checks are deterministic scripts over the committed files: **no AI model is involved**,
+and nothing is sent anywhere. Run them locally the same way:
+
+```sh
+pip install -r requirements-ci.txt     # jsonschema, pinned
+python3 scripts/run_checks.py          # everything; exit status 1 on any failure
+python3 scripts/run_checks.py --group data             # data checks only (a few seconds)
+python3 scripts/run_checks.py --group site --no-install   # site build with the existing node_modules
+```
+
+| Check | What fails it |
+|---|---|
+| `verse-counts` ([`scripts/checks/verse_counts.py`](scripts/checks/verse_counts.py)) | An aligned file whose verses differ from the standard English versification (Ruth 22/23/18/22 = 85; Tobit 244, RV division), from the WEB-C USFM, or from the OSHB (Ruth) / RV 1895 (Tobit) verse lists; duplicate or missing verses; a Tobit verse whose Greek refs differ from `data/versification/tobit.json`, or a GI verse that is unassigned or assigned twice. |
+| `review-completeness` ([`completeness.py`](scripts/checks/completeness.py)) | A verse missing from any reviewer's annotations or generated review (Claude Opus 5.5's Ruth review is the legacy `reviews/ruth.*`); generated verdicts that differ from the annotations; a non-unanimous verse with no adjudication, or an adjudication whose votes or pattern differ from the reviews; a stale three-way comparison. |
+| `json-schemas` ([`schemas.py`](scripts/checks/schemas.py), [`schemas/`](schemas/)) | Any project JSON file that is invalid against its JSON Schema (2020-12) or that no schema covers: aligned data, versification, annotations (legacy and `schema_version` 2), generated reviews, comparisons, judgments, adjudications, derived files, human verdicts (`reviews/human/schema.json`), manifest, prompts index, glossary, licenses. |
+| `proper-names` ([`names.py`](scripts/checks/names.py)) | Another spelling of a glossary name (the glossary's `disallowed` list plus known variants such as Tobiah, Reuel, Ecbatane, Gabelus, Ahikar, Asmodeus, Ninive, Kilion, Mahalon) in WEB-C, an adjudication recommended text, a policy-brief suggestion or a human decision. In legacy reviewer suggestions it is a warning. |
+| `key-terms` ([`key_terms.py`](scripts/checks/key_terms.py)) | A glossary `disallowed` rendering (e.g. "Yahweh" for YHWH, "LORD" for *kyrios*) in a recommended or policy-brief text of a verse where the source word occurs (found by Strong's number and morphology in the Hebrew, by inflected form in the Greek). Flagged renderings ("Moabitess", "behold", "evil spirit") and a missing preferred rendering are warnings. |
+| `suggestions` | `scripts/check_suggestions.py --check`: a recommended text that breaks policy §11.4, or a stale `reviews/derived/suggestions.json`. Legacy suggestion violations are warnings. |
+| `derived-counts`, `built-counts` | `scripts/check_counts.py`: a stale derived file or README block; after the site build, any number on a page that differs from `reviews/derived/stats.json`. |
+| `manifest` | `scripts/build_manifest.py --check` (the workflow checks out the full history so commits are compared too). |
+| `licenses` | `scripts/audit_licenses.py`. |
+| `python-tests` | `python3 -m unittest discover -s scripts/tests`. |
+| `npm-ci`, `site-build` | `cd web && npm ci && npm run build` (the build runs `astro check` first). |
+
+Warnings never fail the run. They mark the pre-policy review files, which are history and are not rewritten
+(e.g. the legacy issue type "accuracy (nuance)" in `reviews/ruth.annotations.json`, which the legacy annotations
+schema allows), and wording in recommended texts that a person should look at.
 
 ## Translation policy and review briefs
 

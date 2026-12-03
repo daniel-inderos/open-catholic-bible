@@ -137,6 +137,9 @@ const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(
         are reading is the one listed. <strong>What it does not show:</strong> commit dates are written by whoever makes the commit and can be
         set to anything, so they are claims, not third-party timestamps; and a review committed before another does not prove that the
         second model was blind to the first, or independent of it.</p>
+      <p id="checks"><strong>Automated checks.</strong> Every change to the repository runs a <a href={`${REPO_URL}/blob/main/.github/workflows/checks.yml`}>set of scripted checks</a>,
+        with no AI involved: verse counts against the versification, every verse reviewed by every model and every disagreement adjudicated,
+        JSON schemas, proper names and key terms against the policy’s <a href={`${REPO_URL}/blob/main/docs/glossary.json`}>term list</a>, and every number on this site against the data.</p>
       <details class="more">
         <summary>The manifest ({manifest.files.length} files)</summary>
         <div class="table-wrap">

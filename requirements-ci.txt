@@ -1,0 +1,9 @@
+# Python packages for the automated checks (scripts/run_checks.py, .github/workflows/checks.yml).
+# The other scripts use the standard library only. Pinned, with the dependency tree, for reproducible runs:
+#   pip install -r requirements-ci.txt
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+typing-extensions==4.16.0

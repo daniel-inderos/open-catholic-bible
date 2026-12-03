@@ -1,0 +1,104 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/comparison.schema.json",
+ "title": "Two-model comparison (reviews/comparison/<book>.claude-vs-gemini.json)",
+ "description": "Written by scripts/compare_reviews.py: agreement statistics for two reviews (initial and final verdicts), per-verse pairs, and the adjudication prose merged from <book>.judgments.json.",
+ "type": "object",
+ "required": ["book", "verse_count", "model_a", "model_b", "initial", "final", "issue_types_final", "cross_check_results", "verses"],
+ "additionalProperties": false,
+ "properties": {
+  "book": {"$ref": "common.schema.json#/$defs/bookCode"},
+  "verse_count": {"type": "integer", "minimum": 1},
+  "model_a": {"$ref": "#/$defs/model"},
+  "model_b": {"$ref": "#/$defs/model"},
+  "initial": {"$ref": "#/$defs/stage"},
+  "final": {"$ref": "#/$defs/stage"},
+  "issue_types_final": {"$ref": "#/$defs/perModelCounts"},
+  "cross_check_results": {"$ref": "#/$defs/perModelCounts"},
+  "verses": {
+   "type": "object",
+   "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"},
+   "additionalProperties": {"$ref": "#/$defs/versePair"}
+  },
+  "recension": {
+   "type": "object",
+   "properties": {
+    "follows_counts": {"$ref": "#/$defs/perModelCounts"},
+    "gii_differs_counts": {"$ref": "#/$defs/perModelCounts"},
+    "follows_confusion": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/countMap"}},
+    "follows_agreement": {"type": "integer"}, "gii_differs_agreement": {"type": "integer"},
+    "follows_kappa": {"$ref": "common.schema.json#/$defs/kappa"}, "gii_differs_kappa": {"$ref": "common.schema.json#/$defs/kappa"},
+    "non_gi_a": {"$ref": "#/$defs/keys"}, "non_gi_b": {"$ref": "#/$defs/keys"},
+    "silent_mixing_a": {"$ref": "#/$defs/keys"}, "silent_mixing_b": {"$ref": "#/$defs/keys"}
+   },
+   "additionalProperties": false
+  },
+  "xref_source": {"type": "string"},
+  "adjudications": {"$ref": "judgments.schema.json"},
+  "baseline": {
+   "type": "object",
+   "required": ["book", "verse_count"],
+   "properties": {
+    "book": {"$ref": "common.schema.json#/$defs/bookCode"}, "verse_count": {"type": "integer"},
+    "counts_a": {"$ref": "common.schema.json#/$defs/verdictCounts"}, "counts_b": {"$ref": "common.schema.json#/$defs/verdictCounts"},
+    "flagged_a": {"type": "integer"}, "flagged_b": {"type": "integer"},
+    "exact_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"}, "binary_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "cohen_kappa_3class": {"$ref": "common.schema.json#/$defs/kappa"}, "cohen_kappa_binary": {"$ref": "common.schema.json#/$defs/kappa"},
+    "flagged_jaccard": {"$ref": "common.schema.json#/$defs/rate"}
+   },
+   "additionalProperties": false
+  }
+ },
+ "$defs": {
+  "keys": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}},
+  "model": {
+   "type": "object", "required": ["label", "reviewer", "downgraded_after_xref"], "additionalProperties": false,
+   "properties": {"label": {"type": "string"}, "reviewer": {"type": "string"}, "downgraded_after_xref": {"$ref": "#/$defs/keys"}}
+  },
+  "perModelCounts": {
+   "type": "object", "required": ["a", "b"], "additionalProperties": false,
+   "properties": {"a": {"$ref": "common.schema.json#/$defs/countMap"}, "b": {"$ref": "common.schema.json#/$defs/countMap"}}
+  },
+  "stage": {
+   "type": "object",
+   "required": ["counts_a", "counts_b", "exact_agreement", "exact_agreement_rate", "binary_agreement", "binary_agreement_rate",
+                "cohen_kappa_3class", "cohen_kappa_binary", "confusion_matrix", "flagged_a", "flagged_b", "flagged_jaccard",
+                "both_flagged", "both_flagged_exact", "both_flagged_severity_diff", "only_a", "only_b", "both_ok"],
+   "additionalProperties": false,
+   "properties": {
+    "counts_a": {"$ref": "common.schema.json#/$defs/verdictCounts"}, "counts_b": {"$ref": "common.schema.json#/$defs/verdictCounts"},
+    "exact_agreement": {"type": "integer", "minimum": 0}, "exact_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "binary_agreement": {"type": "integer", "minimum": 0}, "binary_agreement_rate": {"$ref": "common.schema.json#/$defs/rate"},
+    "cohen_kappa_3class": {"$ref": "common.schema.json#/$defs/kappa"}, "cohen_kappa_binary": {"$ref": "common.schema.json#/$defs/kappa"},
+    "confusion_matrix": {
+     "type": "object", "propertyNames": {"$ref": "common.schema.json#/$defs/verdict"},
+     "additionalProperties": {"$ref": "common.schema.json#/$defs/verdictCounts"}
+    },
+    "flagged_a": {"type": "integer", "minimum": 0}, "flagged_b": {"type": "integer", "minimum": 0},
+    "flagged_jaccard": {"$ref": "common.schema.json#/$defs/rate"},
+    "both_flagged": {"$ref": "#/$defs/keys"}, "both_flagged_exact": {"$ref": "#/$defs/keys"},
+    "both_flagged_severity_diff": {"$ref": "#/$defs/keys"}, "only_a": {"$ref": "#/$defs/keys"},
+    "only_b": {"$ref": "#/$defs/keys"}, "both_ok": {"$ref": "#/$defs/keys"}
+   }
+  },
+  "versePair": {
+   "type": "object",
+   "required": ["ref", "a_verdict", "a_final", "a_issues", "a_confidence", "a_rationale", "a_xref",
+                "b_verdict", "b_final", "b_issues", "b_confidence", "b_rationale", "b_xref"],
+   "additionalProperties": false,
+   "properties": {
+    "ref": {"type": "string"},
+    "a_verdict": {"$ref": "common.schema.json#/$defs/verdict"}, "b_verdict": {"$ref": "common.schema.json#/$defs/verdict"},
+    "a_final": {"$ref": "common.schema.json#/$defs/verdict"}, "b_final": {"$ref": "common.schema.json#/$defs/verdict"},
+    "a_issues": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/issueType"}},
+    "b_issues": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/issueType"}},
+    "a_confidence": {"$ref": "common.schema.json#/$defs/confidence"}, "b_confidence": {"$ref": "common.schema.json#/$defs/confidence"},
+    "a_rationale": {"type": "string"}, "b_rationale": {"type": "string"},
+    "a_xref": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/xrefResult"}]},
+    "b_xref": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/xrefResult"}]},
+    "a_recension": {"$ref": "common.schema.json#/$defs/recension"},
+    "b_recension": {"$ref": "common.schema.json#/$defs/recension"}
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/annotations-v1.schema.json",
+ "title": "Review annotations, legacy format (no schema_version)",
+ "description": "The hand/AI-authored input of scripts/build_review.py for reviews written before the translation policy: reviews/ruth.annotations.json and reviews/<reviewer>/<book>.annotations.json. These files are history and are not rewritten; this schema describes them as they are.",
+ "type": "object",
+ "required": ["reviewer", "method", "global_issues", "verses"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"const": 1},
+  "book": {"$ref": "common.schema.json#/$defs/bookCode", "description": "Absent in the legacy Gemini 4 Neon and GPT 6.2 Astra Ruth files (the book is implied by the file name)."},
+  "reviewer": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+  "method": {"type": "string"},
+  "cross_check_source": {"$ref": "common.schema.json#/$defs/crossCheckSource"},
+  "global_issues": {
+   "type": "object",
+   "propertyNames": {"$ref": "common.schema.json#/$defs/globalId"},
+   "additionalProperties": {"$ref": "#/$defs/globalIssue"}
+  },
+  "verses": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {"$ref": "common.schema.json#/$defs/verseKey"},
+   "additionalProperties": {"$ref": "#/$defs/verse"}
+  }
+ },
+ "allOf": [
+  {
+   "if": {"required": ["book"], "properties": {"book": {"const": "TOB"}}},
+   "then": {"properties": {"verses": {"additionalProperties": {"required": ["recension"]}}}}
+  }
+ ],
+ "$defs": {
+  "globalIssue": {
+   "type": "object",
+   "required": ["title", "issue_type", "verses", "note"],
+   "additionalProperties": false,
+   "properties": {
+    "title": {"type": "string"},
+    "issue_type": {
+     "anyOf": [
+      {"$ref": "common.schema.json#/$defs/issueType"},
+      {"const": "accuracy (nuance)", "description": "Legacy value used once, by reviews/ruth.annotations.json global issue G3 (written before the issue types were fixed). scripts/tracks.py classifies it on the accuracy track. Not allowed in schema_version 2."}
+     ]
+    },
+    "verses": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/verseKey"}},
+    "note": {"type": "string"},
+    "policy": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/policyCitation"}},
+    "track": {"$ref": "common.schema.json#/$defs/track"}
+   }
+  },
+  "verse": {
+   "type": "object",
+   "required": ["verdict", "confidence", "rationale"],
+   "additionalProperties": false,
+   "properties": {
+    "verdict": {"$ref": "common.schema.json#/$defs/verdict"},
+    "final_verdict": {"$ref": "common.schema.json#/$defs/verdict"},
+    "issues": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/issueType"}, "uniqueItems": true},
+    "confidence": {"$ref": "common.schema.json#/$defs/confidence"},
+    "literal": {"type": "string"},
+    "suggested": {"type": ["string", "null"]},
+    "rationale": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+    "global": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/globalId"}},
+    "xref": {
+     "type": "object", "required": ["result", "note"], "additionalProperties": false,
+     "properties": {"result": {"$ref": "common.schema.json#/$defs/xrefResult"}, "note": {"type": "string"}}
+    },
+    "recension": {"$ref": "common.schema.json#/$defs/recension"},
+    "policy": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/policyCitation"}}
+   },
+   "if": {"properties": {"verdict": {"enum": ["minor", "significant"]}}},
+   "then": {
+    "required": ["issues", "literal", "suggested", "xref"],
+    "properties": {"issues": {"minItems": 1}, "literal": {"minLength": 1}, "suggested": {"type": "string", "minLength": 1}}
+   }
+  }
+ }
+}

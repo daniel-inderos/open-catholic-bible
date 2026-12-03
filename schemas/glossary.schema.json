@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/daniel-inderos/open-catholic-bible/main/schemas/glossary.schema.json",
+ "title": "Key-term and proper-name glossary (docs/glossary.json)",
+ "description": "Machine-readable form of translation policy §10, read by make_brief.py and the name/key-term checks.",
+ "type": "object",
+ "required": ["version", "date", "status", "policy", "fields", "entries"],
+ "additionalProperties": false,
+ "properties": {
+  "$comment": {"type": "string"},
+  "version": {"type": "string"},
+  "date": {"$ref": "common.schema.json#/$defs/isoDate"},
+  "status": {"type": "string"},
+  "policy": {"type": "string"},
+  "fields": {"type": "object", "additionalProperties": {"type": "string"}},
+  "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+ },
+ "$defs": {
+  "renderings": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/nonEmptyString"}, "uniqueItems": true},
+  "entry": {
+   "type": "object",
+   "required": ["id", "kind", "term", "language", "preferred", "disallowed", "flagged", "scope", "policy", "web_c", "status", "note"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "kind": {"enum": ["key-term", "proper-name"]},
+    "term": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+    "transliteration": {"type": "string"},
+    "original": {"type": "string"},
+    "language": {"enum": ["hebrew", "greek"]},
+    "preferred": {"allOf": [{"$ref": "#/$defs/renderings"}, {"minItems": 1}]},
+    "disallowed": {"$ref": "#/$defs/renderings"},
+    "flagged": {"$ref": "#/$defs/renderings"},
+    "scope": {"type": "array", "minItems": 1, "items": {"anyOf": [{"$ref": "common.schema.json#/$defs/bookCode"}, {"enum": ["all", "OT-hebrew", "OT-greek", "NT"]}]}},
+    "policy": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/policyCitation"}},
+    "web_c": {"type": ["string", "null"]},
+    "refs": {"type": "array", "items": {"type": "string", "pattern": "^[1-4]?[A-Za-z ]+ [0-9]+:[0-9]+$"}},
+    "status": {"enum": ["adopted-provisionally", "provisional", "provisional (WEB-C baseline)"]},
+    "note": {"type": "string"}
+   },
+   "allOf": [
+    {"if": {"properties": {"kind": {"const": "key-term"}}}, "then": {"required": ["transliteration"]}},
+    {"if": {"properties": {"kind": {"const": "proper-name"}}}, "then": {"required": ["original", "refs"], "properties": {"preferred": {"maxItems": 1}}}}
+   ]
+  }
+ }
+}

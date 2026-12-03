@@ -1,0 +1,47 @@
+# Automated checks, no AI: python scripts/run_checks.py (see README, "Automated checks").
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # build_manifest.py --check compares the manifest with the full git history
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install Python packages
+        run: pip install -r requirements-ci.txt
+
+      # web/package.json has no engines field and there is no .nvmrc; Astro needs Node >= 22.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Data checks (verse counts, completeness, schemas, names, key terms, suggestions, counts, manifest, licenses, tests)
+        run: python scripts/run_checks.py --group data
+
+      - name: Site build (npm ci, astro check, astro build)
+        run: python scripts/run_checks.py --group site
+
+      - name: Counts on the built site (check_counts.py)
+        run: python scripts/run_checks.py --group built
