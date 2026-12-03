@@ -23,18 +23,27 @@ npm run preview   # serve web/dist/
   the findings page says so.
 
 and writes `src/generated/` (git-ignored). **Reviewers are discovered, not configured**: adding a folder such as
-`reviews/gpt-6-2-astra/` makes that model appear everywhere (reader panel, charts, pairwise κ, Fleiss' κ for 3+ models,
-the pipeline diagram). Agreement statistics are recomputed from the review files, so they do not depend on the
+`reviews/gpt-6-2-astra/` makes that model appear everywhere (reader panel, charts, pairwise κ, Fleiss' κ for 3+ models). Agreement statistics are recomputed from the review files, so they do not depend on the
 comparison files' format; the comparison files supply the written adjudications, spotlights and takeaways.
 Labels are derived from folder names (`gpt-6-2-astra` → "GPT 6.2 Astra").
+A `suggested_revision` that only says "Retain WEB-C." is treated as no suggestion.
 
 The site never modifies `data/` or `reviews/`.
 
 ## Pages
 
-`/` home and live status · `/read/` and `/read/<book>/<chapter>/` reader with the verse review panel (deep link `#v5`) ·
-`/findings/` per-book stats, charts and highlighted flags · `/method/` pipeline and blindness provenance from git history ·
-`/roadmap/` · `/sources/` · `/contribute/`.
+`/` home (pitch, status, three steps) · `/read/` and `/read/<book>/<chapter>/` reader; selecting a verse opens its review
+(deep link `#v5`), which leads with the WEB-C text, the suggested revision and one line of consensus, and keeps the original
+language, each model's reasoning, cross-checks and adjudication behind "Details" · `/findings/` a few numbers, one chart and the
+top flags per book, with the tables behind "More detail" · `/about/` why, roadmap, Church approval, licenses in brief, how to
+contribute · `/method/` the full method and blindness provenance from git history · `/sources/` every input and its license.
+`/roadmap` and `/contribute` redirect into `/about/`.
+
+## Design
+
+Deliberately plain: neutrals plus one accent, Source Serif 4 for scripture and headings, IBM Plex Sans for interface text
+(Hebrew and Greek faces load only in the reader), one spacing scale, and whitespace instead of boxes. Tokens live at the top of
+`src/styles/global.css`. Reviewers are named in text rather than colour-coded, so any number of models works without a palette.
 
 ## Deploying
 

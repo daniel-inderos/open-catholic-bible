@@ -182,7 +182,10 @@ function normalizeReview(raw: any): VerseReview | null {
   const verdict = raw.verdict;
   if (!isVerdict(verdict)) return null;
   const final = isVerdict(raw.final_verdict) ? raw.final_verdict : verdict;
-  const revision = str(raw.suggested_revision);
+  // Some reviewers fill suggested_revision with "Retain WEB-C." on verses they left alone.
+  // That is a statement, not replacement text, so it is not treated as a suggestion.
+  const rawRevision = str(raw.suggested_revision);
+  const revision = rawRevision && /^(retain|keep) (the )?(web-c|text)( text)?\.?$/i.test(rawRevision.trim()) ? null : rawRevision;
   return {
     verdict,
     final,

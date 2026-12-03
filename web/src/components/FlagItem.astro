@@ -1,0 +1,27 @@
+---
+// One flagged verse: the WEB-C text, the leading AI suggestion, and one line of consensus.
+import type { BookData, Highlight } from '../lib/types.ts';
+import { reviewer } from '../lib/data.ts';
+import { consensusLine, leadRevision } from '../lib/verse.ts';
+interface Props { book: BookData; h: Highlight }
+const { book, h } = Astro.props;
+const v = book.verses.find((x) => x.key === h.key)!;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lead = leadRevision(v, book.reviewers);
+const suggested = lead ? (lead.review.revisionParts?.text ?? lead.review.revision) : null;
+---
+<article class="flag">
+  <h4><a href={`${base}read/${book.slug}/${v.chapter}/#v${v.verse}`}>{v.ref}</a></h4>
+  <p class="consensus">{consensusLine(v, book.reviewers)}</p>
+  <p class="t">{v.web.text}</p>
+  {suggested && <p class="t sug"><span class="lbl">Suggested by {reviewer(lead!.id).label} (AI draft)</span>{suggested}</p>}
+</article>
+<style>
+  .flag { padding: var(--s5) 0; border-top: 1px solid var(--rule); }
+  h4 { font: 600 var(--fs-lg) / 1.3 var(--serif); margin: 0; }
+  h4 a { text-decoration: none; }
+  .consensus { font-size: var(--fs-sm); color: var(--ink-2); margin: 0 0 var(--s3); }
+  .t { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; margin: 0; max-width: var(--measure); }
+  .sug { margin-top: var(--s3); padding-left: var(--s3); border-left: 2px solid var(--accent); }
+  .lbl { display: block; font: 400 var(--fs-sm) / 1.5 var(--sans); color: var(--ink-3); }
+</style>

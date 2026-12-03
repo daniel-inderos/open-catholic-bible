@@ -9,6 +9,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  // Pages folded into About in the design simplification; keep old links working.
+  redirects: { '/roadmap': '/about/#roadmap', '/contribute': '/about/#contribute' },
   server: { port: 4321, host: true },
   devToolbar: { enabled: false },
 });

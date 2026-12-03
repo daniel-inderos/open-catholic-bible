@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import { summary, getBooks, reviewers } from '../lib/data.ts';
+import { CANON } from '../lib/canon.ts';
+import { REPO_URL, REPO_IS_PLACEHOLDER } from '../site.config.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const books = getBooks();
+const t = summary.totals;
+const remaining = summary.canon.filter((c) => c.status !== 'reviewed').length;
+const challenges = CANON.filter((c) => c.challenge);
+const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const generated = new Date(summary.generatedAt).toISOString().slice(0, 10);
+const issue = (title: string, label: string, body: string) =>
+  `${REPO_URL}/issues/new?labels=${encodeURIComponent(label)}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+const dispute = issue('[Book c:v] ', 'verse-dispute', '**Verse:**\n\n**What should change, and why?** (cite the Hebrew/Greek or a scholarly source)\n\n**Which reviewer verdict are you responding to?** (optional)\n');
+const policy = issue('[Policy] ', 'policy', '**Book-wide issue** (e.g. Ruth G2 go\'el):\n\n**Proposed rendering and reasoning:**\n');
+const volunteer = issue('[Reviewer] ', 'human-review', '**Background** (degrees, languages, publications — whatever is relevant):\n\n**Books or languages you could review:**\n');
+---
+<Base title="About" section="about" description="Why the Open Catholic Bible exists, how it works, what remains to be done, where its sources come from, and how to help.">
+  <div class="page">
+    <header class="page-head">
+      <h1>About the project</h1>
+      <p class="lede">An experiment in open, documented translation. It is not approved by the Church, and nothing here is adopted text yet.</p>
+    </header>
+
+    <div class="prose">
+      <h2 id="why">Why it exists</h2>
+      <p>As far as we know, no Catholic Bible is at once in modern English, complete with all 73 books, approved by the Church, and in the
+        public domain. Approved modern translations are copyrighted, which limits the apps, study tools and liturgy aids that can be built
+        on them. The Douay–Rheims is free and approved, but its English is from the 1750s. The World English Bible, Catholic Edition
+        (WEB-C) is modern and free, but not approved.</p>
+      <p>This project aims for a text that is modern, complete and free, with every change documented. Approval is a separate, later step.</p>
+
+      <h2 id="how">How it works</h2>
+      <p>WEB-C is a careful public-domain text, so rather than translate from scratch, the project reviews it verse by verse and changes only
+        what the original requires. {reviewers.length > 1 ? <>{reviewers.length} AI models ({list(reviewers.map((r) => r.label))}) each compare</> : <>An AI model compares</>} every
+        verse with the Hebrew or Greek{reviewers.length > 1 && ' without seeing one another’s work'}. Each flag is checked against independent scholarship, the reviews are compared,
+        and every verdict, reason and disagreement is stored as data.</p>
+      <p>People, ideally credentialed scholars, make the final calls. That step has not started.</p>
+      <p><a href={`${base}method/`}>Read the full method</a></p>
+
+      <h2 id="roadmap">Where it stands</h2>
+      <p>{t.booksReviewed} of {t.canonBooks} books have been reviewed: {books.map((b, i) => <>{i > 0 && (i === books.length - 1 ? ' and ' : ', ')}<a href={`${base}read/${b.slug}/`}>{b.name}</a></>)}.
+        That is {t.versesReviewed} verses out of about 35,000. The pilot exists to find out whether the method is worth scaling before scaling it.</p>
+      <p>What comes next:</p>
+      <ol>
+        <li><strong>Calibrate the rubric.</strong> Most disagreements between the models are about thresholds, not about what the original says.
+          Tightening those rules should raise agreement before more books are reviewed.</li>
+        <li><strong>Scale to the remaining {remaining} books.</strong> The Hebrew Old Testament has open sources. The deuterocanonical books and the
+          New Testament still need openly licensed Greek texts to be chosen and vetted.</li>
+        <li><strong>Human scholarly review.</strong> Qualified reviewers settle each flag and each book-wide question, with names and reasons recorded.
+          This is the step that turns AI drafts into a translation.</li>
+        <li><strong>A revised text, under a new name.</strong> “World English Bible” is a trademark of eBible.org, so a modified text cannot be called
+          the WEB. It will stay in the public domain.</li>
+      </ol>
+      <details class="more">
+        <summary>Books whose source text needs special care</summary>
+        <ul class="plain">
+          {challenges.map((c) => <li><strong>{c.name}.</strong> {c.challenge}</li>)}
+        </ul>
+      </details>
+
+      <h2 id="approval">Church approval</h2>
+      <p>Under Canon 825 of the Code of Canon Law, books of Sacred Scripture may be published only with the approval of the Apostolic See or a
+        conference of bishops, and vernacular translations need the same approval together with suitable explanatory notes. This project cannot
+        approve itself, and nothing on this site should be read as approved. Seeking approval would need an ecclesiastical sponsor and a finished,
+        human-reviewed text with notes.</p>
+
+      <h2 id="sources">Sources and licenses</h2>
+      <ul>
+        <li><strong>The project’s own work is CC0 1.0:</strong> scripts, review annotations, comparisons, reports and this website.</li>
+        <li><strong>Some data files are not entirely CC0.</strong> They embed Hebrew morphology (CC BY 4.0) or Greek digitizations (GPL-3.0, CC BY-SA 4.0),
+          and those parts keep their licenses.</li>
+        <li><strong>Copyrighted scholarship is cited, never copied.</strong> The NET Bible notes and NETS are used only for cross-checking.</li>
+      </ul>
+      <p><a href={`${base}sources/`}>Every source and its license</a></p>
+
+      <h2 id="contribute">Contribute</h2>
+      <p>The models draft; people decide. The most valuable help is careful human judgment on specific verses.</p>
+      {REPO_IS_PLACEHOLDER && <p class="note">The public repository is not set up yet, so the GitHub links below point to a placeholder address.</p>}
+      <ul>
+        <li><strong><a href={dispute}>Dispute a verse.</a></strong> Think a verdict is wrong or a flag is missing? Each verse’s review in
+          the <a href={`${base}read/`}>reader</a> has a link that opens a pre-filled issue.</li>
+        <li><strong><a href={policy}>Propose a book-wide rendering.</a></strong> Many flags depend on one decision applied everywhere, such as how to
+          render <em>go’el</em> in Ruth or “alms” in Tobit.</li>
+        <li><strong><a href={volunteer}>Volunteer as a reviewer.</a></strong> The project most needs people who read Biblical Hebrew, Aramaic or
+          Septuagint Greek.</li>
+        <li><strong><a href={REPO_URL}>Improve the data and code.</a></strong> Everything is plain JSON and Python, plus this static site.</li>
+      </ul>
+      <p>A few ground rules: argue from the original, since stylistic preference alone is not a flag. Cite copyrighted translations and notes
+        rather than pasting them. Contributions are dedicated to the public domain under CC0 1.0. And please do not present anything here as
+        approved by the Church.</p>
+
+      <p class="note built">This site was built from the repository data on {generated}.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .plain { font-family: var(--sans); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+  .built { margin-top: var(--s7); color: var(--ink-3); }
+</style>

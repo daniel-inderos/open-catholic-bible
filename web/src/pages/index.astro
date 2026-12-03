@@ -1,230 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import VerdictBars from '../components/VerdictBars.astro';
-import HighlightCard from '../components/HighlightCard.astro';
-import { summary, getBooks, reviewers, reviewer, revisionParts } from '../lib/data.ts';
-import { pct, fix, kappaWord } from '../lib/format.ts';
+import { summary, getBooks } from '../lib/data.ts';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const t = summary.totals;
 const books = getBooks();
 const first = books[0];
-const modelNames = reviewers.map((r) => r.label);
-const listNames = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-const featured = books.map((b) => ({ book: b, h: b.highlights[0] })).filter((x) => x.h);
-// Hero specimen: the top-ranked flag of the first book, straight from the data.
-const spec = featured[0] ? featured[0].book.verses.find((v) => v.key === featured[0].h.key) : undefined;
-const specBook = featured[0]?.book;
-const specIds = spec ? specBook!.reviewers.filter((id) => spec.reviews[id]) : [];
-const specRev = spec ? specIds.map((id) => spec.reviews[id]).find((r) => r.revision) : undefined;
-const specRevText = specRev ? (revisionParts(specRev)?.text ?? specRev.revision) : null;
+const list = (xs: string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 ---
 <Base section="home">
-  <section class="hero">
-    <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow rise">An experiment in open, documented translation</span>
-      <h1 class="rise rise-2">A Catholic Bible anyone may use — where every word has a reason.</h1>
-      <p class="lede rise rise-3">
-        The Open Catholic Bible is working toward a modern-English, 73-book Catholic Bible in the public domain. It starts from
-        the World English Bible, Catholic Edition, checks every verse against the Hebrew and Greek with several AI models reviewing <em>blind</em>,
-        compares what they find, and records each decision as data — so people, not models, can make the final calls.
+  <div class="page home">
+    <h1>An open Catholic Bible, checked verse by verse.</h1>
+    <p class="lede">
+      This is an experiment toward a modern-English, 73-book Catholic Bible in the public domain. It starts from the World English
+      Bible, Catholic Edition, and has several AI models independently check every verse against the Hebrew and Greek. Everything
+      they find is published, so that people can make the final calls.
+    </p>
+    {first && <p class="cta"><a class="btn" href={`${base}read/${first.slug}/1/`}>Start reading</a></p>}
+    <p class="status">
+      A pilot: {t.booksReviewed} of {t.canonBooks} books reviewed so far ({list(books.map((b) => b.name))}). It is not approved by the
+      Church, and every suggested change is an AI draft awaiting human review.
+    </p>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><strong>Start from a free text.</strong> The World English Bible, Catholic Edition is already in the public domain.</li>
+        <li><strong>Review it blind.</strong> {t.reviewers === 1 ? 'An AI model compares' : `${t.reviewers} AI models each compare`} every verse with the original language{t.reviewers === 1 ? '' : ', without seeing one another’s work'}.</li>
+        <li><strong>Let people decide.</strong> Every flag, reason and disagreement is recorded. Nothing is adopted until human reviewers say so.</li>
+      </ol>
+      <p class="onward">
+        <a href={`${base}findings/`}>See what the reviews found</a>
+        <a href={`${base}about/`}>About the project</a>
       </p>
-      <div class="cta rise rise-4">
-        {first && <a class="btn" href={`${base}read/${first.slug}/1/`}>Start reading {first.name}</a>}
-        <a class="btn ghost" href={`${base}findings/`}>See what the reviews found</a>
-      </div>
-      <p class="notice rise rise-4">
-        <strong>Honest status:</strong> this is a pilot and an experiment. It is <strong>not</strong> approved by the Church; any approval
-        under Canon 825 would be a separate, future step. The text you read here is unmodified WEB-C. Every verdict and suggested
-        revision on this site is an AI draft awaiting human review.
-      </p>
-    </div>
-    {spec && specBook && (
-      <a class="specimen rise rise-3" href={`${base}read/${specBook.slug}/${spec.chapter}/#v${spec.verse}`} aria-label={`Example: the review of ${spec.ref}`}>
-        <span class="eyebrow">One verse, reviewed</span>
-        <span class="sp-ref">{spec.ref}</span>
-        <span class={spec.original.language === 'Hebrew' ? 'he sp-orig' : 'gr sp-orig'} lang={spec.original.language === 'Hebrew' ? 'he' : 'grc'} dir={spec.original.dir}>{spec.original.text}</span>
-        <span class="sp-label">WEB-C</span>
-        <span class="sp-web">{spec.web.text}</span>
-        <span class="sp-verdicts">
-          {specIds.map((id) => <span class="sp-v"><span class={`chip slot-${reviewer(id).slot}`}>{reviewer(id).label}</span><span class={`pill v-${spec.reviews[id].final}`}>{spec.reviews[id].final}</span></span>)}
-        </span>
-        {specRevText && <><span class="sp-label sp-ai">Suggested revision · AI draft</span><span class="sp-rev">{specRevText}</span></>}
-        <span class="sp-more">Open this verse in the reader →</span>
-      </a>
-    )}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Where things stand</h2>
-        <p>Every number on this page is computed from the repository’s review files at build time.</p>
-      </div>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-value">{t.booksReviewed}<small>/ {t.canonBooks}</small></div>
-          <div class="stat-label">books reviewed</div>
-          <div class="stat-note">{books.map((b) => b.name).join(', ')}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value">{t.versesReviewed}</div>
-          <div class="stat-label">verses reviewed against the original language</div>
-          <div class="stat-note">{books.map((b) => `${b.name} ${b.verseCount} (${b.language})`).join(' · ')}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value">{t.reviewers}</div>
-          <div class="stat-label">independent AI reviewers</div>
-          <div class="stat-note">{listNames(modelNames)} · {t.verseReviews} verse reviews</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value">{t.flaggedAny}</div>
-          <div class="stat-label">verses flagged by at least one reviewer</div>
-          <div class="stat-note">{pct(t.flaggedAny / t.versesReviewed)} of reviewed verses · {t.flaggedAll} flagged by every reviewer</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value">{t.crossCheckSupported}<small>/ {t.crossChecked}</small></div>
-          <div class="stat-label">cross-checked flags fully supported by an independent source</div>
-          <div class="stat-note">NET Bible notes (Hebrew) · NETS (Greek)</div>
-        </div>
-      </div>
-
-      <div class="books grid grid-2">
-        {books.map((b) => {
-          const s = summary.books.find((x) => x.slug === b.slug)!;
-          return (
-            <article class="book card">
-              <header>
-                <div>
-                  <span class="eyebrow">{b.language}{b.deuterocanonical ? ' · deuterocanonical' : ''}</span>
-                  <h3><a href={`${base}read/${b.slug}/1/`}>{b.name}</a></h3>
-                </div>
-                <span class="muted small">{b.chapters.length} chapters · {b.verseCount} verses</span>
-              </header>
-              <VerdictBars book={b} />
-              <dl class="kv">
-                {s.fleissKappa != null
-                  ? <div><dt>Agreement between reviewers</dt><dd>Fleiss’ κ {fix(s.fleissKappa)} <span class="muted">({kappaWord(s.fleissKappa)})</span> · pairwise {pct(s.meanPairExact)} identical verdicts on average</dd></div>
-                  : <div><dt>Agreement between reviewers</dt><dd>{pct(s.meanPairExact)} identical verdicts · κ {fix(s.meanPairKappa)} <span class="muted">({kappaWord(s.meanPairKappa)})</span></dd></div>}
-                <div><dt>Flagged</dt><dd>{b.union.flaggedAll} by every reviewer{b.reviewers.length > 2 && <>, {b.union.flaggedMajority} by a majority</>} · {b.union.significantAll} significant for all</dd></div>
-                {s.adjudication && <div><dt>After adjudication</dt><dd>{s.adjudication.counts.minor + s.adjudication.counts.significant} verses need a change, {s.adjudication.counts.significant} significant <span class="muted">({s.adjudication.by})</span></dd></div>}
-              </dl>
-              <div class="book-links">
-                <a href={`${base}read/${b.slug}/1/`}>Read {b.name} →</a>
-                <a href={`${base}findings/#${b.slug}`}>Findings →</a>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap why">
-      <div>
-        <span class="eyebrow">Why this exists</span>
-        <h2>The gap</h2>
-        <p class="prose">
-          As far as we know, no Catholic Bible is at once <strong>in modern English</strong>, <strong>complete with all 73 books</strong>,{' '}
-          <strong>approved by the Church</strong>, and <strong>in the public domain</strong>. Approved modern translations are copyrighted,
-          which limits apps, study tools, liturgy aids, and new translations built on them. The public-domain options are either archaic
-          or unapproved.
-        </p>
-      </div>
-      <div class="table-wrap">
-        <table class="data gap">
-          <thead><tr><th></th><th>Modern English</th><th>73 books</th><th>Church-approved</th><th>Public domain</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Douay–Rheims (Challoner)</th><td class="no">1750s English</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-            <tr><th scope="row">Modern approved translations</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Copyrighted</td></tr>
-            <tr><th scope="row">World English Bible, Catholic Ed.</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
-            <tr class="us"><th scope="row">This project (goal)</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="later">A later, separate step</td><td class="yes">CC0</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>The approach</h2>
-        <a href={`${base}method/`}>Full method →</a>
-      </div>
-      <div class="grid grid-3 approach">
-        <div><span class="num">i</span><h3>Start from a good public-domain text</h3><p>WEB-C is careful and already free. Rather than translate from scratch, review it verse by verse and change only what the original requires.</p></div>
-        <div><span class="num">ii</span><h3>Review blind, more than once</h3><p>Several AI models each compare every verse with the Hebrew or Greek without seeing the others’ work. Agreement and disagreement are then measured, not assumed.</p></div>
-        <div><span class="num">iii</span><h3>Check against scholarship</h3><p>Every flag is tested against independent scholarly notes. Flags that do not hold up are downgraded but kept on the record.</p></div>
-        <div><span class="num">iv</span><h3>Make every decision data</h3><p>Verdict, issue, literal rendering, suggested revision, rationale and confidence are stored per verse, so any change can be traced to the original.</p></div>
-        <div><span class="num">v</span><h3>People decide</h3><p>Models draft and argue; human reviewers, ideally credentialed scholars, make the calls. Nothing here is adopted text yet.</p></div>
-        <div><span class="num">vi</span><h3>Public domain in and out</h3><p>Only open inputs, with copyrighted scholarship cited rather than copied. The project’s own work is dedicated to the public domain.</p></div>
-      </div>
-    </div>
-  </section>
-
-  {featured.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>What the reviews caught</h2>
-          <a href={`${base}findings/`}>All findings →</a>
-        </div>
-        <div class="grid grid-2">
-          {featured.map(({ book, h }) => <HighlightCard book={book} h={h} compact />)}
-        </div>
-      </div>
     </section>
-  )}
+  </div>
 </Base>
 
 <style>
-  .hero { padding: clamp(3.5rem, 8vw, 6rem) 0 1rem; position: relative; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; } }
-  .specimen { display: flex; flex-direction: column; gap: 0.55rem; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
-    padding: 1.5rem 1.6rem 1.3rem; box-shadow: 10px 10px 0 -1px var(--paper-2), 10px 10px 0 0 var(--rule), var(--shadow); transform: rotate(0.6deg); transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
-  .specimen:hover { transform: rotate(0deg) translateY(-2px); color: var(--ink); }
-  .specimen .eyebrow { margin: 0; }
-  .sp-ref { font-family: var(--display); font-size: 2.2rem; line-height: 1; }
-  .sp-orig { font-size: 1.35rem; line-height: 1.8; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding-bottom: 0.6rem; }
-  .sp-label { font: 600 0.66rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 0.2rem; }
-  .sp-ai { color: var(--focus); }
-  .sp-web { font-family: var(--serif); font-size: 1rem; line-height: 1.55; }
-  .sp-rev { font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--ink-2); border-left: 2px solid var(--revised-line); padding-left: 0.75rem; }
-  .sp-verdicts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .sp-v { display: inline-flex; gap: 0.45rem; align-items: center; }
-  .sp-more { font-size: 0.85rem; color: var(--rubric); margin-top: 0.3rem; }
-  .hero h1 { max-width: 15ch; margin-bottom: 1.5rem; }
-  .hero h1::first-letter { color: var(--rubric); }
-  .cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 2rem 0 2.25rem; }
-  .hero .notice { max-width: 44rem; }
-  .books { margin-top: 2rem; }
-  .book header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-  .book h3 { font-family: var(--display); font-weight: 400; font-size: 2.1rem; margin: 0; }
-  .book h3 a { text-decoration: none; }
-  .book .eyebrow { margin-bottom: 0.2rem; }
-  .small { font-size: 0.8rem; }
-  .kv { margin: 1.1rem 0 0; display: grid; gap: 0.5rem; font-size: 0.88rem; }
-  .kv div { display: grid; grid-template-columns: 12rem 1fr; gap: 0.75rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; }
-  .kv dt { color: var(--ink-3); }
-  .kv dd { margin: 0; }
-  @media (max-width: 520px) { .kv div { grid-template-columns: 1fr; gap: 0.1rem; } }
-  .book-links { display: flex; gap: 1.25rem; margin-top: 1.1rem; font-size: 0.9rem; }
-  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
-  @media (max-width: 900px) { .why { grid-template-columns: 1fr; gap: 1.5rem; } }
-  .gap th[scope='row'] { font-family: var(--serif); font-weight: 600; font-size: 0.92rem; letter-spacing: 0; background: transparent; color: var(--ink); }
-  .gap td { font-size: 0.82rem; }
-  .gap td.yes { color: var(--ink); }
-  .gap td.yes::before { content: '●'; color: var(--ink-3); margin-right: 0.4rem; font-size: 0.6rem; vertical-align: 0.15em; }
-  .gap td.no { color: var(--ink-3); }
-  .gap td.no::before { content: '○'; margin-right: 0.4rem; font-size: 0.6rem; vertical-align: 0.15em; }
-  .gap td.later { color: var(--rubric); font-style: italic; }
-  .gap tr.us { background: var(--rubric-soft); }
-  .approach > div { border-top: 1px solid var(--rule-strong); padding-top: 1rem; }
-  .approach .num { font-family: var(--display); font-style: italic; color: var(--rubric); font-size: 1.4rem; }
-  .approach h3 { margin: 0.2rem 0 0.4rem; }
-  .approach p { font-size: 0.93rem; color: var(--ink-2); margin: 0; }
+  .home { padding-top: clamp(4rem, 12vh, 8rem); }
+  h1 { margin-bottom: var(--s5); }
+  .cta { margin: var(--s6) 0; }
+  .status { font-size: var(--fs-sm); color: var(--ink-2); padding-left: var(--s4); border-left: 2px solid var(--accent); margin: 0; }
+  section { margin-top: var(--s8); }
+  .steps { list-style: none; counter-reset: step; margin: var(--s5) 0 var(--s6); padding: 0; display: grid; gap: var(--s4); font-family: var(--serif); font-size: var(--fs-lg); line-height: 1.55; color: var(--ink-2); }
+  .steps li { counter-increment: step; position: relative; padding-left: 2rem; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; color: var(--accent); }
+  .steps strong { display: block; color: var(--ink); font-weight: 600; }
+  .onward { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); margin: 0; }
 </style>

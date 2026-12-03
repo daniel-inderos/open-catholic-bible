@@ -1,4 +1,4 @@
-// Site chrome: theme toggle, mobile menu, chart tooltips.
+// Site chrome: theme toggle and chart tooltips.
 
 function currentTheme(): 'light' | 'dark' {
   const set = document.documentElement.getAttribute('data-theme');
@@ -26,13 +26,6 @@ export function initChrome() {
     }),
   );
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon);
-
-  const menu = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const nav = document.getElementById('site-nav');
-  menu?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('open') ?? false;
-    menu.setAttribute('aria-expanded', String(open));
-  });
 
   // Chart tooltips: any element with data-tip shows it on hover/focus.
   const tip = document.querySelector<HTMLElement>('.viz-tip');

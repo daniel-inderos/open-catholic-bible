@@ -1,4 +1,6 @@
 ---
+import '@fontsource/gentium-book-plus/400.css';
+import '@fontsource-variable/noto-serif-hebrew/index.css';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/panel.css';
 import { getBooks, reviewer } from '../../../lib/data.ts';
@@ -14,7 +16,6 @@ export function getStaticPaths() {
 interface Props { book: BookData; chapter: number }
 const { book, chapter } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const books = getBooks();
 const verses = book.verses.filter((v) => v.chapter === chapter);
 const idx = book.chapters.findIndex((c) => c.n === chapter);
 const prev = idx > 0 ? book.chapters[idx - 1].n : null;
@@ -30,67 +31,28 @@ const payload = {
   globals: book.globalIssues.filter((g) => usedGlobals.has(`${g.reviewer}|${g.id}`)),
   verses,
 };
-const flagged = verses.filter((v) => v.summary.flaggedBy > 0).length;
 const withRev = verses.filter((v) => v.summary.hasRevision).length;
 const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 ---
 <Base title={`${book.name} ${chapter}`} section="read" description={`${book.name} chapter ${chapter} (WEB-C) with verse-by-verse AI review notes against the ${book.language}.`}>
   <div class="reader" data-mode="original" data-layout="prose">
-    <nav class="rnav" aria-label="Books and chapters">
-      {books.map((b) => (
-        <div class={`rnav-book ${b.slug === book.slug ? 'current' : ''}`}>
-          <a class="rnav-title" href={`${base}read/${b.slug}/1/`}>{b.name}</a>
-          {b.slug === book.slug && (
-            <ol class="rnav-chapters">
-              {b.chapters.map((c) => (
-                <li><a href={`${base}read/${b.slug}/${c.n}/`} aria-current={c.n === chapter ? 'page' : undefined} title={`${c.flagged} of ${c.verses} verses flagged`}>{c.n}</a></li>
-              ))}
-            </ol>
-          )}
-        </div>
-      ))}
-      <a class="rnav-all" href={`${base}read/`}>All books</a>
-    </nav>
-
     <article class="scripture" aria-labelledby="chapter-title">
       <header class="chapter-head">
-        <span class="eyebrow">{book.name} · World English Bible, Catholic Edition</span>
-        <h1 id="chapter-title"><span class="bk">{book.name}</span> <span class="ch">{chapter}</span></h1>
-        <p class="ch-meta muted">{verses.length} verses · {flagged} flagged by at least one reviewer · reviewed against the {book.language} by {revs.map((r) => r.label).join(', ')}</p>
+        <h1 id="chapter-title">{book.name} {chapter}</h1>
+        <nav class="chapters" aria-label={`${book.name} chapters`}>
+          {book.chapters.map((c) => <a href={`${base}read/${book.slug}/${c.n}/`} aria-current={c.n === chapter ? 'page' : undefined}>{c.n}</a>)}
+          <a class="all" href={`${base}read/`}>All books</a>
+        </nav>
+        <p class="hint">Select any verse to see its review. A mark means a model flagged the verse:
+          <span class="mk minor" aria-hidden="true"></span>&nbsp;minor, <span class="mk significant" aria-hidden="true"></span>&nbsp;significant.</p>
       </header>
-
-      <div class="reader-tools" role="toolbar" aria-label="Reading options">
-        <div class="seg" role="radiogroup" aria-label="Text shown">
-          <button type="button" role="radio" aria-checked="true" data-mode="original">Original WEB-C</button>
-          <button type="button" role="radio" aria-checked="false" data-mode="revised" disabled={withRev === 0}>With suggested revisions</button>
-        </div>
-        <label class="rev-pick" hidden>
-          <span>Suggestions from</span>
-          <select data-reviewer>
-            {revs.map((r) => <option value={r.id}>{r.label}</option>)}
-          </select>
-        </label>
-        <div class="seg small" role="radiogroup" aria-label="Layout">
-          <button type="button" role="radio" aria-checked="true" data-layout="prose">Prose</button>
-          <button type="button" role="radio" aria-checked="false" data-layout="verses">Verse by verse</button>
-        </div>
-      </div>
-      <p class="rev-banner" hidden>
-        <strong>AI drafts, not adopted text.</strong> <span data-rev-count></span> None of these has been reviewed or approved by
-        people. Tap a verse to see the original and every reviewer’s reasoning.
-      </p>
-      <p class="legend muted">
-        <span class="lg"><i class="mk minor"></i>flagged as minor</span>
-        <span class="lg"><i class="mk significant"></i>significant for at least one reviewer</span>
-        <span class="lg hint">Tap or select any verse number for its review.</span>
-      </p>
 
       <div class="text" lang="en">
         {verses.map((v) => {
           const sev = v.summary.maxFinal;
           const status = v.summary.flaggedBy
-            ? `flagged by ${v.summary.flaggedBy} of ${v.summary.reviewedBy} reviewers${v.summary.significantBy ? `, significant for ${v.summary.significantBy}` : ''}`
-            : `no change needed per ${v.summary.reviewedBy} reviewers`;
+            ? `flagged by ${v.summary.flaggedBy} of ${v.summary.reviewedBy} models${v.summary.significantBy ? `, significant for ${v.summary.significantBy}` : ''}`
+            : `no change needed per ${v.summary.reviewedBy} models`;
           return (
             <span class={`v f-${sev}`} id={`v${v.verse}`} data-key={v.key}>
               <button type="button" class="vn" aria-label={`Verse ${v.verse}: ${status}. Open review.`} aria-controls="verse-panel">{v.verse}</button>
@@ -100,21 +62,31 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
         })}
       </div>
 
-      <nav class="chapter-pager" aria-label="Chapter navigation">
+      <nav class="chapter-pager" aria-label="Previous and next chapter">
         {prev ? <a href={`${base}read/${book.slug}/${prev}/`}>← {book.name} {prev}</a> : <span></span>}
         {next ? <a href={`${base}read/${book.slug}/${next}/`}>{book.name} {next} →</a> : <span></span>}
       </nav>
+
+      <footer class="reader-foot">
+        <div class="reader-tools" role="group" aria-label="Reading options">
+          <button type="button" role="switch" aria-checked="false" data-toggle="revised" disabled={withRev === 0}>Show suggested revisions</button>
+          <label class="rev-pick" hidden>
+            <span>from</span>
+            <select data-reviewer aria-label="Suggestions from">
+              {revs.map((r) => <option value={r.id}>{r.label}</option>)}
+            </select>
+          </label>
+          <button type="button" role="switch" aria-checked="false" data-toggle="verses">One verse per line</button>
+        </div>
+        <p class="rev-banner" role="status" hidden>
+          <strong>AI drafts, not adopted text.</strong> <span data-rev-count></span>
+        </p>
+      </footer>
     </article>
 
     <div class="panel-backdrop" hidden></div>
-    <aside class="panel" id="verse-panel" aria-label="Verse review" tabindex="-1">
-      <div class="panel-empty">
-        <span class="eyebrow">Verse review</span>
-        <p>Select a verse to see the {book.language} text, what each reviewer concluded, where they agree, and how the flag fared against
-          an independent scholarly source.</p>
-        <p class="muted">Verses marked with a dot or diamond were flagged by at least one reviewer.</p>
-      </div>
-      <div class="panel-body" hidden></div>
+    <aside class="panel" id="verse-panel" aria-label="Verse review" tabindex="-1" hidden>
+      <div class="panel-body"></div>
     </aside>
   </div>
   <script type="application/json" id="chapter-data" set:html={json} />
@@ -125,70 +97,61 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 </Base>
 
 <style>
-  .reader { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(22rem, 27rem); gap: clamp(1.5rem, 3vw, 3rem); max-width: 90rem; margin: 0 auto; padding: 2rem var(--gutter) 0; align-items: start; }
-  .rnav { position: sticky; top: 84px; font-size: 0.9rem; }
-  .rnav-book { margin-bottom: 0.9rem; }
-  .rnav-title { font-family: var(--serif); font-weight: 600; text-decoration: none; display: block; margin-bottom: 0.4rem; }
-  .rnav-book:not(.current) .rnav-title { color: var(--ink-3); font-weight: 400; }
-  .rnav-chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
-  .rnav-chapters a { display: grid; place-items: center; height: 1.9rem; border-radius: 4px; text-decoration: none; font-size: 0.82rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .rnav-chapters a:hover { background: var(--paper-2); }
-  .rnav-chapters a[aria-current='page'] { background: var(--ink); color: var(--paper); }
-  .rnav-all { font-size: 0.8rem; color: var(--ink-3); }
+  .reader { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--gutter); }
+  .scripture { width: 100%; max-width: var(--measure); margin: 0 auto; padding-top: var(--s7); min-width: 0; }
 
-  .scripture { min-width: 0; max-width: 40rem; }
-  .chapter-head h1 { margin-bottom: 0.4rem; }
-  .chapter-head .ch { color: var(--rubric); }
-  .ch-meta { font-size: 0.85rem; margin-bottom: 1.5rem; }
-  .reader-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; padding: 0.75rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: sticky; top: 60px; background: var(--paper); z-index: 5; }
-  .seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 99px; padding: 2px; }
-  .seg button { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: 500 0.82rem/1 var(--sans); padding: 0.45rem 0.8rem; border-radius: 99px; cursor: pointer; }
-  .seg button[aria-checked='true'] { background: var(--ink); color: var(--paper); }
-  .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
-  .seg.small button { font-size: 0.76rem; padding: 0.38rem 0.65rem; }
-  .seg.small { margin-left: auto; }
-  .rev-pick { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: var(--ink-3); }
-  .rev-pick[hidden] { display: none; }
-  .rev-pick select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.3rem 0.4rem; }
-  .rev-banner { margin: 1rem 0 0; font-size: 0.86rem; padding: 0.7rem 0.9rem; border-radius: var(--radius); background: var(--revised-bg); border: 1px solid var(--revised-line); color: var(--ink-2); }
-  .legend { font-size: 0.76rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1rem 0 0; }
-  .legend .hint { margin-left: auto; }
-  .mk { display: inline-block; width: 7px; height: 7px; margin-right: 0.4rem; vertical-align: 0.1em; }
-  .mk.minor { border-radius: 50%; background: var(--v-minor); }
-  .mk.significant { background: var(--v-sig); transform: rotate(45deg); width: 6px; height: 6px; }
+  .chapter-head { margin-bottom: var(--s6); }
+  .chapter-head h1 { margin-bottom: var(--s3); }
+  .chapters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s1); font-size: var(--fs-sm); margin-left: calc(-1 * var(--s2)); }
+  .chapters a { text-decoration: none; color: var(--ink-3); padding: var(--s1) var(--s2); min-width: 1.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .chapters a:hover { color: var(--accent); }
+  .chapters a[aria-current='page'] { color: var(--ink); font-weight: 600; }
+  .chapters .all { margin-left: auto; padding-right: 0; }
+  .hint { font-size: var(--fs-sm); color: var(--ink-3); margin: var(--s4) 0 0; }
 
-  .text { font-family: var(--serif); font-size: clamp(1.13rem, 1.6vw, 1.26rem); line-height: 1.85; margin-top: 1.75rem; font-optical-sizing: auto; hanging-punctuation: first; }
-  .text :global(.v) { scroll-margin-top: 150px; border-radius: 3px; cursor: pointer; transition: background-color 0.15s; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.1em 0; }
-  .text :global(.v:hover) { background: var(--paper-2); }
-  .text :global(.v.selected) { background: var(--rubric-soft); box-shadow: 0 0 0 2px var(--rubric-soft); }
-  .text :global(.vn) { appearance: none; border: 0; background: none; padding: 0 0.15em 0 0.1em; margin: 0; font: 600 0.62em/1 var(--sans); color: var(--rubric); vertical-align: 0.55em; cursor: pointer; position: relative; font-variant-numeric: lining-nums; }
+  .text { font-family: var(--serif); font-size: clamp(1.19rem, 1.7vw, 1.3125rem); line-height: 1.8; hanging-punctuation: first; }
+  .text :global(.v) { scroll-margin-top: var(--s7); border-radius: 3px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.12em 0; }
+  .text :global(.v:hover) { background: var(--bg-2); }
+  .text :global(.v.selected) { background: var(--accent-soft); }
+  .text :global(.vn) { appearance: none; border: 0; background: none; padding: 0 0.3em 0 0.1em; margin: 0; font: 400 0.62em/1 var(--sans); color: var(--ink-3); vertical-align: 0.58em; cursor: pointer; font-variant-numeric: lining-nums; }
   .text :global(.v:first-child .vn) { padding-left: 0; }
-  .text :global(.f-minor .vn::after), .text :global(.f-significant .vn::after) { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 2px; vertical-align: 0.15em; border-radius: 50%; background: var(--v-minor); }
-  .text :global(.f-significant .vn::after) { border-radius: 0; transform: rotate(45deg); background: var(--v-sig); }
-  .text :global(.v.revised .vt) { background: var(--revised-bg); border-bottom: 1.5px solid var(--revised-line); }
-  .text :global(.v.partial-rev .vt) { border-bottom: 1.5px dotted var(--revised-line); }
-  [data-layout='verses'] .text :global(.v) { display: block; padding: 0.35em 0.4em 0.35em 2.4em; text-indent: -1.9em; }
-  [data-layout='verses'] .text :global(.vn) { display: inline-block; min-width: 1.9em; text-indent: 0; text-align: right; padding-right: 0.5em; vertical-align: 0.3em; }
-  .chapter-pager { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.92rem; }
+  /* flag marks: a ring for minor, a filled dot for significant */
+  .text :global(.f-minor .vn::after), .text :global(.f-significant .vn::after), .mk { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--ink-3); margin-left: 3px; vertical-align: 0.1em; }
+  .text :global(.f-significant .vn::after), .mk.significant { background: var(--accent); border-color: var(--accent); }
+  .mk { margin: 0 0 0 2px; }
+  .text :global(.v.revised .vt) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .text :global(.v.partial-rev .vt) { text-decoration: underline dotted; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  [data-layout='verses'] .text :global(.v) { display: grid; grid-template-columns: 2.25em minmax(0, 1fr); padding: 0.3em 0; }
+  [data-layout='verses'] .text :global(.vn) { padding: 0; margin-top: 0.75em; align-self: start; text-align: left; white-space: nowrap; }
+  .chapter-pager { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s7); font-family: var(--serif); font-size: var(--fs-lg); }
+  .chapter-pager a { text-decoration: none; }
 
-  .panel { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem 1.3rem 1.5rem; box-shadow: var(--shadow); scrollbar-width: thin; }
+  .reader-foot { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--ink-2); }
+  .reader-foot p { margin: 0 0 var(--s4); }
+  .reader-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+  .reader-tools button { appearance: none; border: 0; background: none; padding: var(--s1) 0; font: inherit; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: var(--s2); }
+  .reader-tools button::before { content: ''; width: 26px; height: 14px; border-radius: 99px; flex: none; border: 1px solid var(--ink-3); background: radial-gradient(circle at 6px 50%, var(--ink-3) 0 4px, transparent 4.5px); }
+  .reader-tools button[aria-checked='true'] { color: var(--ink); }
+  .reader-tools button[aria-checked='true']::before { border-color: var(--ink); background: radial-gradient(circle at 18px 50%, var(--bg) 0 4px, var(--ink) 4.5px); }
+  .reader-tools button:hover:not(:disabled) { color: var(--accent); }
+  .reader-tools button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .rev-pick { display: inline-flex; align-items: center; gap: var(--s2); margin-left: calc(-1 * var(--s3)); }
+  .rev-pick[hidden] { display: none; }
+  .rev-pick select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 2px var(--s1); }
+  .rev-banner { margin: var(--s4) 0 0 !important; }
+
+  /* Review panel: appears beside the text on wide screens, as a bottom sheet on small ones. */
+  .panel { background: var(--bg); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .panel:focus { outline: none; }
-  .panel-empty p { font-size: 0.9rem; color: var(--ink-2); }
   .panel-backdrop { display: none; }
-
-  @media (max-width: 1180px) {
-    .reader { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); }
-    .rnav { display: none; }
+  @media (min-width: 1041px) {
+    .reader.panel-open { grid-template-columns: minmax(0, 1fr) clamp(22rem, 32vw, 27rem); padding-right: 0; }
+    .reader.panel-open .scripture { padding-right: var(--gutter); max-width: calc(var(--measure) + var(--gutter)); }
+    .panel { position: sticky; top: 0; height: 100vh; border-left: 1px solid var(--rule); padding: var(--s7) var(--s5) var(--s8); }
   }
-  @media (max-width: 860px) {
-    .reader { grid-template-columns: minmax(0, 1fr); padding-top: 1.25rem; }
-    .scripture { max-width: none; }
-    .seg.small { margin-left: 0; }
-    .legend .hint { margin-left: 0; }
-    .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 82vh; border-radius: 14px 14px 0 0; z-index: 60; transform: translateY(105%); transition: transform 0.25s ease; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
-    .reader.panel-open .panel { transform: none; }
-    .panel-empty { display: none; }
-    .panel-backdrop { display: block; position: fixed; inset: 0; background: rgba(10, 8, 5, 0.35); z-index: 55; }
+  @media (max-width: 1040px) {
+    .panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 80vh; z-index: 60; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; padding: var(--s5) var(--gutter) calc(var(--s6) + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px -16px rgba(0, 0, 0, 0.35); }
+    .panel-backdrop { display: block; position: fixed; inset: 0; background: rgba(10, 8, 5, 0.3); z-index: 55; }
     .panel-backdrop[hidden] { display: none; }
   }
 </style>

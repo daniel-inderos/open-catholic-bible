@@ -1,43 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BookChapters from '../../components/BookChapters.astro';
-import { getBooks, reviewer, summary } from '../../lib/data.ts';
+import { getBooks, summary } from '../../lib/data.ts';
 const books = getBooks();
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pending = summary.canon.filter((c) => c.status !== 'reviewed').length;
 ---
 <Base title="Read" section="read" description="Read the reviewed books of the pilot in the World English Bible, Catholic Edition, with verse-by-verse AI review notes.">
-  <div class="wrap">
-    <header class="page-intro">
-      <span class="eyebrow">Reader</span>
-      <h1>Read the pilot books</h1>
-      <p class="lede">The text is the public-domain World English Bible, Catholic Edition, unchanged. Select any verse to see the original language,
-        what each AI reviewer concluded, and where they agree. You can switch on the suggested revisions — clearly marked as drafts.</p>
+  <div class="page">
+    <header class="page-head">
+      <h1>Read</h1>
+      <p class="lede">The text is the World English Bible, Catholic Edition, unchanged. Select any verse to see how it was reviewed.</p>
     </header>
     {books.map((b) => (
-      <section class="book-block" id={b.slug}>
-        <div class="bb-head">
-          <div>
-            <h2><a href={`${base}read/${b.slug}/1/`}>{b.name}</a></h2>
-            <p class="muted">{b.language}{b.deuterocanonical ? ' · deuterocanonical' : ''} · {b.chapters.length} chapters · {b.verseCount} verses ·
-              reviewed by {b.reviewers.map((id) => reviewer(id).label).join(', ')}</p>
-          </div>
-          <p class="bb-legend muted"><i class="d d-minor"></i> minor <i class="d d-significant"></i> significant (any reviewer) <i class="d"></i> no change</p>
-        </div>
+      <section class="book" id={b.slug} aria-labelledby={`${b.slug}-h`}>
+        <h2 id={`${b.slug}-h`}><a href={`${base}read/${b.slug}/1/`}>{b.name}</a></h2>
         <BookChapters book={b} />
       </section>
     ))}
-    <p class="notice">The other {pending} books of the canon have not been reviewed yet. See the <a href={`${base}roadmap/`}>roadmap</a>.</p>
+    <p class="note">The other {pending} books have not been reviewed yet. <a href={`${base}about/#roadmap`}>See the roadmap</a>.</p>
   </div>
 </Base>
 <style>
-  .book-block { margin-bottom: 3.5rem; }
-  .bb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  .bb-head h2 { margin: 0 0 0.2rem; }
-  .bb-head h2 a { text-decoration: none; }
-  .bb-head p { margin: 0; font-size: 0.88rem; }
-  .bb-legend { font-size: 0.75rem !important; display: flex; align-items: center; gap: 0.35rem; }
-  .d { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--v-ok); opacity: 0.5; margin-left: 0.4rem; }
-  .d-minor { background: var(--v-minor); opacity: 1; }
-  .d-significant { background: var(--v-sig); opacity: 1; border-radius: 1px; }
+  .book { margin-bottom: var(--s6); }
+  .book h2 { margin-bottom: var(--s1); }
+  .book h2 a { text-decoration: none; }
+  .note { margin-top: var(--s7); }
 </style>

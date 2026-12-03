@@ -1,58 +1,50 @@
 ---
-// Stacked 100% bars: final-verdict distribution per reviewer for one book.
+// One stacked bar per model: how many verses it left alone, flagged as minor, or flagged as significant.
 import type { BookData, Verdict } from '../lib/types.ts';
 import { reviewer } from '../lib/data.ts';
-interface Props { book: BookData; stage?: 'final' | 'initial' }
-const { book, stage = 'final' } = Astro.props;
+interface Props { book: BookData }
+const { book } = Astro.props;
 const order: Verdict[] = ['ok', 'minor', 'significant'];
-const rows = book.modelStats.map((m) => ({ r: reviewer(m.reviewer), c: m[stage], total: order.reduce((s, v) => s + m[stage][v], 0) }));
+const name: Record<Verdict, string> = { ok: 'no change', minor: 'minor', significant: 'significant' };
+const rows = book.modelStats.map((m) => ({ r: reviewer(m.reviewer), c: m.final, total: order.reduce((s, v) => s + m.final[v], 0) }));
 ---
-<figure class="vbars" aria-label={`${stage === 'final' ? 'Final' : 'Initial'} verdicts per reviewer, ${book.name}`}>
+<figure class="vbars" aria-label={`Final verdicts per model, ${book.name}`}>
   <div class="legend" aria-hidden="true">
-    <span class="lg lg-ok">ok</span><span class="lg lg-minor">minor</span><span class="lg lg-significant">significant</span>
+    {order.map((v) => <span class={`lg lg-${v}`}>{name[v]}</span>)}
   </div>
   {rows.map(({ r, c, total }) => (
     <div class="vrow">
-      <span class={`chip slot-${r.slot}`}>{r.label}</span>
-      <div class="vbar" role="img" aria-label={`${r.label}: ${c.ok} ok, ${c.minor} minor, ${c.significant} significant of ${total}`}>
+      <span class="vname">{r.label}</span>
+      <div class="vbar" role="img" aria-label={`${r.label}: ${c.ok} no change, ${c.minor} minor, ${c.significant} significant, of ${total} verses`}>
         {order.filter((v) => c[v] > 0).map((v) => (
-          <span class={`seg seg-${v}`} style={`flex-grow:${c[v]}`} data-tip={`${r.label} · ${v}: ${c[v]} of ${total} verses (${((c[v] / total) * 100).toFixed(1)}%)`} tabindex="0"></span>
+          <span class={`seg seg-${v}`} style={`flex-grow:${c[v]}`} data-tip={`${r.label}: ${c[v]} of ${total} verses ${name[v]} (${((c[v] / total) * 100).toFixed(1)}%)`} tabindex="0"></span>
         ))}
       </div>
-      <span class="vnums"><b>{c.minor}</b> minor · <b>{c.significant}</b> significant</span>
+      <span class="vnums">{c.minor} minor · {c.significant} significant</span>
     </div>
   ))}
-  <details class="more">
-    <summary>Show as table</summary>
-    <div class="table-wrap" style="margin-top:.5rem">
-      <table class="data">
-        <thead><tr><th>Reviewer</th><th class="num">ok</th><th class="num">minor</th><th class="num">significant</th><th class="num">verses</th></tr></thead>
-        <tbody>{rows.map(({ r, c, total }) => <tr><td>{r.label}</td><td class="num">{c.ok}</td><td class="num">{c.minor}</td><td class="num">{c.significant}</td><td class="num">{total}</td></tr>)}</tbody>
-      </table>
-    </div>
-  </details>
 </figure>
 <style>
   .vbars { margin: 0; }
-  .legend { display: flex; gap: 1rem; font-size: 0.78rem; color: var(--ink-2); margin-bottom: 0.75rem; }
-  .lg::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
-  .lg-ok::before { background: var(--v-ok); opacity: 0.45; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--fs-sm); color: var(--ink-2); margin-bottom: var(--s3); }
+  .lg::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: var(--s2); }
+  .lg-ok::before { background: var(--v-ok); }
   .lg-minor::before { background: var(--v-minor); }
   .lg-significant::before { background: var(--v-sig); }
-  .vrow { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 0.9rem; padding: 0.45rem 0; }
-  .vbar { display: flex; gap: 2px; height: 14px; }
+  .vrow { display: grid; grid-template-columns: 9.5rem 1fr 11.5rem; align-items: center; gap: var(--s4); padding: var(--s2) 0; }
+  .vname { font-size: var(--fs-sm); }
+  .vbar { display: flex; gap: 2px; height: 10px; }
   .seg { display: block; min-width: 3px; height: 100%; }
   .seg:first-child { border-radius: 4px 0 0 4px; }
   .seg:last-child { border-radius: 0 4px 4px 0; }
   .seg:only-child { border-radius: 4px; }
-  .seg-ok { background: var(--v-ok); opacity: 0.45; }
+  .seg-ok { background: var(--v-ok); }
   .seg-minor { background: var(--v-minor); }
   .seg-significant { background: var(--v-sig); }
-  .seg:hover, .seg:focus-visible { filter: brightness(1.12); outline-offset: 1px; }
-  .vnums { font-size: 0.8rem; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .vnums b { color: var(--ink); font-weight: 600; }
-  @media (max-width: 560px) {
-    .vrow { grid-template-columns: 1fr auto; }
+  .vnums { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .vrow { grid-template-columns: 1fr auto; gap: var(--s1) var(--s4); }
     .vbar { grid-column: 1 / -1; grid-row: 2; }
   }
+  @media (forced-colors: active) { .seg, .lg::before { forced-color-adjust: none; } }
 </style>

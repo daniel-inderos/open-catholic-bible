@@ -1,5 +1,5 @@
 // Loads the JSON written by scripts/ingest.ts. Everything here runs at build time.
-import type { BookData, Reviewer, SiteSummary, Verdict, VerseReview } from './types.ts';
+import type { BookData, Reviewer, SiteSummary } from './types.ts';
 
 const summaryModules = import.meta.glob<{ default: SiteSummary }>('../generated/summary.json', { eager: true });
 const bookModules = import.meta.glob<{ default: BookData }>('../generated/books/*.json', { eager: true });
@@ -28,20 +28,3 @@ export function getBook(slug: string): BookData {
 export function reviewer(id: string): Reviewer {
   return reviewers.find((r) => r.id === id) ?? { id, label: id, slot: 9, books: [] };
 }
-
-export function reviewerLabel(id: string): string {
-  return reviewer(id).label;
-}
-
-export type RevisionParts = { text: string; notes: string[]; partial: boolean; full: string | null };
-export function revisionParts(r: VerseReview): RevisionParts | null {
-  return (r as VerseReview & { revisionParts?: RevisionParts }).revisionParts ?? null;
-}
-
-export const VERDICT_LABEL: Record<Verdict, string> = {
-  ok: 'No change needed',
-  minor: 'Minor',
-  significant: 'Significant',
-};
-
-export const VERDICT_SHORT: Record<Verdict, string> = { ok: 'ok', minor: 'minor', significant: 'significant' };

@@ -2,29 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { REPO_URL } from '../site.config.ts';
 ---
-<Base title="Sources & licenses" section="sources" description="Every input of the Open Catholic Bible pilot and its license: WEB-C (public domain), WLC and OSHB Hebrew, Swete's Greek digitizations, and the scholarly sources that are cited but not redistributed.">
-  <div class="wrap">
-    <header class="page-intro">
-      <span class="eyebrow">Sources & licenses</span>
-      <h1>What goes in, and on what terms</h1>
-      <p class="lede">Public domain in, public domain out — with honest exceptions. The project’s own work is CC0, but some data files embed
-        openly licensed original-language material that keeps its own license.</p>
+<Base title="Sources & licenses" section="about" description="Every input of the Open Catholic Bible pilot and its license: WEB-C (public domain), WLC and OSHB Hebrew, Swete's Greek digitizations, and the scholarly sources that are cited but not redistributed.">
+  <div class="page wide">
+    <header class="page-head">
+      <h1>Sources and licenses</h1>
+      <p class="lede">Public domain in, public domain out, with honest exceptions. The project’s own work is CC0 1.0, but some data files
+        embed openly licensed original-language material that keeps its own license. Copyrighted scholarship is cited, never copied.</p>
     </header>
-
-    <section class="summary grid grid-3">
-      <div class="card lic cc0">
-        <h3>CC0 1.0</h3>
-        <p>The project’s own scripts, review annotations, comparisons, reports and this website’s code and text.</p>
-      </div>
-      <div class="card lic mixed">
-        <h3>Not entirely CC0</h3>
-        <p>Data files that embed Hebrew morphology (CC BY 4.0) or the Greek digitizations (GPL-3.0, CC BY-SA 4.0). Those embedded portions keep their licenses.</p>
-      </div>
-      <div class="card lic cited">
-        <h3>Cited only</h3>
-        <p>NET Bible notes and NETS are copyrighted. Reviews cite them by verse and paraphrase; no text from them is stored.</p>
-      </div>
-    </section>
 
     <section>
       <h2>Inputs</h2>
@@ -35,43 +19,43 @@ import { REPO_URL } from '../site.config.ts';
             <tr>
               <td><strong>World English Bible, Catholic Edition</strong> (eng-web-c), <a href="https://ebible.org/eng-web-c/">eBible.org</a></td>
               <td>The English reading text (Ruth, Tobit)</td>
-              <td><span class="lb pd">Public domain</span></td>
+              <td>Public domain</td>
               <td>“World English Bible” is a trademark of eBible.org: a modified text must not be called the WEB. The reader on this site shows it unmodified.</td>
             </tr>
             <tr>
               <td><strong>Revised Version 1895 with Apocrypha</strong> (eng-rv), <a href="https://ebible.org/eng-rv/">eBible.org</a></td>
               <td>WEB-C’s base text for Tobit, to tell WEB-C’s own edits from inherited readings</td>
-              <td><span class="lb pd">Public domain</span></td>
+              <td>Public domain</td>
               <td></td>
             </tr>
             <tr>
               <td><strong>Westminster Leningrad Codex</strong> (WLC 4.20), J. Alan Groves Center</td>
               <td>Hebrew text of Ruth (consonants, vowels, accents)</td>
-              <td><span class="lb pd">Public domain</span></td>
+              <td>Public domain</td>
               <td>Delivered inside the OSHB files below.</td>
             </tr>
             <tr>
               <td><strong>Open Scriptures Hebrew Bible</strong> (morphhb), <a href="https://github.com/openscriptures/morphhb">github.com/openscriptures/morphhb</a></td>
               <td>Hebrew lemmas and morphology</td>
-              <td><span class="lb by">CC BY 4.0</span></td>
+              <td>CC BY 4.0</td>
               <td>Attribution: “Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb”.</td>
             </tr>
             <tr>
               <td><strong>H. B. Swete, <em>The Old Testament in Greek</em></strong>, vol. II, 3rd ed. (Cambridge, 1907)</td>
               <td>The printed source of the Greek Tobit: Codex Vaticanus (GI, short text) and Sinaiticus (GII, long text)</td>
-              <td><span class="lb pd">Public domain</span></td>
+              <td>Public domain</td>
               <td><a href="https://archive.org/details/oldtestamenting02swet">Scan at archive.org</a>.</td>
             </tr>
             <tr>
               <td><strong>LXX-Swete-1930</strong> digitization by Eliran Wong, <a href="https://github.com/eliranwong/LXX-Swete-1930">github.com/eliranwong/LXX-Swete-1930</a></td>
               <td>Greek verse text of Tobit (both forms)</td>
-              <td><span class="lb sa">GPL-3.0</span></td>
+              <td>GPL-3.0</td>
               <td>The only openly licensed digital text found with Swete’s Sinaiticus Tobit.</td>
             </tr>
             <tr>
               <td><strong>First1KGreek</strong> TEI of Swete’s Tobit, Open Greek and Latin / Harvard College Library, <a href="https://github.com/OpenGreekAndLatin/First1KGreek">github.com/OpenGreekAndLatin/First1KGreek</a></td>
               <td>Swete’s critical apparatus (Alexandrinus and corrector readings)</td>
-              <td><span class="lb sa">CC BY-SA 4.0</span></td>
+              <td>CC BY-SA 4.0</td>
               <td>OCR; split by verse heuristically and may contain errors.</td>
             </tr>
           </tbody>
@@ -89,9 +73,9 @@ import { REPO_URL } from '../site.config.ts';
         <table class="data">
           <thead><tr><th>Source</th><th>Use</th><th>License</th></tr></thead>
           <tbody>
-            <tr><td><strong>NET Bible</strong> translators’ and text-critical notes, <a href="https://netbible.org">netbible.org</a> (© Biblical Studies Press)</td><td>Cross-checking Hebrew flags; cited by verse and paraphrased</td><td><span class="lb c">Copyrighted</span></td></tr>
-            <tr><td><strong>NETS</strong> — <em>A New English Translation of the Septuagint</em>, Tobit tr. A. A. Di Lella (© IOSCS / Oxford University Press), <a href="https://ccat.sas.upenn.edu/nets/edition/">free to read online</a></td><td>Cross-checking Tobit flags; translates GI and GII in parallel</td><td><span class="lb c">Copyrighted</span></td></tr>
-            <tr><td><strong>American Standard Version</strong> (1901)</td><td>Checking which WEB renderings come from its ASV base</td><td><span class="lb pd">Public domain</span></td></tr>
+            <tr><td><strong>NET Bible</strong> translators’ and text-critical notes, <a href="https://netbible.org">netbible.org</a> (© Biblical Studies Press)</td><td>Cross-checking Hebrew flags; cited by verse and paraphrased</td><td>Copyrighted</td></tr>
+            <tr><td><strong>NETS</strong> — <em>A New English Translation of the Septuagint</em>, Tobit tr. A. A. Di Lella (© IOSCS / Oxford University Press), <a href="https://ccat.sas.upenn.edu/nets/edition/">free to read online</a></td><td>Cross-checking Tobit flags; translates GI and GII in parallel</td><td>Copyrighted</td></tr>
+            <tr><td><strong>American Standard Version</strong> (1901)</td><td>Checking which WEB renderings come from its ASV base</td><td>Public domain</td></tr>
           </tbody>
         </table>
       </div>
@@ -110,19 +94,9 @@ import { REPO_URL } from '../site.config.ts';
   </div>
 </Base>
 <style>
-  section { margin-bottom: 3.5rem; }
-  .summary { margin-bottom: 3.5rem; }
-  .lic { border-top: 3px solid var(--rule-strong); }
-  .lic h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin-bottom: 0.4rem; }
-  .lic p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
-  .lic.cc0 { border-top-color: var(--ink); }
-  .lic.mixed { border-top-color: var(--v-minor); }
-  .lic.cited { border-top-color: var(--rubric); }
-  .lb { display: inline-block; white-space: nowrap; font-size: 0.74rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 3px; border: 1px solid var(--rule-strong); }
-  .lb.pd { background: var(--paper-2); }
-  .lb.by { background: var(--v-minor-bg); border-color: color-mix(in srgb, var(--v-minor) 40%, transparent); }
-  .lb.sa { background: var(--v-minor-bg); border-color: var(--v-minor); }
-  .lb.c { background: var(--rubric-soft); border-color: color-mix(in srgb, var(--rubric) 40%, transparent); }
-  td { font-size: 0.86rem; }
-  .fine { font-size: 0.88rem; color: var(--ink-2); margin-top: 1rem; max-width: 52rem; }
+  section { margin-bottom: var(--s7); }
+  section h2 { margin-bottom: var(--s4); }
+  table { min-width: 40rem; }
+  .fine { font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--s4); max-width: var(--measure); }
+  .prose { max-width: var(--measure); }
 </style>

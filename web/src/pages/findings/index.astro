@@ -1,12 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VerdictBars from '../../components/VerdictBars.astro';
-import IssueBars from '../../components/IssueBars.astro';
-import Confusion from '../../components/Confusion.astro';
-import KappaPlot from '../../components/KappaPlot.astro';
-import HighlightCard from '../../components/HighlightCard.astro';
+import FlagItem from '../../components/FlagItem.astro';
 import { getBooks, reviewer, summary } from '../../lib/data.ts';
-import { fix, inlineMd, pct, refList, kappaWord } from '../../lib/format.ts';
+import { fix, inlineMd, pct, kappaWord } from '../../lib/format.ts';
 import { REPO_URL } from '../../site.config.ts';
 
 const books = getBooks();
@@ -15,219 +12,135 @@ const vlink = (slug: string, key: string) => {
   const [c, v] = key.split(':');
   return `${base}read/${slug}/${c}/#v${v}`;
 };
-const XREF: Record<string, string> = { supported: 'Supported', partially_supported: 'Partly', not_supported: 'Not supported', not_addressed: 'Not addressed' };
+const XREF: Record<string, string> = { supported: 'Supported', partially_supported: 'Partly supported', not_supported: 'Not supported', not_addressed: 'Not addressed' };
+/** How many flagged verses to show in full per book; the rest are linked by reference. */
+const SHOWN = 3;
 ---
-<Base title="Findings" section="findings" description="What the blind AI reviews found in each pilot book: verdict counts, agreement between models, and the most important flags.">
-  <div class="wrap">
-    <header class="page-intro">
-      <span class="eyebrow">Findings</span>
-      <h1>What the reviews found</h1>
-      <p class="lede">Counts, agreement statistics and highlighted flags for each reviewed book, computed from the review files when this site was
-        built. Statistics use each model’s <em>final</em> verdict (after its own cross-check).</p>
-      <p class="notice">These are AI findings. A flag means “a reviewer thinks the English departs from the original here”, not that the verse
-        has been changed. Adjudications were drafted by a model after the blind reviews were committed and still await human review.</p>
-      <nav class="toc" aria-label="Books">{books.map((b) => <a href={`#${b.slug}`}>{b.name}</a>)}</nav>
+<Base title="Findings" section="findings" description="What the blind AI reviews found in each pilot book: how many verses were flagged, how far the models agree, and the flags worth reading first.">
+  <div class="page wide">
+    <header class="page-head">
+      <h1>Findings</h1>
+      <p class="lede">What the models found in each reviewed book. A flag means a model thinks the English departs from the original here;
+        it does not mean the verse has been changed. All of it awaits human review.</p>
     </header>
 
-    <section class="block">
-      <div class="section-head">
-        <h2>Agreement at a glance</h2>
-        <p>Cohen’s κ corrects raw agreement for chance: 0 is what two reviewers flipping weighted coins would achieve, 1 is perfect agreement.</p>
-      </div>
-      <div class="grid grid-2 overview">
-        <KappaPlot books={books} />
-        <div class="table-wrap">
-          <table class="data">
-            <thead><tr><th>Book</th><th class="num">Verses</th><th class="num">Flagged (any)</th><th class="num">Flagged (all)</th><th class="num">Significant (any)</th><th class="num">Identical verdicts</th></tr></thead>
-            <tbody>
-              {summary.books.map((b) => (
-                <tr>
-                  <td><a href={`#${b.slug}`}>{b.name}</a></td>
-                  <td class="num">{b.verseCount}</td>
-                  <td class="num">{b.flaggedAny} <span class="muted">({pct(b.flaggedAny / b.verseCount)})</span></td>
-                  <td class="num">{b.flaggedAll}</td>
-                  <td class="num">{b.significantAny}</td>
-                  <td class="num">{pct(b.meanPairExact, 1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     {books.map((b) => {
+      const s = summary.books.find((x) => x.slug === b.slug)!;
       const ids = b.reviewers;
+      const n = ids.length;
+      const top = b.highlights.slice(0, SHOWN);
+      const rest = b.highlights.slice(SHOWN);
       const multi = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size > 1);
-      const single = b.globalClusters.filter((c) => new Set(c.members.map((m) => m.reviewer)).size === 1);
-      const comps = b.comparisons;
+      const single = b.globalClusters.length - multi.length;
       const adjs = b.adjudications.filter((a) => a.complete);
       const sigSets = adjs.map((a) => new Set(a.significant));
-      const sigDiff = adjs.length > 1 ? [...new Set(adjs.flatMap((a) => a.significant))].filter((k) => !sigSets.every((s) => s.has(k))) : [];
+      const sigDiff = adjs.length > 1 ? [...new Set(adjs.flatMap((a) => a.significant))].filter((k) => !sigSets.every((set) => set.has(k))) : [];
       const xrefKeys = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.crossCheck)))];
+      const issueTypes = [...new Set(b.modelStats.flatMap((m) => Object.keys(m.issueTypes)))];
+      const issueTotal = (t: string) => b.modelStats.reduce((sum, m) => sum + (m.issueTypes[t] ?? 0), 0);
+      issueTypes.sort((x, y) => issueTotal(y) - issueTotal(x));
+      const downgraded = b.modelStats.filter((m) => m.downgraded.length);
+      const refs = (keys: string[]) => keys.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a></>);
       return (
         <section class="book" id={b.slug} aria-labelledby={`${b.slug}-h`}>
-          <header class="book-head">
-            <span class="eyebrow">{b.language}{b.deuterocanonical ? ' · deuterocanonical' : ''} · reviewed against {b.language === 'Hebrew' ? 'the Westminster Leningrad Codex' : 'Swete’s Greek (GI, with GII for comparison)'}</span>
-            <h2 id={`${b.slug}-h`}>{b.name}</h2>
-            <div class="stats">
-              <div class="stat"><div class="stat-value">{b.verseCount}</div><div class="stat-label">verses</div></div>
-              <div class="stat"><div class="stat-value">{b.union.flaggedAny}</div><div class="stat-label">flagged by at least one reviewer</div></div>
-              <div class="stat"><div class="stat-value">{b.union.flaggedAll}</div><div class="stat-label">flagged by all {ids.length}</div></div>
-              <div class="stat"><div class="stat-value">{b.union.significantAny}</div><div class="stat-label">significant for at least one</div><div class="stat-note">{b.union.significantAll} for all</div></div>
-              {ids.length > 2 && <div class="stat"><div class="stat-value">{b.union.flaggedMajority}</div><div class="stat-label">flagged by a majority</div></div>}
-              {b.adjudications.filter((a) => a.complete).map((a) => (
-                <div class="stat"><div class="stat-value">{a.counts.minor + a.counts.significant}</div><div class="stat-label">need a change, per {a.by}’s adjudication</div><div class="stat-note">{a.comparison.replace(/:.*$/, '')} · {a.counts.significant} significant: {a.significant.join(', ') || 'none'}</div></div>
-              ))}
-            </div>
-          </header>
+          <h2 id={`${b.slug}-h`}>{b.name}</h2>
+          <dl class="numbers">
+            <div><dt>verses reviewed</dt><dd>{b.verseCount}</dd></div>
+            <div><dt>flagged by at least one model</dt><dd>{b.union.flaggedAny}</dd></div>
+            {n > 1 && <div><dt>flagged by all {n} models</dt><dd>{b.union.flaggedAll}</dd></div>}
+            <div><dt>significant for at least one</dt><dd>{b.union.significantAny}</dd></div>
+          </dl>
 
-          <div class="grid grid-2 charts">
-            <div class="card">
-              <h3>Verdicts per reviewer</h3>
-              <VerdictBars book={b} />
-              {b.modelStats.some((m) => m.downgraded.length) && (
-                <p class="fine">Downgraded after cross-check: {b.modelStats.filter((m) => m.downgraded.length).map((m) => `${reviewer(m.reviewer).label} ${m.downgraded.join(', ')}`).join('; ')}. Those flags stay on record.</p>
-              )}
-            </div>
-            <div class={`card ${b.pairs.length > 1 ? 'agree-multi' : ''}`}>
-              <h3>Agreement between reviewers</h3>
-              <div class="pairs">
-              {b.pairs.map((p) => (
-                <div class="pair">
-                  <Confusion pair={p} />
-                  <dl class="pair-stats">
-                    <div><dt>Identical verdicts</dt><dd>{p.exact}/{p.n} ({pct(p.exactRate, 1)})</dd></div>
-                    <div><dt>κ, three verdicts</dt><dd>{fix(p.kappa3)} <span class="muted">{kappaWord(p.kappa3)}</span></dd></div>
-                    <div><dt>Same flag / no flag</dt><dd>{p.binary}/{p.n} · κ {fix(p.kappaBinary)}</dd></div>
-                    <div><dt>Overlap of flagged sets</dt><dd>{pct(p.jaccard)} <span class="muted">({p.bothFlagged} both · {p.onlyA} only {reviewer(p.a).label} · {p.onlyB} only {reviewer(p.b).label})</span></dd></div>
-                  </dl>
-                </div>
-              ))}
-              </div>
-              {b.fleissKappa != null && <p class="fine">Fleiss’ κ across all {ids.length} reviewers: <strong>{fix(b.fleissKappa)}</strong> ({kappaWord(b.fleissKappa)}).</p>}
-            </div>
-            <div class="card">
-              <h3>What kind of problems</h3>
-              <IssueBars book={b} />
-            </div>
-            <div class="card">
-              <h3>Cross-check against {b.crossCheckSource ? (b.language === 'Greek' ? 'NETS' : 'NET Bible notes') : 'an independent source'}</h3>
-              <p class="fine">{b.crossCheckSource}. Cited and paraphrased in the review files, never copied.</p>
-              <div class="table-wrap">
-                <table class="data">
-                  <thead><tr><th>Reviewer</th>{xrefKeys.map((k) => <th class="num">{XREF[k] ?? k}</th>)}</tr></thead>
-                  <tbody>{b.modelStats.map((m) => (
-                    <tr><td><span class={`chip slot-${reviewer(m.reviewer).slot}`}>{reviewer(m.reviewer).label}</span></td>{xrefKeys.map((k) => <td class="num">{m.crossCheck[k] ?? 0}</td>)}</tr>
-                  ))}</tbody>
-                </table>
-              </div>
-              {b.recensionMixing.length > 0 && (
-                <>
-                  <h3 class="mt">Silent recension mixing</h3>
-                  <p class="fine">Places where WEB-C’s wording comes from the long Greek text (GII) or another source, without a note — WEB-C otherwise follows GI.</p>
-                  <ul class="mix">
-                    {b.recensionMixing.map((x) => (
-                      <li><a href={vlink(b.slug, x.key)}>{b.name} {x.key}</a> <span class="by">{x.by.map((id) => <span class={`chip slot-${reviewer(id).slot}`}><span class="sr-only">{reviewer(id).label}</span></span>)}</span>
-                        {x.by.length === ids.length ? <span class="muted">all reviewers</span> : <span class="muted">{x.by.map((id) => reviewer(id).label).join(', ')}</span>}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          </div>
-
-          {b.highlights.length > 0 && (
-            <div class="sub">
-              <div class="section-head">
-                <h3 class="h3big">Flags worth reading first</h3>
-                <p>Ranked from the data: adjudicated or reviewer-assigned <em>significant</em> verdicts, flags every reviewer raised, recension mixing, and verses the comparison singled out.</p>
-              </div>
-              <div class="grid grid-2">{b.highlights.map((h) => <HighlightCard book={b} h={h} />)}</div>
-            </div>
-          )}
-
-          {multi.length > 0 && (
-            <div class="sub">
-              <div class="section-head">
-                <h3 class="h3big">Book-wide issues the reviewers raised independently</h3>
-                <p>Recurring problems are recorded once as “global issues” so they can be settled as translation policy. These were raised by more than one reviewer.</p>
-              </div>
-              <div class="grid grid-2">
-                {multi.map((c) => (
-                  <article class="card gi">
-                    <h4>{c.members.length} reviewers · {c.verses.length} verses</h4>
-                    <ul class="gi-members">
-                      {c.members.map((m) => (
-                        <li><span class={`chip slot-${reviewer(m.reviewer).slot}`}>{reviewer(m.reviewer).label}</span> <span class="muted">{m.id}</span>
-                          <p><strong set:html={inlineMd(m.title)} /></p>
-                          {m.note && <p class="gi-note" set:html={inlineMd(m.note)} />}</li>
-                      ))}
-                    </ul>
-                    <p class="gi-verses">Verses: {c.verses.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a></>)}</p>
-                  </article>
-                ))}
-              </div>
-              {single.length > 0 && (
-                <details class="more">
-                  <summary>{single.length} book-wide issue{single.length === 1 ? '' : 's'} raised by only one reviewer</summary>
-                  <ul class="gi-single">
-                    {single.map((c) => c.members.map((m) => (
-                      <li><span class={`chip slot-${reviewer(m.reviewer).slot}`}>{reviewer(m.reviewer).label}</span> <span set:html={inlineMd(m.title)} />
-                        {m.verses.length > 0 && <span class="muted"> · {refList(m.verses)}</span>}</li>
-                    )))}
-                  </ul>
-                </details>
-              )}
-            </div>
-          )}
-
-          {sigDiff.length > 0 && (
-            <p class="notice adj-diff">
-              <strong>The adjudications disagree.</strong> {adjs.map((a) => `${a.by} (${a.comparison.replace(/:.*$/, '')})`).join(' and ')} each rated {adjs[0].counts.significant}{adjs.every((a) => a.counts.significant === adjs[0].counts.significant) ? '' : '…'} verses significant, but not the same ones:
-              {' '}{sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> <span class="muted">({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')})</span></>)}.
-              Settling these is exactly the job of human review.
+          <VerdictBars book={b} />
+          {n > 1 && (
+            <p class="agree">
+              {n === 2 ? 'The two models' : 'On average, any two models'} gave the same verdict on {pct(s.meanPairExact)} of verses{s.fleissKappa != null
+                ? <> (Fleiss’ κ {fix(s.fleissKappa)}, {kappaWord(s.fleissKappa)} agreement beyond chance)</>
+                : s.meanPairKappa != null && <> (Cohen’s κ {fix(s.meanPairKappa)}, {kappaWord(s.meanPairKappa)} agreement beyond chance)</>}.
             </p>
           )}
 
-          {comps.map((comp) => (
-            <div class="sub">
-              <div class="section-head">
-                <h3 class="h3big">From the {comp.models.length > 2 ? `${comp.models.length}-way` : 'pairwise'} comparison</h3>
-                <p>{comp.name.replace(/^\d+-way: /, '')}{comp.adjudicator ? ` · adjudicated by ${comp.adjudicator}` : ''}. <a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full report</a></p>
-              </div>
-              {comp.verseGroups.length > 0 && (
-                <ul class="groups">
-                  {comp.verseGroups.map((g) => (
-                    <li><span class="g-n">{g.keys.length}</span><span class="g-name">{g.name}</span>
-                      {g.keys.length > 0 && g.keys.length <= 60 && <span class="g-keys">{g.keys.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a></>)}</span>}</li>
-                  ))}
-                </ul>
-              )}
-              {comp.spotlights.length > 0 && (
-                <div class="grid grid-2">
-                  {comp.spotlights.map((s) => (
-                    <article class="card spot">
-                      <h4 set:html={inlineMd(s.title)} />
-                      <p set:html={inlineMd(s.analysis)} />
-                    </article>
-                  ))}
+          {top.length > 0 && (
+            <div class="flags">
+              <h3>Flags worth reading first</h3>
+              {top.map((h) => <FlagItem book={b} h={h} />)}
+              {rest.length > 0 && <p class="also">Also worth a look: {refs(rest.map((h) => h.key))}.</p>}
+            </div>
+          )}
+
+          <details class="more">
+            <summary>More detail for {b.name}</summary>
+            <div class="detail">
+              {b.pairs.length > 0 && (
+                <div class="table-wrap">
+                  <table class="data">
+                    <caption>Agreement between models</caption>
+                    <thead><tr><th>Pair</th><th class="num">Same verdict</th><th class="num">κ, three verdicts</th><th class="num">κ, flagged or not</th></tr></thead>
+                    <tbody>{b.pairs.map((p) => (
+                      <tr><td>{reviewer(p.a).label} and {reviewer(p.b).label}</td><td class="num">{p.exact}/{p.n} ({pct(p.exactRate)})</td><td class="num">{fix(p.kappa3)}</td><td class="num">{fix(p.kappaBinary)}</td></tr>
+                    ))}</tbody>
+                  </table>
                 </div>
               )}
-              {comp.takeaways.length > 0 && (
+
+              {issueTypes.length > 0 && (
+                <div class="table-wrap">
+                  <table class="data">
+                    <caption>Kinds of problem, by number of flagged verses</caption>
+                    <thead><tr><th>Issue</th>{b.modelStats.map((m) => <th class="num">{reviewer(m.reviewer).label}</th>)}</tr></thead>
+                    <tbody>{issueTypes.map((t) => (
+                      <tr><td>{t}</td>{b.modelStats.map((m) => <td class="num">{m.issueTypes[t] ?? 0}</td>)}</tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              )}
+
+              {xrefKeys.length > 0 && (
+                <div class="table-wrap">
+                  <table class="data">
+                    <caption>Cross-check of each flag against {b.language === 'Greek' ? 'NETS' : 'the NET Bible notes'}</caption>
+                    <thead><tr><th>Model</th>{xrefKeys.map((k) => <th class="num">{XREF[k] ?? k}</th>)}</tr></thead>
+                    <tbody>{b.modelStats.map((m) => (
+                      <tr><td>{reviewer(m.reviewer).label}</td>{xrefKeys.map((k) => <td class="num">{m.crossCheck[k] ?? 0}</td>)}</tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              )}
+
+              <ul class="facts">
+                {downgraded.length > 0 && (
+                  <li>Downgraded after cross-check, but kept on record: {downgraded.map((m, i) => <>{i > 0 && '; '}{reviewer(m.reviewer).label} {refs(m.downgraded)}</>)}.</li>
+                )}
+                {b.recensionMixing.length > 0 && (
+                  <li>Wording taken from the long Greek text (GII) or another source without a note, where WEB-C otherwise follows GI: {refs(b.recensionMixing.map((x) => x.key))}.</li>
+                )}
+                {adjs.map((a) => (
+                  <li>Adjudication by {a.by} ({a.comparison.replace(/:.*$/, '')}): {a.counts.minor + a.counts.significant} verses need a change, {a.counts.significant} of them significant{a.significant.length > 0 && <> ({refs(a.significant)})</>}.</li>
+                ))}
+                {sigDiff.length > 0 && (
+                  <li><strong>The adjudications disagree</strong> on which verses are significant: {sigDiff.map((k, i) => <>{i > 0 && ', '}<a href={vlink(b.slug, k)}>{k}</a> ({adjs.filter((a) => a.significant.includes(k)).map((a) => a.by).join(', ')} only)</>)}. Settling these is the job of human review.</li>
+                )}
+              </ul>
+
+              {multi.length > 0 && (
                 <>
-                  <h4 class="mt">Takeaways</h4>
-                  <ul class="takeaways prose">{comp.takeaways.map((t) => <li set:html={inlineMd(t)} />)}</ul>
+                  <h4>Book-wide issues raised by more than one model</h4>
+                  <ul class="facts">
+                    {multi.map((c) => <li><span set:html={inlineMd(c.title)} /> <span class="muted">({c.verses.length} verse{c.verses.length === 1 ? '' : 's'})</span></li>)}
+                  </ul>
+                  {single > 0 && <p class="muted small">{single} more {single === 1 ? 'was' : 'were'} raised by a single model.</p>}
                 </>
               )}
-              {(comp.recensionNotes.length > 0 || comp.baselineNotes.length > 0) && (
-                <details class="more">
-                  <summary>More notes from the comparison</summary>
-                  <ul class="takeaways prose">{[...comp.recensionNotes, ...comp.baselineNotes].map((t) => <li set:html={inlineMd(t)} />)}</ul>
-                </details>
-              )}
+
+              {b.comparisons.map((comp) => (
+                <>
+                  <h4>{comp.name.replace(/^\d+-way: /, '')}{comp.adjudicator ? `, adjudicated by ${comp.adjudicator}` : ''}</h4>
+                  {comp.takeaways.length > 0 && <ul class="facts">{comp.takeaways.map((t) => <li set:html={inlineMd(t)} />)}</ul>}
+                  <p class="small"><a href={`${REPO_URL}/blob/main/${comp.file.replace(/\.json$/, '.md')}`}>Full comparison report</a></p>
+                </>
+              ))}
             </div>
-          ))}
+          </details>
         </section>
       );
     })}
@@ -235,47 +148,23 @@ const XREF: Record<string, string> = { supported: 'Supported', partially_support
 </Base>
 
 <style>
-  .toc { display: flex; gap: 1rem; margin-top: 1.25rem; }
-  .toc a { font-family: var(--serif); font-size: 1.1rem; }
-  .block { margin-bottom: 2rem; }
-  .overview { align-items: start; }
-  .book { padding-top: 4rem; margin-top: 2rem; border-top: 1px solid var(--rule-strong); scroll-margin-top: 60px; }
-  .book-head h2 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 1.25rem; }
-  .book-head .stats { margin-bottom: 2rem; }
-  .charts { align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
-  .overview { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
-  .card h3 { margin-top: 0; }
-  .fine { font-size: 0.8rem; color: var(--ink-3); margin: 0.75rem 0 0; }
-  .mt, .card h3.mt { margin-top: 1.75rem; }
-  .agree-multi { grid-column: 1 / -1; }
-  .pairs { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-  .pair { display: grid; gap: 1rem; margin-bottom: 1rem; }
-  .pair-stats { margin: 0; display: grid; gap: 0.35rem; font-size: 0.86rem; }
-  .pair-stats div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem; border-top: 1px solid var(--rule); padding-top: 0.35rem; }
-  .pair-stats dt { color: var(--ink-3); }
-  .pair-stats dd { margin: 0; }
-  @media (max-width: 520px) { .pair-stats div { grid-template-columns: 1fr; } }
-  .mix { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.88rem; display: grid; gap: 0.3rem; }
-  .mix li { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  .mix .by { display: inline-flex; gap: 0.15rem; }
-  .mix .chip::before { margin: 0; }
-  .sub { margin-top: 3rem; }
-  .h3big { font-family: var(--display); font-weight: 400; font-size: 1.9rem; margin: 0; }
-  .gi h4 { margin-bottom: 0.75rem; }
-  .gi-members { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
-  .gi-members p { margin: 0.25rem 0 0; font-size: 0.9rem; }
-  .gi-members strong { font-family: var(--serif); font-weight: 600; }
-  .gi-note { color: var(--ink-2); font-size: 0.84rem !important; line-height: 1.5; }
-  .gi-verses { font-size: 0.82rem; color: var(--ink-3); margin: 0.9rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
-  .gi-single { list-style: none; padding: 0; font-size: 0.88rem; display: grid; gap: 0.45rem; margin-top: 0.75rem; }
-  .spot h4 { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 600; line-height: 1.35; }
-  .spot p { font-size: 0.9rem; color: var(--ink-2); margin: 0; line-height: 1.6; }
-  .takeaways { font-size: 1rem; max-width: 52rem; }
-  .adj-diff { margin-top: 2.5rem; }
-  .groups { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.5rem; }
-  .groups li { display: grid; grid-template-columns: 3.5rem 9rem 1fr; gap: 0.75rem; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 0.5rem; font-size: 0.88rem; }
-  .g-n { font-family: var(--display); font-size: 1.6rem; line-height: 1; text-align: right; }
-  .g-name { color: var(--ink-2); }
-  .g-keys { font-size: 0.8rem; color: var(--ink-3); line-height: 1.7; }
-  @media (max-width: 640px) { .groups li { grid-template-columns: 3rem 1fr; } .g-keys { grid-column: 1 / -1; } }
+  .book { margin-top: var(--s8); scroll-margin-top: var(--s5); }
+  .book:first-of-type { margin-top: 0; }
+  .book h2 { font-size: clamp(1.9rem, 4vw, 2.4rem); margin-bottom: var(--s5); }
+  .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--s5); margin: 0 0 var(--s6); }
+  .numbers div { display: flex; flex-direction: column; }
+  .numbers dd { order: -1; }
+  .numbers dd { margin: 0; font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; font-variant-numeric: lining-nums; }
+  .numbers dt { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.4; margin-top: var(--s1); }
+  .agree { font-size: var(--fs-sm); color: var(--ink-2); margin: var(--s4) 0 0; max-width: var(--measure); }
+  .flags { margin-top: var(--s7); }
+  .flags h3 { margin-bottom: var(--s4); }
+  .also { font-size: var(--fs-sm); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: var(--s4); margin: 0; }
+  details.more { margin-top: var(--s5); }
+  .detail { display: grid; gap: var(--s6); }
+  .detail h4 { font: 600 var(--fs-md) / 1.4 var(--sans); margin: 0 0 calc(-1 * var(--s3)); }
+  .facts { margin: 0; padding-left: 1.1em; font-size: var(--fs-sm); color: var(--ink-2); display: grid; gap: var(--s2); max-width: 46rem; }
+  .facts:empty { display: none; }
+  .detail p { margin: 0; }
+  .detail > p { margin-top: calc(-1 * var(--s4)); }
 </style>
